@@ -30,7 +30,7 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background:
 .nav-combobox { margin-left: auto; padding: 8px 30px 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; min-width: 300px; max-width: 450px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 8px center; background-size: 16px; }
 #contentArea { padding: 15px; height: calc(100vh - 110px); overflow: auto; }
 
-/* ===== CORRECTION : hover limité aux td (pas aux th) ===== */
+/* CORRECTION : hover limité aux td du tbody, pas aux th */
 table.patrimoine-table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; border: 2px solid red; }
 table.patrimoine-table thead { position: sticky; top: 0; background: var(--primary); color: white; z-index: 5; }
 table.patrimoine-table thead tr:hover { background: var(--primary) !important; }
@@ -78,15 +78,9 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-replace-global { background: #7c3aed; padding: 6px 12px; }
 .btn:hover { opacity: 0.85; }
 
-/* ===== CORRECTION : police 14pt pour tous les champs de recherche ===== */
+/* CORRECTION : police 14pt pour tous les champs de recherche */
 .unified-search-frame { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; padding: 6px 8px; background: linear-gradient(to right, #eff6ff, #f5f3ff); border: 2px solid var(--primary); border-radius: 6px; margin-bottom: 10px; width: 100%; overflow-x: auto; }
-.unified-search-frame input { 
-  padding: 4px 6px; 
-  border: 2px solid var(--primary); 
-  border-radius: 4px; 
-  font-size: 14pt;
-  font-family: 'Segoe UI', Tahoma, sans-serif;
-}
+.unified-search-frame input { padding: 4px 6px; border: 2px solid var(--primary); border-radius: 4px; font-size: 14pt; font-family: 'Segoe UI', Tahoma, sans-serif; }
 .unified-search-frame input:focus { outline: none; border-color: var(--primary-light); }
 .unified-search-frame .search-count { padding: 4px 10px; background: var(--success); color: white; border-radius: 4px; font-weight: bold; font-size: 14pt; white-space: nowrap; }
 .unified-search-frame .replace-label { font-weight: bold; color: #5b21b6; font-size: 14pt; white-space: nowrap; }
@@ -316,7 +310,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- ===== MODAL IMPORT EXCEL - VERSION FINALE CORRIGÉE ===== -->
+<!-- MODAL IMPORT EXCEL - INPUT FILE STATIQUE (JAMAIS CLONÉ) -->
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
@@ -327,7 +321,6 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <label data-tooltip="Remplacer toute la liste par les biens importés"><input type="radio" name="importMode" value="replace"> Remplacer</label>
       </div>
       <label>📄 Fichier Excel</label>
-      <!-- INPUT FILE STATIQUE : ne sera JAMAIS cloné, gestionnaire attaché au démarrage -->
       <input type="file" id="importFile" accept=".xlsx,.xls">
       <div id="importFileStatus" style="font-size:11px; margin-top:5px; color:#6b7280;">Aucun fichier sélectionné</div>
       <label>📑 Feuille</label>
@@ -411,7 +404,7 @@ let multiEditingRows = [];
 let currentlyEditingCell = null;
 let currentSyntheseCode = null;
 let currentSyntheseBiens = [];
-// ===== CORRECTION CRITIQUE : variable globale pour le workbook import =====
+// CORRECTION CRITIQUE : variable globale pour le workbook import
 let currentImportWorkbook = null;
 
 const DEFAULT_SUPABASE_URL = 'https://jpzbdhmktvbwzhhmxmaz.supabase.co';
@@ -721,7 +714,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '24.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '25.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1374,19 +1367,15 @@ function toggleMultiEditSelection(bienId, checkbox, containerId) {
 function updateMultiEditBar(containerId) {
   const bar = document.getElementById(containerId + '_multi_edit_bar');
   if (!bar) return;
-  if (multiEditingRows.length === 0) {
-    bar.style.display = 'none';
-  } else {
+  if (multiEditingRows.length === 0) { bar.style.display = 'none'; }
+  else {
     bar.style.display = 'flex';
     bar.querySelector('.count').textContent = `${multiEditingRows.length} ligne(s) sélectionnée(s)`;
   }
 }
 
 function startMultiEdit(containerId) {
-  if (multiEditingRows.length === 0) {
-    alert('⚠️ Veuillez sélectionner au moins une ligne.');
-    return;
-  }
+  if (multiEditingRows.length === 0) { alert('⚠️ Veuillez sélectionner au moins une ligne.'); return; }
   multiEditingRows.forEach(bienId => {
     const bien = DB.biens.find(b => b.id === bienId);
     if (bien) bien._originalValues = {...bien};
@@ -3277,7 +3266,6 @@ function openImport(direction) {
   openModal('importModal');
 }
 
-// ===== FONCTION IMPORT - APPELÉE PAR onclick DANS LE HTML =====
 function processImport() {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
   if (!currentImportWorkbook) { 
@@ -3324,7 +3312,6 @@ async function executerImport(importData) {
   let count = 0;
   let skipped = 0;
   
-  // Si mode "replace", supprimer d'abord les biens de cette direction
   if (mode === 'replace') {
     const beforeCount = DB.biens.filter(b => b.direction === dir).length;
     DB.biens = DB.biens.filter(b => b.direction !== dir);
@@ -3350,7 +3337,6 @@ async function executerImport(importData) {
     if (!bien['DIRECTION REGIONALE']) bien['DIRECTION REGIONALE'] = dir;
     if (!bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
     
-    // Vérifier doublon en mode ajout
     if (mode === 'append' && bien['CODE MATIERE']) {
       const existing = DB.biens.find(b => b['CODE MATIERE'] === bien['CODE MATIERE'] && b.direction === dir);
       if (existing) {
@@ -3457,8 +3443,16 @@ document.addEventListener('click', e => { if (e.target.classList.contains('modal
 
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    if (currentlyEditingCell) { cancelCellEdit(); e.preventDefault(); return; }
-    if (currentlyEditingRow) { cancelInlineEdit(currentlyEditingRow.containerId, true); e.preventDefault(); return; }
+    if (currentlyEditingCell) { 
+      cancelCellEdit(); 
+      e.preventDefault();
+      return; 
+    }
+    if (currentlyEditingRow) { 
+      cancelInlineEdit(currentlyEditingRow.containerId, true); 
+      e.preventDefault();
+      return; 
+    }
     const anyModalOpen = document.querySelector('.modal-overlay.show');
     if (anyModalOpen && anyModalOpen.id !== 'addBienModal') {
       closeModal(anyModalOpen.id);
@@ -3468,21 +3462,37 @@ document.addEventListener('keydown', function(e) {
     const searchInputs = document.querySelectorAll('.unified-search-frame input');
     let hasValue = false;
     searchInputs.forEach(i => { if (i.value) hasValue = true; });
+    
     if (hasValue) {
       searchInputs.forEach(i => { i.value = ''; });
       document.querySelectorAll('[data-biens]').forEach(c => {
         if (c.id) filterTable(c.id);
       });
     }
+    
     const addBienModal = document.getElementById('addBienModal');
     if (addBienModal && addBienModal.classList.contains('show')) {
       const codeInput = document.getElementById('newCodeMat');
-      if (codeInput) { codeInput.focus(); codeInput.select(); e.preventDefault(); return; }
+      if (codeInput) {
+        codeInput.focus();
+        codeInput.select();
+        e.preventDefault();
+        return;
+      }
     }
+    
     const firstCodeInput = document.querySelector('[id$="_search_code"]');
-    if (firstCodeInput) { firstCodeInput.focus(); e.preventDefault(); return; }
+    if (firstCodeInput) {
+      firstCodeInput.focus();
+      e.preventDefault();
+      return;
+    }
+    
     const btnAdd = document.getElementById('btnAddBien');
-    if (btnAdd) { btnAdd.click(); e.preventDefault(); }
+    if (btnAdd) {
+      btnAdd.click();
+      e.preventDefault();
+    }
   }
 });
 
@@ -3492,6 +3502,8 @@ document.addEventListener('keydown', function(e) {
    - Cela se fait UNE SEULE FOIS au chargement de la page
    =================================================================== */
 document.addEventListener('DOMContentLoaded', function() {
+  initDynamicTooltips();
+  
   const fileInput = document.getElementById('importFile');
   if (fileInput) {
     fileInput.addEventListener('change', function(e) {
@@ -3517,7 +3529,6 @@ document.addEventListener('DOMContentLoaded', function() {
           fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
           fileStatus.style.color = '#059669';
           
-          // Aperçu
           const firstSheet = wb.Sheets[wb.SheetNames[0]];
           const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
           if (rows.length > 1) {
@@ -3554,7 +3565,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('currentUserDisplay').textContent = '👤 ' + DB.currentUser.prenom + ' ' + DB.currentUser.nom + ' (' + DB.currentUser.type + ')';
       initApp();
     }
-    document.addEventListener('DOMContentLoaded', initDynamicTooltips);
+    console.log('✅ Application initialisée avec succès');
   } catch(e) {
     console.error('Erreur démarrage:', e);
     alert('Erreur. Vérifiez votre connexion.');
