@@ -29,12 +29,15 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background:
 .tab-btn.active { background: var(--primary); color: white; border-bottom: 3px solid var(--warning); font-weight: bold; }
 .nav-combobox { margin-left: auto; padding: 8px 30px 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; min-width: 300px; max-width: 450px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 8px center; background-size: 16px; }
 #contentArea { padding: 15px; height: calc(100vh - 110px); overflow: auto; }
+
+/* ===== CORRECTION : hover limité aux td (pas aux th) ===== */
 table.patrimoine-table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; border: 2px solid red; }
 table.patrimoine-table thead { position: sticky; top: 0; background: var(--primary); color: white; z-index: 5; }
-table.patrimoine-table th { padding: 8px; border: 1px solid black; text-align: left; font-weight: bold; }
-table.patrimoine-table td { padding: 4px 6px; border: 1px solid black; transition: all 0.3s; }
-table.patrimoine-table tr:nth-child(even) { background: #f9fafb; }
-table.patrimoine-table tr:hover { background: #dbeafe; }
+table.patrimoine-table thead tr:hover { background: var(--primary) !important; }
+table.patrimoine-table th { padding: 8px; border: 1px solid black; text-align: left; font-weight: bold; background: var(--primary); color: white; }
+table.patrimoine-table td { padding: 4px 6px; border: 1px solid black; transition: background 0.3s; }
+table.patrimoine-table tbody tr:nth-child(even) { background: #f9fafb; }
+table.patrimoine-table tbody tr:hover { background: #dbeafe; }
 table.patrimoine-table tr.editing-row { background: #fef3c7 !important; }
 table.patrimoine-table tr.multi-editing-row { background: #fef3c7 !important; border-left: 4px solid var(--warning); }
 .table-wrapper { max-height: calc(100vh - 320px); overflow: auto; border: 2px solid red; }
@@ -44,6 +47,7 @@ td.cell-editing { padding: 2px !important; background: #fef9c3 !important; }
 td.cell-editing input, td.cell-editing select { width: 100%; padding: 4px; border: 2px solid var(--primary-light); border-radius: 3px; font-size: 11px; }
 td.editing { padding: 2px !important; }
 td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px solid var(--primary-light); border-radius: 3px; font-size: 11px; }
+
 .sub-content-title { background: linear-gradient(to right, #dbeafe, #eff6ff); border-left: 5px solid var(--primary); padding: 12px 18px; margin: 15px 0 12px 0; border-radius: 6px; font-size: 16px; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sub-content-title.hu-title { background: linear-gradient(to right, #fef3c7, #fffbeb); border-left-color: var(--hu-color); color: var(--hu-color); }
 .sub-content-title.mut-title { background: linear-gradient(to right, #cffafe, #ecfeff); border-left-color: var(--mut-color); color: var(--mut-color); }
@@ -61,6 +65,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-export-all { background: #047857; padding: 6px 12px; }
 .btn-export-coches { background: #059669; padding: 6px 12px; }
 .btn-export-noncoches { background: #0891b2; padding: 6px 12px; }
+.btn-export-user { background: #7c3aed; padding: 6px 12px; }
 .btn-doublons { background: #dc2626; padding: 6px 12px; }
 .btn-close-modal { background: #6b7280; padding: 8px 16px; }
 .btn-hu { background: var(--hu-color); padding: 4px 8px; font-size: 10px; }
@@ -73,63 +78,26 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-replace-global { background: #7c3aed; padding: 6px 12px; }
 .btn:hover { opacity: 0.85; }
 
-.unified-search-frame {
-  display: flex;
-  gap: 4px;
-  flex-wrap: nowrap;
-  align-items: center;
-  padding: 6px 8px;
-  background: linear-gradient(to right, #eff6ff, #f5f3ff);
-  border: 2px solid var(--primary);
-  border-radius: 6px;
-  margin-bottom: 10px;
-  width: 100%;
-  overflow-x: auto;
-}
-.unified-search-frame input {
-  padding: 3px 5px;
-  border: 2px solid var(--primary);
-  border-radius: 4px;
-  font-size: 11px;
+/* ===== CORRECTION : police 14pt pour tous les champs de recherche ===== */
+.unified-search-frame { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; padding: 6px 8px; background: linear-gradient(to right, #eff6ff, #f5f3ff); border: 2px solid var(--primary); border-radius: 6px; margin-bottom: 10px; width: 100%; overflow-x: auto; }
+.unified-search-frame input { 
+  padding: 4px 6px; 
+  border: 2px solid var(--primary); 
+  border-radius: 4px; 
+  font-size: 14pt;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
 }
 .unified-search-frame input:focus { outline: none; border-color: var(--primary-light); }
-.unified-search-frame .search-count {
-  padding: 3px 8px;
-  background: var(--success);
-  color: white;
-  border-radius: 4px;
-  font-weight: bold;
-  font-size: 11px;
-  white-space: nowrap;
-}
-.unified-search-frame .replace-label {
-  font-weight: bold;
-  color: #5b21b6;
-  font-size: 10px;
-  white-space: nowrap;
-}
-.unified-search-frame .replace-arrow {
-  font-size: 14px;
-  color: #5b21b6;
-  font-weight: bold;
-}
-.unified-search-frame .replace-input {
-  border-color: #8b5cf6 !important;
-  background: #faf5ff;
-}
-.unified-search-frame .replace-status {
-  font-size: 10px;
-  color: #5b21b6;
-  font-weight: bold;
-  white-space: nowrap;
-  min-width: 80px;
-}
-.unified-search-frame .separator {
-  width: 2px;
-  height: 24px;
-  background: #cbd5e1;
-  border-radius: 1px;
-}
+.unified-search-frame .search-count { padding: 4px 10px; background: var(--success); color: white; border-radius: 4px; font-weight: bold; font-size: 14pt; white-space: nowrap; }
+.unified-search-frame .replace-label { font-weight: bold; color: #5b21b6; font-size: 14pt; white-space: nowrap; }
+.unified-search-frame .replace-arrow { font-size: 16pt; color: #5b21b6; font-weight: bold; }
+.unified-search-frame .replace-input { border-color: #8b5cf6 !important; background: #faf5ff; }
+.unified-search-frame .replace-status { font-size: 12pt; color: #5b21b6; font-weight: bold; white-space: nowrap; min-width: 80px; }
+.unified-search-frame .separator { width: 2px; height: 28px; background: #cbd5e1; border-radius: 1px; flex-shrink: 0; }
+
+.user-export-bar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #faf5ff; border: 2px solid #7c3aed; border-radius: 6px; margin-bottom: 10px; flex-wrap: wrap; }
+.user-export-bar label { font-weight: bold; color: #5b21b6; font-size: 14pt; white-space: nowrap; }
+.user-export-bar select { padding: 4px 8px; border: 2px solid #8b5cf6; border-radius: 4px; font-size: 14pt; min-width: 200px; background: white; color: #5b21b6; font-weight: bold; font-family: 'Segoe UI', Tahoma, sans-serif; }
 
 .multi-edit-bar { display: flex; gap: 6px; align-items: center; padding: 8px; background: #fef3c7; border: 2px solid var(--warning); border-radius: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .multi-edit-bar label { font-weight: bold; color: #92400e; font-size: 11px; }
@@ -183,32 +151,21 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .password-error { color: var(--danger); font-weight: bold; margin-top: 10px; display: none; }
 .save-notification { position: fixed; top: 20px; right: 20px; background: var(--success); color: white; padding: 12px 20px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); z-index: 999998; font-weight: bold; animation: slideIn 0.3s ease; }
 @keyframes slideIn { from { transform: translateX(400px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
-
 .synthese-cell { cursor: pointer; transition: background 0.2s; }
 .synthese-cell:hover { background: #bfdbfe !important; font-weight: bold; }
-
 #syntheseDetailsModal .modal { width: 98vw; max-width: 1500px; }
 .synthese-details-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
 .synthese-details-table th { background: var(--primary); color: white; padding: 6px 4px; border: 1px solid black; text-align: left; font-size: 10px; white-space: nowrap; }
 .synthese-details-table td { padding: 4px; border: 1px solid black; font-size: 11px; word-wrap: break-word; }
 .synthese-details-table tr:nth-child(even) { background: #f9fafb; }
 .synthese-details-table tr:hover { background: #dbeafe; }
-
-.synthese-dir-select {
-  padding: 8px 12px;
-  border: 2px solid var(--primary);
-  border-radius: 6px;
-  font-size: 13px;
-  background: white;
-  color: var(--primary);
-  font-weight: bold;
-  cursor: pointer;
-  min-width: 250px;
-}
+.synthese-dir-select { padding: 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; min-width: 250px; }
+.import-mode-box { display: flex; gap: 10px; align-items: center; padding: 10px; background: #fef3c7; border: 2px solid var(--warning); border-radius: 6px; margin-bottom: 10px; }
+.import-mode-box label { font-weight: bold; color: #92400e; font-size: 11px; }
+.import-mode-box input[type="radio"] { margin-right: 4px; }
 </style>
 </head>
 <body>
-
 <div id="xlsxStatus"></div>
 <div class="loading-overlay" id="loadingOverlay"><div style="text-align:center;"><div style="font-size:24px; margin-bottom:10px;">⏳ Chargement...</div><div id="loadingText">Veuillez patienter</div></div></div>
 
@@ -359,16 +316,29 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
+<!-- ===== MODAL IMPORT EXCEL - VERSION FINALE CORRIGÉE ===== -->
 <div class="modal-overlay" id="importModal">
-  <div class="modal" style="width:500px;">
+  <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
     <div class="modal-body">
-      <label>Fichier</label><input type="file" id="importFile" accept=".xlsx,.xls">
-      <label>Feuille</label><select id="importSheet"></select>
-      <label>Direction</label><select id="importDirection"></select>
+      <div class="import-mode-box">
+        <label>📌 Mode d'import :</label>
+        <label data-tooltip="Ajouter les biens importés à la liste existante"><input type="radio" name="importMode" value="append" checked> Ajouter à la liste</label>
+        <label data-tooltip="Remplacer toute la liste par les biens importés"><input type="radio" name="importMode" value="replace"> Remplacer</label>
+      </div>
+      <label>📄 Fichier Excel</label>
+      <!-- INPUT FILE STATIQUE : ne sera JAMAIS cloné, gestionnaire attaché au démarrage -->
+      <input type="file" id="importFile" accept=".xlsx,.xls">
+      <div id="importFileStatus" style="font-size:11px; margin-top:5px; color:#6b7280;">Aucun fichier sélectionné</div>
+      <label>📑 Feuille</label>
+      <select id="importSheet"><option value="">-- Choisir un fichier d'abord --</option></select>
+      <label>🏢 Direction</label>
+      <select id="importDirection"></select>
+      <div id="importPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:6px; font-size:11px; display:none;"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-primary" id="btnProcessImport" data-tooltip="Démarrer l'importation">Importer</button>
+      <button class="btn btn-primary" onclick="processImport()" data-tooltip="Démarrer l'importation">📥 Importer</button>
+      <button class="btn btn-close-modal" onclick="closeModal('importModal')">Annuler</button>
     </div>
   </div>
 </div>
@@ -392,7 +362,6 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL DÉTAILS SYNTHÈSE AVEC COMBOBOX DIRECTION -->
 <div class="modal-overlay" id="syntheseDetailsModal">
   <div class="modal">
     <div class="modal-header">
@@ -408,9 +377,9 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <div id="syntheseDetailsCount" style="margin-top:8px; font-weight:bold; color:var(--primary);"></div>
       </div>
       <div id="syntheseDetailsExportZone" style="margin-bottom:15px; padding:10px; background:#f0fdf4; border-radius:6px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Exporter tous les biens de ce code (selon la direction sélectionnée)">📊 Exporter tous</button>
-        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Exporter uniquement les biens cochés (selon la direction)">✅ Exporter cochés</button>
-        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Exporter uniquement les biens non cochés (selon la direction)">❌ Exporter non cochés</button>
+        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Exporter tous les biens de ce code">📊 Exporter tous</button>
+        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Exporter uniquement les biens cochés">✅ Exporter cochés</button>
+        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Exporter uniquement les biens non cochés">❌ Exporter non cochés</button>
       </div>
       <div id="syntheseDetailsContent" style="overflow:auto; max-height:50vh;"></div>
     </div>
@@ -442,6 +411,8 @@ let multiEditingRows = [];
 let currentlyEditingCell = null;
 let currentSyntheseCode = null;
 let currentSyntheseBiens = [];
+// ===== CORRECTION CRITIQUE : variable globale pour le workbook import =====
+let currentImportWorkbook = null;
 
 const DEFAULT_SUPABASE_URL = 'https://jpzbdhmktvbwzhhmxmaz.supabase.co';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_JbAgx2R8-dg3Uk-27Tr4Zw_lRFAP-wu';
@@ -499,7 +470,6 @@ function positionTooltip(e, tooltip) {
   if (x < 10) x = 10; if (y < 10) y = 10;
   tooltip.style.left = x + 'px'; tooltip.style.top = y + 'px';
 }
-document.addEventListener('DOMContentLoaded', initDynamicTooltips);
 
 function getDateSuffix() { return new Date().toISOString().split('T')[0]; }
 function cleanFilename(name) { return name.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 50); }
@@ -751,7 +721,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '20.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '24.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1790,6 +1760,72 @@ function renderDirectionTab(direction) {
   renderMutatedList(direction, tabId + '_mutated');
 }
 
+function buildUserExportBar(containerId, direction, checkedValue) {
+  const statusLabel = checkedValue === true ? 'cochés' : 'non cochés';
+  const biensFiltres = DB.biens.filter(b => 
+    b.direction === direction && 
+    b.checked === checkedValue && 
+    !b.reforme && !b.hors_usage && !b.mutated
+  );
+  const usersSet = new Set();
+  biensFiltres.forEach(b => {
+    const user = (b['UTILISATEUR'] || '').trim();
+    if (user) usersSet.add(user);
+  });
+  const users = [...usersSet].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
+  if (users.length === 0) return '';
+  const selectId = containerId + '_user_export_select';
+  return `
+    <div class="user-export-bar">
+      <label data-tooltip="Sélectionner un utilisateur pour exporter ses biens ${statusLabel}">👤 Export par utilisateur (${statusLabel}) :</label>
+      <select id="${selectId}" data-tooltip="Liste des utilisateurs ayant des biens ${statusLabel}">
+        <option value="">-- Sélectionner un utilisateur --</option>
+        ${users.map(u => {
+          const count = biensFiltres.filter(b => b['UTILISATEUR'] === u).length;
+          return `<option value="${u.replace(/"/g, '&quot;')}">${u} (${count})</option>`;
+        }).join('')}
+      </select>
+      <button class="btn btn-export-user" onclick="exportByUser('${containerId}', '${direction.replace(/'/g, "\\'")}', ${checkedValue})" data-tooltip="Exporter les biens ${statusLabel} de l'utilisateur">📊 Exporter Excel</button>
+      <span id="${containerId}_user_export_status" style="font-size:10px; color:#5b21b6; font-weight:bold;"></span>
+    </div>
+  `;
+}
+
+function exportByUser(containerId, direction, checkedValue) {
+  const selectId = containerId + '_user_export_select';
+  const selectEl = document.getElementById(selectId);
+  const statusEl = document.getElementById(containerId + '_user_export_status');
+  if (!selectEl) return;
+  const selectedUser = selectEl.value;
+  if (!selectedUser) { alert('⚠️ Veuillez sélectionner un utilisateur.'); return; }
+  const statusLabel = checkedValue === true ? 'cochés' : 'non cochés';
+  const biensToExport = DB.biens.filter(b => 
+    b.direction === direction && 
+    b.checked === checkedValue && 
+    b['UTILISATEUR'] === selectedUser &&
+    !b.reforme && !b.hors_usage && !b.mutated
+  );
+  if (biensToExport.length === 0) {
+    alert(`⚠️ Aucun bien ${statusLabel} pour "${selectedUser}".`);
+    return;
+  }
+  const rows = [COLONNES];
+  biensToExport.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
+  const userLabel = cleanFilename(selectedUser);
+  const dirLabel = cleanFilename(direction);
+  const statusKey = checkedValue === true ? 'Coches' : 'Non_Coches';
+  const filename = `Inventaire_Utilisateur_${userLabel}_${dirLabel}_${statusKey}_${getDateSuffix()}`;
+  const title = `Biens ${statusLabel} de ${selectedUser} - ${direction}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Par_Utilisateur', title);
+  if (ok) {
+    showSaveNotification(`✅ ${biensToExport.length} bien(s) exporté(s) !`);
+    if (statusEl) {
+      statusEl.textContent = `✅ ${biensToExport.length} bien(s)`;
+      setTimeout(() => { statusEl.textContent = ''; }, 4000);
+    }
+  }
+}
+
 function renderBiensList(direction, containerId, filterChecked, checkedValue, exportSuffix) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -1801,12 +1837,17 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   container.dataset.exportLabel = `${exportSuffix}_${cleanFilename(direction)}`;
   container.dataset.exportTitle = tableTitle;
   container.dataset.direction = direction;
+  let userExportBar = '';
+  if (filterChecked === 'checked') {
+    userExportBar = buildUserExportBar(containerId, direction, checkedValue);
+  }
   container.innerHTML = `
     <div class="sub-content-title">📋 ${tableTitle} <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end; gap:5px; flex-wrap:wrap;">
-      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre">📊 Exporter (filtré)</button>
-      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet">📊 Exporter (tout)</button>
+      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre" data-tooltip="Exporter uniquement les biens affichés">📊 Exporter (filtré)</button>
+      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet" data-tooltip="Exporter tous les biens">📊 Exporter (tout)</button>
     </div>
+    ${userExportBar}
     ${buildUnifiedSearchFrame(searchId, biens, containerId)}
     <div class="multi-edit-bar" id="${containerId}_multi_edit_bar" style="display:none;">
       <label>📝 Sélection :</label>
@@ -1833,7 +1874,6 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   renderPaginatedTable(containerId, biens);
 }
 
-/* ===== CADRE UNIFIÉ AVEC LARGEURS EXACTES DEMANDÉES (80px au lieu de 60px) ===== */
 function buildUnifiedSearchFrame(searchId, biens, containerId) {
   return `
     <div class="unified-search-frame">
@@ -2063,7 +2103,6 @@ function updateCols(containerId, col, checked) {
   renderPaginatedTable(containerId, JSON.parse(container.dataset.biens));
 }
 
-/* ===== SYNTHÈSE AVEC INFOBULLES DÉTAILLÉES ===== */
 function renderSynthese(direction, containerId, onlyChecked) {
   const container = document.getElementById(containerId);
   let biens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
@@ -2095,7 +2134,7 @@ function renderSynthese(direction, containerId, onlyChecked) {
           Object.entries(r.parDirection).sort((a, b) => a[0].localeCompare(b[0], 'fr', { sensitivity: 'base' })).forEach(([dir, qty]) => {
             tooltipContent += `  • ${dir}: ${qty}\n`;
           });
-          tooltipContent += `\n💡 Cliquez pour voir la liste détaillée des biens`;
+          tooltipContent += `\n💡 Cliquez pour voir la liste détaillée`;
           const escapedTooltip = tooltipContent.trim().replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           const escapedCode = r.code.replace(/'/g, "\\'").replace(/"/g, '&quot;');
           return `<tr>
@@ -2115,18 +2154,12 @@ function renderSynthese(direction, containerId, onlyChecked) {
   });
 }
 
-/* ===== NOUVEAU MODAL DÉTAILS SYNTHÈSE AVEC COMBOBOX DIRECTION ===== */
 function showSyntheseDetailsModal(code6, onlyChecked) {
-  // Récupérer tous les biens correspondant au code (toutes directions confondues)
   let biens = DB.biens.filter(b => (b['CODE MATIERE']||'').toString().trim().substring(0,6) === code6 && !b.reforme && !b.hors_usage && !b.mutated);
   if (biens.length === 0) { alert('Aucun bien.'); return; }
   currentSyntheseCode = code6;
   currentSyntheseBiens = biens;
-  
-  // Récupérer les directions uniques présentes dans ces biens
   const dirsInBiens = [...new Set(biens.map(b => b.direction))].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
-  
-  // Remplir le combobox de direction dans le modal
   const dirSelect = document.getElementById('syntheseDetailsDirSelect');
   dirSelect.innerHTML = '<option value="Tout" selected>Toutes les directions</option>';
   dirsInBiens.forEach(d => {
@@ -2136,37 +2169,24 @@ function showSyntheseDetailsModal(code6, onlyChecked) {
     opt.textContent = `${d} (${count})`;
     dirSelect.appendChild(opt);
   });
-  
   document.getElementById('syntheseDetailsTitle').textContent = `📋 Code: ${code6} - ${biens.length} bien(s)`;
-  
   refreshSyntheseDetailsTable();
-  
-  // Attacher les gestionnaires d'export
   document.getElementById('btnExportSyntheseAll').onclick = () => exportSyntheseDetails('all');
   document.getElementById('btnExportSyntheseCoches').onclick = () => exportSyntheseDetails('coches');
   document.getElementById('btnExportSyntheseNonCoches').onclick = () => exportSyntheseDetails('noncoches');
-  
   openModal('syntheseDetailsModal');
 }
 
 function refreshSyntheseDetailsTable() {
   const dirSelect = document.getElementById('syntheseDetailsDirSelect');
   const selectedDir = dirSelect ? dirSelect.value : 'Tout';
-  
   let biens = currentSyntheseBiens;
-  if (selectedDir !== 'Tout') {
-    biens = biens.filter(b => b.direction === selectedDir);
-  }
-  
+  if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   const countDiv = document.getElementById('syntheseDetailsCount');
-  if (countDiv) {
-    countDiv.textContent = `📊 ${biens.length} bien(s) affiché(s)${selectedDir !== 'Tout' ? ' - Direction : ' + selectedDir : ''}`;
-  }
-  
+  if (countDiv) countDiv.textContent = `📊 ${biens.length} bien(s) affiché(s)${selectedDir !== 'Tout' ? ' - Direction : ' + selectedDir : ''}`;
   let html = `<div class="table-wrapper" style="max-height:500px;"><table class="synthese-details-table"><thead><tr>`;
   COLONNES_SYNTH_DETAILS.forEach(c => { html += `<th>${c}</th>`; });
   html += `</tr></thead><tbody>`;
-  
   if (biens.length === 0) {
     html += `<tr><td colspan="${COLONNES_SYNTH_DETAILS.length}" style="text-align:center; padding:20px; color:#6b7280;">Aucun bien pour cette direction</td></tr>`;
   } else {
@@ -2188,7 +2208,6 @@ function refreshSyntheseDetailsTable() {
     });
   }
   html += `</tbody></table></div>`;
-  
   document.getElementById('syntheseDetailsContent').innerHTML = html;
 }
 
@@ -2213,33 +2232,18 @@ async function deleteBienFromSynthese(bienId) {
   if (currentSyntheseCode) showSyntheseDetailsModal(currentSyntheseCode, null);
 }
 
-/* ===== EXPORTS SYNTHÈSE DÉTAILS AVEC FILTRE DIRECTION ===== */
 function exportSyntheseDetails(mode) {
   if (!currentSyntheseBiens || currentSyntheseBiens.length === 0) { alert('Aucun bien.'); return; }
-  
   const dirSelect = document.getElementById('syntheseDetailsDirSelect');
   const selectedDir = dirSelect ? dirSelect.value : 'Tout';
-  
   let biensToExport = currentSyntheseBiens;
-  // Appliquer le filtre de direction
-  if (selectedDir !== 'Tout') {
-    biensToExport = biensToExport.filter(b => b.direction === selectedDir);
-  }
-  
+  if (selectedDir !== 'Tout') biensToExport = biensToExport.filter(b => b.direction === selectedDir);
   let label = 'Tous';
-  if (mode === 'coches') {
-    biensToExport = biensToExport.filter(b => b.checked);
-    label = 'Coches';
-  } else if (mode === 'noncoches') {
-    biensToExport = biensToExport.filter(b => !b.checked);
-    label = 'Non_coches';
-  }
-  
+  if (mode === 'coches') { biensToExport = biensToExport.filter(b => b.checked); label = 'Coches'; }
+  else if (mode === 'noncoches') { biensToExport = biensToExport.filter(b => !b.checked); label = 'Non_coches'; }
   if (biensToExport.length === 0) { alert(`⚠️ Aucun bien ${label.toLowerCase()} pour cette direction.`); return; }
-  
   const rows = [COLONNES];
   biensToExport.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
-  
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
   const filename = `Inventaire_Synthese_${currentSyntheseCode}_${dirLabel}_${label}_${getDateSuffix()}`;
   const title = `Synthèse Code ${currentSyntheseCode} - ${label} - ${selectedDir}`;
@@ -2376,7 +2380,6 @@ function renderGeneralList() {
   renderMutatedGlobalList();
 }
 
-/* ===== SYNTHÈSE GÉNÉRALE AVEC INFOBULLES ===== */
 function renderGeneralSynthese() {
   const c = document.getElementById('general_synthese');
   const biens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
@@ -3245,58 +3248,67 @@ async function deleteBien(id, btnElement) {
   buildTabs();
 }
 
-let importTargetDir = null;
-let pendingImportData = null;
+/* ===================================================================
+   CORRECTION CRITIQUE FINALE : IMPORT EXCEL
+   - Input file STATIQUE dans le HTML (jamais cloné)
+   - Gestionnaire 'change' attaché UNE SEULE FOIS au démarrage
+   - Workbook stocké dans variable globale currentImportWorkbook
+   - Bouton "Importer" appelle processImport() via onclick dans le HTML
+   =================================================================== */
 
 function openImport(direction) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  importTargetDir = direction;
+  currentImportWorkbook = null;
+  
+  // Réinitialiser les champs
   const fileInput = document.getElementById('importFile');
   const sheetSelect = document.getElementById('importSheet');
   const dirSelect = document.getElementById('importDirection');
+  const fileStatus = document.getElementById('importFileStatus');
+  const preview = document.getElementById('importPreview');
   
   fileInput.value = '';
-  sheetSelect.innerHTML = '';
+  sheetSelect.innerHTML = '<option value="">-- Choisir un fichier d\'abord --</option>';
   dirSelect.innerHTML = DIRECTIONS.map(d => `<option ${d===direction?'selected':''}>${d}</option>`).join('');
-  
-  fileInput.onchange = function(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-      try {
-        const data = new Uint8Array(ev.target.result);
-        const wb = XLSX.read(data, { type: 'array' });
-        sheetSelect.innerHTML = wb.SheetNames.map(s => `<option>${s}</option>`).join('');
-      } catch(err) {
-        alert('❌ Erreur: ' + err.message);
-      }
-    };
-    reader.readAsArrayBuffer(file);
-  };
+  fileStatus.textContent = 'Aucun fichier sélectionné';
+  fileStatus.style.color = '#6b7280';
+  preview.style.display = 'none';
   
   openModal('importModal');
 }
 
-async function processImport() {
+// ===== FONCTION IMPORT - APPELÉE PAR onclick DANS LE HTML =====
+function processImport() {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  const file = document.getElementById('importFile').files[0];
+  if (!currentImportWorkbook) { 
+    alert('❌ Veuillez d\'abord sélectionner un fichier Excel.'); 
+    return; 
+  }
+  
   const sheet = document.getElementById('importSheet').value;
   const dir = document.getElementById('importDirection').value;
-  if (!file) { alert('❌ Fichier requis.'); return; }
+  const mode = document.querySelector('input[name="importMode"]:checked').value;
+  
   if (!sheet) { alert('❌ Feuille requise.'); return; }
+  
   try {
     showLoading('Lecture...');
-    const data = await file.arrayBuffer();
-    const wb = XLSX.read(data, { type: 'array' });
-    const ws = wb.Sheets[sheet];
+    const ws = currentImportWorkbook.Sheets[sheet];
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-    if (rows.length < 2) { hideLoading(); alert('Feuille vide'); return; }
-    pendingImportData = { rows, dir, sheet };
+    
+    if (rows.length < 2) { 
+      hideLoading(); 
+      alert('⚠️ Feuille vide ou sans données.'); 
+      return; 
+    }
+    
+    const importData = { rows, dir, sheet, mode };
     hideLoading();
+    
+    const modeLabel = mode === 'append' ? 'AJOUTER' : 'REMPLACER';
     requestPasswordVerification(
-      `Importer ${rows.length - 1} ligne(s) dans "${dir}"`,
-      () => executerImport(pendingImportData)
+      `${modeLabel} ${rows.length - 1} ligne(s) dans "${dir}"`,
+      () => executerImport(importData)
     );
   } catch(err) {
     hideLoading();
@@ -3306,28 +3318,67 @@ async function processImport() {
 
 async function executerImport(importData) {
   if (!importData) return;
-  const { rows, dir } = importData;
+  const { rows, dir, mode } = importData;
   const headers = rows[0].map(h => String(h||'').toUpperCase().trim());
+  
   let count = 0;
+  let skipped = 0;
+  
+  // Si mode "replace", supprimer d'abord les biens de cette direction
+  if (mode === 'replace') {
+    const beforeCount = DB.biens.filter(b => b.direction === dir).length;
+    DB.biens = DB.biens.filter(b => b.direction !== dir);
+  }
+  
   for (let i = 1; i < rows.length; i++) {
     const row = rows[i];
     if (!row || row.length === 0) continue;
-    const bien = { id: 'b_' + Date.now() + '_' + i + '_' + Math.random().toString(36).substr(2,5), direction: dir, checked: false, reforme: false, source: 'import' };
+    
+    const bien = { 
+      id: 'b_' + Date.now() + '_' + i + '_' + Math.random().toString(36).substr(2,5), 
+      direction: dir, 
+      checked: false, 
+      reforme: false, 
+      source: 'import' 
+    };
+    
     COLONNES.forEach((c, idx) => { 
       const hIdx = headers.findIndex(h => h.includes(c.substring(0, 6))); 
       bien[c] = hIdx >= 0 ? (row[hIdx] !== undefined ? String(row[hIdx]).trim() : '') : (row[idx] !== undefined ? String(row[idx]).trim() : ''); 
     });
+    
     if (!bien['DIRECTION REGIONALE']) bien['DIRECTION REGIONALE'] = dir;
     if (!bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
-    DB.biens.push(bien); count++;
+    
+    // Vérifier doublon en mode ajout
+    if (mode === 'append' && bien['CODE MATIERE']) {
+      const existing = DB.biens.find(b => b['CODE MATIERE'] === bien['CODE MATIERE'] && b.direction === dir);
+      if (existing) {
+        skipped++;
+        continue;
+      }
+    }
+    
+    DB.biens.push(bien); 
+    count++;
   }
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Import ${count} bien(s) dans ${dir}` });
+  
+  const modeLabel = mode === 'append' ? 'ajouté(s)' : 'importé(s)';
+  DB.actions.push({ 
+    date: new Date().toISOString(), 
+    user: DB.currentUser?.username || 'inconnu', 
+    action: `Import ${mode} : ${count} bien(s) ${modeLabel} dans ${dir}${skipped > 0 ? ` (${skipped} doublon(s) ignoré(s))` : ''}` 
+  });
+  
   await saveDB();
   closeModal('importModal');
+  currentImportWorkbook = null;
   refreshCurrentView(true);
   buildTabs();
-  alert(`✅ ${count} bien(s) importé(s) !`);
-  pendingImportData = null;
+  
+  let message = `✅ ${count} bien(s) ${modeLabel} !`;
+  if (skipped > 0) message += `\n⚠️ ${skipped} doublon(s) ignoré(s).`;
+  alert(message);
 }
 
 function exportAllData() {
@@ -3404,79 +3455,88 @@ function closeModal(id) {
 
 document.addEventListener('click', e => { if (e.target.classList.contains('modal-overlay')) e.stopPropagation(); }, true);
 
-/* ===== TOUCHE ECHAP : EFFACE RECHERCHES + FOCUS CODE MATIERE ===== */
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    // 1. Annuler édition cellule en cours
-    if (currentlyEditingCell) { 
-      cancelCellEdit(); 
-      e.preventDefault();
-      return; 
-    }
-    // 2. Annuler édition ligne en cours
-    if (currentlyEditingRow) { 
-      cancelInlineEdit(currentlyEditingRow.containerId, true); 
-      e.preventDefault();
-      return; 
-    }
-    // 3. Fermer modal ouverte (sauf addBienModal où on veut focus sur CODE)
+    if (currentlyEditingCell) { cancelCellEdit(); e.preventDefault(); return; }
+    if (currentlyEditingRow) { cancelInlineEdit(currentlyEditingRow.containerId, true); e.preventDefault(); return; }
     const anyModalOpen = document.querySelector('.modal-overlay.show');
     if (anyModalOpen && anyModalOpen.id !== 'addBienModal') {
       closeModal(anyModalOpen.id);
       e.preventDefault();
       return;
     }
-    // 4. Effacer tous les champs de recherche
     const searchInputs = document.querySelectorAll('.unified-search-frame input');
     let hasValue = false;
     searchInputs.forEach(i => { if (i.value) hasValue = true; });
-    
     if (hasValue) {
       searchInputs.forEach(i => { i.value = ''; });
-      // Rafraîchir toutes les tables visibles
       document.querySelectorAll('[data-biens]').forEach(c => {
         if (c.id) filterTable(c.id);
       });
     }
-    
-    // 5. Positionner le curseur dans le champ CODE MATIERE
-    // Priorité 1 : modal d'ajout de bien ouverte
     const addBienModal = document.getElementById('addBienModal');
     if (addBienModal && addBienModal.classList.contains('show')) {
       const codeInput = document.getElementById('newCodeMat');
-      if (codeInput) {
-        codeInput.focus();
-        codeInput.select();
-        e.preventDefault();
-        return;
-      }
+      if (codeInput) { codeInput.focus(); codeInput.select(); e.preventDefault(); return; }
     }
-    
-    // Priorité 2 : premier champ Code des listes visibles
     const firstCodeInput = document.querySelector('[id$="_search_code"]');
-    if (firstCodeInput) {
-      firstCodeInput.focus();
-      e.preventDefault();
-      return;
-    }
-    
-    // Priorité 3 : bouton "Nouveau bien" si visible
+    if (firstCodeInput) { firstCodeInput.focus(); e.preventDefault(); return; }
     const btnAdd = document.getElementById('btnAddBien');
-    if (btnAdd) {
-      btnAdd.click();
-      e.preventDefault();
-    }
+    if (btnAdd) { btnAdd.click(); e.preventDefault(); }
   }
 });
 
-/* ===== ATTACH BOUTON IMPORT ===== */
+/* ===================================================================
+   INITIALISATION AU DÉMARRAGE : 
+   - Attacher le gestionnaire 'change' sur l'input file STATIQUE
+   - Cela se fait UNE SEULE FOIS au chargement de la page
+   =================================================================== */
 document.addEventListener('DOMContentLoaded', function() {
-  const btnProcessImport = document.getElementById('btnProcessImport');
-  if (btnProcessImport) {
-    btnProcessImport.addEventListener('click', processImport);
-    console.log('✅ Bouton Import Excel attaché avec succès');
-  } else {
-    console.error('❌ ERREUR : Bouton Import Excel non trouvé');
+  const fileInput = document.getElementById('importFile');
+  if (fileInput) {
+    fileInput.addEventListener('change', function(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      
+      const fileStatus = document.getElementById('importFileStatus');
+      const preview = document.getElementById('importPreview');
+      const sheetSelect = document.getElementById('importSheet');
+      
+      fileStatus.textContent = `📄 ${file.name} - Chargement...`;
+      fileStatus.style.color = '#059669';
+      
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        try {
+          const data = new Uint8Array(ev.target.result);
+          const wb = XLSX.read(data, { type: 'array' });
+          currentImportWorkbook = wb;
+          
+          sheetSelect.innerHTML = wb.SheetNames.map(s => `<option value="${s}">${s}</option>`).join('');
+          
+          fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
+          fileStatus.style.color = '#059669';
+          
+          // Aperçu
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+          if (rows.length > 1) {
+            preview.style.display = 'block';
+            preview.innerHTML = `<b>Aperçu :</b> ${rows.length - 1} ligne(s) dans "${wb.SheetNames[0]}"<br>
+              <b>Colonnes :</b> ${(rows[0] || []).slice(0, 5).map(h => String(h || '')).join(', ')}${(rows[0] || []).length > 5 ? '...' : ''}`;
+          }
+        } catch(err) {
+          fileStatus.textContent = `❌ Erreur: ${err.message}`;
+          fileStatus.style.color = '#dc2626';
+          alert('❌ Erreur de lecture : ' + err.message);
+        }
+      };
+      reader.onerror = function() {
+        fileStatus.textContent = '❌ Erreur de lecture';
+        fileStatus.style.color = '#dc2626';
+      };
+      reader.readAsArrayBuffer(file);
+    });
   }
 });
 
@@ -3494,6 +3554,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('currentUserDisplay').textContent = '👤 ' + DB.currentUser.prenom + ' ' + DB.currentUser.nom + ' (' + DB.currentUser.type + ')';
       initApp();
     }
+    document.addEventListener('DOMContentLoaded', initDynamicTooltips);
   } catch(e) {
     console.error('Erreur démarrage:', e);
     alert('Erreur. Vérifiez votre connexion.');
