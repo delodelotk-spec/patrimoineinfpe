@@ -33,8 +33,8 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background:
 /* CORRECTION : hover limité aux td du tbody, pas aux th */
 table.patrimoine-table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; border: 2px solid red; }
 table.patrimoine-table thead { position: sticky; top: 0; background: var(--primary); color: white; z-index: 5; }
-table.patrimoine-table thead tr:hover { background: var(--primary) !important; }
-table.patrimoine-table th { padding: 8px; border: 1px solid black; text-align: left; font-weight: bold; background: var(--primary); color: white; }
+table.patrimoine-table thead tr { background: var(--primary) !important; }
+table.patrimoine-table th { padding: 8px; border: 1px solid black; text-align: left; font-weight: bold; background: var(--primary) !important; color: white !important; }
 table.patrimoine-table td { padding: 4px 6px; border: 1px solid black; transition: background 0.3s; }
 table.patrimoine-table tbody tr:nth-child(even) { background: #f9fafb; }
 table.patrimoine-table tbody tr:hover { background: #dbeafe; }
@@ -149,7 +149,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .synthese-cell:hover { background: #bfdbfe !important; font-weight: bold; }
 #syntheseDetailsModal .modal { width: 98vw; max-width: 1500px; }
 .synthese-details-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; }
-.synthese-details-table th { background: var(--primary); color: white; padding: 6px 4px; border: 1px solid black; text-align: left; font-size: 10px; white-space: nowrap; }
+.synthese-details-table th { background: var(--primary) !important; color: white !important; padding: 6px 4px; border: 1px solid black; text-align: left; font-size: 10px; white-space: nowrap; }
 .synthese-details-table td { padding: 4px; border: 1px solid black; font-size: 11px; word-wrap: break-word; }
 .synthese-details-table tr:nth-child(even) { background: #f9fafb; }
 .synthese-details-table tr:hover { background: #dbeafe; }
@@ -310,7 +310,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL IMPORT EXCEL - INPUT FILE STATIQUE (JAMAIS CLONÉ) -->
+<!-- MODAL IMPORT EXCEL - INPUT FILE STATIQUE -->
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
@@ -404,7 +404,6 @@ let multiEditingRows = [];
 let currentlyEditingCell = null;
 let currentSyntheseCode = null;
 let currentSyntheseBiens = [];
-// CORRECTION CRITIQUE : variable globale pour le workbook import
 let currentImportWorkbook = null;
 
 const DEFAULT_SUPABASE_URL = 'https://jpzbdhmktvbwzhhmxmaz.supabase.co';
@@ -423,7 +422,7 @@ window.addEventListener('load', function() {
     statusEl.className = 'ok';
     setTimeout(() => { statusEl.style.display = 'none'; }, 5000);
   } else {
-    statusEl.textContent = '❌ Bibliothèque Excel NON chargée. Rechargez la page.';
+    statusEl.textContent = '❌ Bibliothèque Excel NON chargée.';
     statusEl.className = 'err';
   }
 });
@@ -714,7 +713,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '25.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '26.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -879,11 +878,8 @@ function showSubTab(tabId, sub, btn) {
   document.getElementById(tabId + '_' + sub).classList.add('active');
 }
 
-function refreshCurrentView(preserveSearch = true) {
-  const savedSearches = {};
-  if (preserveSearch) {
-    document.querySelectorAll('.unified-search-frame input').forEach(input => { savedSearches[input.id] = input.value; });
-  }
+/* CORRECTION : Ne plus préserver les recherches */
+function refreshCurrentView() {
   if (currentTab === 'dashboard') renderDashboard();
   else if (currentTab === 'general') renderGeneralList();
   else if (currentTab === 'reformes') renderReformesGlobales();
@@ -900,23 +896,11 @@ function refreshCurrentView(preserveSearch = true) {
       const dirName = DIRECTIONS.find(d => currentTab === 'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') + '_mutated');
       if (dirName) renderDirectionMutatedView(dirName);
     } else {
-      const dirName = DIRECTIONS.find(d => 'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') === currentTab);
+
+      const dirName = DIRECTIONS.find(d =>
+        'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') === currentTab);
       if (dirName) renderDirectionTab(dirName);
     }
-  }
-  if (preserveSearch) {
-    setTimeout(() => {
-      Object.keys(savedSearches).forEach(id => {
-        const input = document.getElementById(id);
-        if (input) {
-          input.value = savedSearches[id];
-          if (savedSearches[id]) {
-            const containerId = id.replace(/_search_(code|annee|numero|general|limit|global|replace|replace_to)$/, '');
-            if (document.getElementById(containerId)) filterTable(containerId);
-          }
-        }
-      });
-    }, 50);
   }
 }
 
@@ -985,7 +969,7 @@ async function executerSuppressionDoublonsDirection(direction, doublons) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression ${doublons.length} doublon(s) dans ${direction}` });
   await saveDB();
   alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
-  refreshCurrentView(false);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1012,7 +996,7 @@ async function executerSuppressionTousDoublons(doublons) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression globale de ${doublons.length} doublon(s)` });
   await saveDB();
   alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
-  refreshCurrentView(false);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1027,7 +1011,7 @@ async function executerSuppressionTousBiens(direction) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression tous biens ${direction}` });
   await saveDB();
   alert(`✅ Tous supprimés.`);
-  refreshCurrentView(false);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1045,7 +1029,7 @@ async function markAsHU(bienId, btnElement) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `HU: ${bien['CODE MATIERE']} - ${bien['DESIGNATION']}` });
   await saveDB();
   showSaveNotification('✅ Bien marqué Hors d\'Usage !');
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1059,7 +1043,7 @@ async function restoreFromHU(bienId) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Restauration: ${bien['CODE MATIERE']}` });
   await saveDB();
   showSaveNotification('✅ Restauré !');
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1069,7 +1053,7 @@ async function deleteHU(bienId) {
   DB.biens = DB.biens.filter(b => b.id !== bienId);
   await saveDB();
   showSaveNotification('✅ Supprimé !');
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1110,7 +1094,7 @@ async function confirmMutation() {
   await saveDB();
   closeModal('mutateModal');
   showSaveNotification(`✅ Muté vers "${newDirection}" !`);
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1129,7 +1113,7 @@ async function restoreMutation(bienId) {
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Annulation mutation ${bien['CODE MATIERE']}` });
   await saveDB();
   showSaveNotification('✅ Mutation annulée !');
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1223,7 +1207,7 @@ async function executerRemplacementGlobal(containerId) {
   showSaveNotification(`✅ ${count} bien(s) modifié(s) !`);
   findInput.value = '';
   toInput.value = '';
-  setTimeout(() => { if (statusEl) statusEl.textContent = ''; refreshCurrentView(true); }, 3000);
+  setTimeout(() => { if (statusEl) statusEl.textContent = ''; refreshCurrentView(); }, 3000);
 }
 
 function renderResume() {
@@ -1445,7 +1429,7 @@ async function saveMultiEdit(containerId) {
   await saveDB();
   multiEditingRows = [];
   showSaveNotification(`✅ ${count} ligne(s) modifiée(s) et cochée(s) !`);
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -1463,7 +1447,7 @@ function cancelMultiEdit(containerId) {
   });
   multiEditingRows = [];
   showSaveNotification('❌ Modifications annulées');
-  refreshCurrentView(true);
+  refreshCurrentView();
 }
 
 function clearMultiSelection(containerId) {
@@ -1863,25 +1847,26 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   renderPaginatedTable(containerId, biens);
 }
 
+/* CORRECTION : Largeurs exactes demandées + "Rmpl glb" + champs recherche/par réduits de moitié */
 function buildUnifiedSearchFrame(searchId, biens, containerId) {
   return `
     <div class="unified-search-frame">
       <input type="text" id="${searchId}_code" placeholder="Code" maxlength="6" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Rechercher les codes qui COMMENCENT par ces caractères">
-      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Recherche dans la colonne Année">
+      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:100px; flex:0 0 100px;" data-tooltip="Recherche dans la colonne Année">
       <input type="text" id="${searchId}_numero" placeholder="N°" maxlength="4" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Rechercher les 4 derniers chiffres">
       <input type="text" id="${searchId}_general" placeholder="🔍 Recherche..." oninput="filterTable('${containerId}')" style="width:400px; flex:1 1 400px;" data-tooltip="Recherche globale (désignation, bureau, utilisateur)">
       <input type="number" id="${searchId}_limit" placeholder="Nb" min="1" style="width:80px; flex:0 0 80px;" data-tooltip="Limiter le nombre d'items affichés">
       <div class="separator"></div>
-      <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:220px; flex:1 1 220px;" data-tooltip="Recherche instantanée dans TOUTES les colonnes">
+      <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:200px; flex:1 1 200px;" data-tooltip="Recherche instantanée dans TOUTES les colonnes">
       <div class="search-count" id="${searchId}_count">${biens.length} bien(s)</div>
       <button class="btn btn-primary" onclick="toggleAllCheck('${containerId}')" data-tooltip="Cocher/décocher les biens affichés" style="padding:4px 8px;">☑️ Tout</button>
       <button class="btn" style="background:#6b7280; color:white; padding:4px 8px;" onclick="chooseColumns('${containerId}')" data-tooltip="Afficher/masquer colonnes">👁️</button>
       <div class="separator"></div>
-      <span class="replace-label" data-tooltip="Rechercher cette chaîne dans TOUTES les colonnes">🔁 Remplacement global :</span>
-      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rechercher..." style="flex:1 1 120px;" data-tooltip="Saisir la chaîne à rechercher">
+      <span class="replace-label" data-tooltip="Rechercher cette chaîne dans TOUTES les colonnes">🔁 Rmpl glb :</span>
+      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:1 1 60px; min-width:60px;" data-tooltip="Saisir la chaîne à rechercher">
       <span class="replace-arrow" data-tooltip="Remplacer par">➜</span>
-      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par..." style="flex:1 1 120px;" data-tooltip="Saisir la chaîne de remplacement">
-      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer la chaîne dans toutes les colonnes de la direction">🔄 Remplacer</button>
+      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:1 1 60px; min-width:60px;" data-tooltip="Saisir la chaîne de remplacement">
+      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer la chaîne dans toutes les colonnes de la direction">🔄</button>
       <span class="replace-status" id="${searchId}_replace_status"></span>
     </div>
   `;
@@ -2001,7 +1986,7 @@ async function toggleCheckByDoubleClick(bienId, containerId) {
   if (!bien) return;
   bien.checked = !bien.checked;
   if (bien.checked && !bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
-  await saveDB(); refreshCurrentView(true);
+  await saveDB(); refreshCurrentView();
 }
 
 function getFilteredBiens(containerId) {
@@ -2050,7 +2035,7 @@ async function toggleCheck(bienId, checked) {
   if (!bien) return;
   bien.checked = checked;
   if (checked && !bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
-  await saveDB(); refreshCurrentView(true);
+  await saveDB(); refreshCurrentView();
 }
 
 async function toggleAllCheck(containerId) {
@@ -2071,7 +2056,7 @@ async function toggleAllCheck(containerId) {
   });
   await saveDB();
   showSaveNotification(`✅ ${filteredBiens.length} bien(s) ${targetState ? 'coché(s)' : 'décoché(s)'} !`);
-  refreshCurrentView(true);
+  refreshCurrentView();
 }
 
 function chooseColumns(containerId) {
@@ -2304,12 +2289,12 @@ async function proposeReforme(id, btnElement) {
   if (!bien) return;
   if (btnElement) { const row = btnElement.closest('tr'); if (row) { row.classList.add('row-deleting'); await new Promise(r => setTimeout(r, 600)); } }
   bien.reforme = true;
-  await saveDB(); refreshCurrentView(true);
+  await saveDB(); refreshCurrentView();
 }
 
 async function cancelReforme(id) {
   const b = DB.biens.find(x => x.id === id);
-  if (b) { b.reforme = false; await saveDB(); refreshCurrentView(true); }
+  if (b) { b.reforme = false; await saveDB(); refreshCurrentView(); }
 }
 
 function renderGeneralList() {
@@ -3222,7 +3207,7 @@ async function saveNewBien(force = false) {
   document.getElementById('duplicateWarning').style.display = 'none';
   showSaveNotification(`✅ Enregistré et COCHÉ ! Code: ${finalCode}`);
   updateCodePreview();
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
 }
 
@@ -3233,23 +3218,22 @@ async function deleteBien(id, btnElement) {
   if (!confirm('Supprimer ?')) return;
   if (btnElement) { const row = btnElement.closest('tr'); if (row) { row.classList.add('row-deleting'); await new Promise(r => setTimeout(r, 600)); } }
   DB.biens = DB.biens.filter(x => x.id !== id);
-  await saveDB(); refreshCurrentView(true);
+  await saveDB(); refreshCurrentView();
   buildTabs();
 }
 
 /* ===================================================================
-   CORRECTION CRITIQUE FINALE : IMPORT EXCEL
-   - Input file STATIQUE dans le HTML (jamais cloné)
+   IMPORT EXCEL - SOLUTION FINALE
+   - Input file STATIQUE (jamais cloné)
    - Gestionnaire 'change' attaché UNE SEULE FOIS au démarrage
-   - Workbook stocké dans variable globale currentImportWorkbook
-   - Bouton "Importer" appelle processImport() via onclick dans le HTML
+   - Workbook stocké dans variable globale
+   - Bouton "Importer" avec onclick DIRECT dans le HTML
    =================================================================== */
 
 function openImport(direction) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
   currentImportWorkbook = null;
   
-  // Réinitialiser les champs
   const fileInput = document.getElementById('importFile');
   const sheetSelect = document.getElementById('importSheet');
   const dirSelect = document.getElementById('importDirection');
@@ -3264,9 +3248,13 @@ function openImport(direction) {
   preview.style.display = 'none';
   
   openModal('importModal');
+  console.log('✅ Modal import ouverte');
 }
 
 function processImport() {
+  console.log('🔵 processImport() appelé');
+  console.log('🔍 currentImportWorkbook:', currentImportWorkbook ? 'OK' : 'NULL');
+  
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
   if (!currentImportWorkbook) { 
     alert('❌ Veuillez d\'abord sélectionner un fichier Excel.'); 
@@ -3277,12 +3265,15 @@ function processImport() {
   const dir = document.getElementById('importDirection').value;
   const mode = document.querySelector('input[name="importMode"]:checked').value;
   
+  console.log('🔍 sheet:', sheet, 'dir:', dir, 'mode:', mode);
+  
   if (!sheet) { alert('❌ Feuille requise.'); return; }
   
   try {
     showLoading('Lecture...');
     const ws = currentImportWorkbook.Sheets[sheet];
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
+    console.log('📊 Lignes lues:', rows.length);
     
     if (rows.length < 2) { 
       hideLoading(); 
@@ -3300,6 +3291,7 @@ function processImport() {
     );
   } catch(err) {
     hideLoading();
+    console.error('❌ Erreur import:', err);
     alert('❌ Erreur : ' + err.message);
   }
 }
@@ -3313,7 +3305,6 @@ async function executerImport(importData) {
   let skipped = 0;
   
   if (mode === 'replace') {
-    const beforeCount = DB.biens.filter(b => b.direction === dir).length;
     DB.biens = DB.biens.filter(b => b.direction !== dir);
   }
   
@@ -3359,7 +3350,7 @@ async function executerImport(importData) {
   await saveDB();
   closeModal('importModal');
   currentImportWorkbook = null;
-  refreshCurrentView(true);
+  refreshCurrentView();
   buildTabs();
   
   let message = `✅ ${count} bien(s) ${modeLabel} !`;
@@ -3443,16 +3434,8 @@ document.addEventListener('click', e => { if (e.target.classList.contains('modal
 
 document.addEventListener('keydown', function(e) {
   if (e.key === 'Escape') {
-    if (currentlyEditingCell) { 
-      cancelCellEdit(); 
-      e.preventDefault();
-      return; 
-    }
-    if (currentlyEditingRow) { 
-      cancelInlineEdit(currentlyEditingRow.containerId, true); 
-      e.preventDefault();
-      return; 
-    }
+    if (currentlyEditingCell) { cancelCellEdit(); e.preventDefault(); return; }
+    if (currentlyEditingRow) { cancelInlineEdit(currentlyEditingRow.containerId, true); e.preventDefault(); return; }
     const anyModalOpen = document.querySelector('.modal-overlay.show');
     if (anyModalOpen && anyModalOpen.id !== 'addBienModal') {
       closeModal(anyModalOpen.id);
@@ -3462,42 +3445,26 @@ document.addEventListener('keydown', function(e) {
     const searchInputs = document.querySelectorAll('.unified-search-frame input');
     let hasValue = false;
     searchInputs.forEach(i => { if (i.value) hasValue = true; });
-    
     if (hasValue) {
       searchInputs.forEach(i => { i.value = ''; });
       document.querySelectorAll('[data-biens]').forEach(c => {
         if (c.id) filterTable(c.id);
       });
     }
-    
     const addBienModal = document.getElementById('addBienModal');
     if (addBienModal && addBienModal.classList.contains('show')) {
       const codeInput = document.getElementById('newCodeMat');
-      if (codeInput) {
-        codeInput.focus();
-        codeInput.select();
-        e.preventDefault();
-        return;
-      }
+      if (codeInput) { codeInput.focus(); codeInput.select(); e.preventDefault(); return; }
     }
-    
     const firstCodeInput = document.querySelector('[id$="_search_code"]');
-    if (firstCodeInput) {
-      firstCodeInput.focus();
-      e.preventDefault();
-      return;
-    }
-    
+    if (firstCodeInput) { firstCodeInput.focus(); e.preventDefault(); return; }
     const btnAdd = document.getElementById('btnAddBien');
-    if (btnAdd) {
-      btnAdd.click();
-      e.preventDefault();
-    }
+    if (btnAdd) { btnAdd.click(); e.preventDefault(); }
   }
 });
 
 /* ===================================================================
-   INITIALISATION AU DÉMARRAGE : 
+   INITIALISATION AU DÉMARRAGE :
    - Attacher le gestionnaire 'change' sur l'input file STATIQUE
    - Cela se fait UNE SEULE FOIS au chargement de la page
    =================================================================== */
@@ -3506,9 +3473,15 @@ document.addEventListener('DOMContentLoaded', function() {
   
   const fileInput = document.getElementById('importFile');
   if (fileInput) {
+    console.log('✅ Input file trouvé, attachement du gestionnaire change...');
     fileInput.addEventListener('change', function(e) {
+      console.log('📄 Changement de fichier détecté');
       const file = e.target.files[0];
-      if (!file) return;
+      if (!file) {
+        console.log('⚠️ Pas de fichier');
+        return;
+      }
+      console.log('📄 Fichier:', file.name, 'Taille:', file.size);
       
       const fileStatus = document.getElementById('importFileStatus');
       const preview = document.getElementById('importPreview');
@@ -3520,12 +3493,14 @@ document.addEventListener('DOMContentLoaded', function() {
       const reader = new FileReader();
       reader.onload = function(ev) {
         try {
+          console.log('📖 Lecture du fichier...');
           const data = new Uint8Array(ev.target.result);
           const wb = XLSX.read(data, { type: 'array' });
           currentImportWorkbook = wb;
           
           sheetSelect.innerHTML = wb.SheetNames.map(s => `<option value="${s}">${s}</option>`).join('');
           
+          console.log('✅ Feuilles trouvées:', wb.SheetNames);
           fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
           fileStatus.style.color = '#059669';
           
@@ -3537,17 +3512,22 @@ document.addEventListener('DOMContentLoaded', function() {
               <b>Colonnes :</b> ${(rows[0] || []).slice(0, 5).map(h => String(h || '')).join(', ')}${(rows[0] || []).length > 5 ? '...' : ''}`;
           }
         } catch(err) {
+          console.error('❌ Erreur lecture:', err);
           fileStatus.textContent = `❌ Erreur: ${err.message}`;
           fileStatus.style.color = '#dc2626';
           alert('❌ Erreur de lecture : ' + err.message);
         }
       };
       reader.onerror = function() {
+        console.error('❌ FileReader error');
         fileStatus.textContent = '❌ Erreur de lecture';
         fileStatus.style.color = '#dc2626';
       };
       reader.readAsArrayBuffer(file);
     });
+    console.log('✅ Gestionnaire change attaché avec succès');
+  } else {
+    console.error('❌ ERREUR CRITIQUE : Input file non trouvé !');
   }
 });
 
