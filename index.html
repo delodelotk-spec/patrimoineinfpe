@@ -67,6 +67,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-export-noncoches { background: #0891b2; padding: 6px 12px; }
 .btn-export-user { background: #7c3aed; padding: 6px 12px; }
 .btn-year-switch { background: var(--year-color); padding: 6px 12px; }
+.btn-year-delete { background: #dc2626; padding: 6px 12px; }
 .btn-delete-search { background: #dc2626; padding: 4px 8px; font-size: 10px; }
 .btn-doublons { background: #dc2626; padding: 6px 12px; }
 .btn-close-modal { background: #6b7280; padding: 8px 16px; }
@@ -108,6 +109,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .modal { background: white; border-radius: 8px; min-width: 600px; max-width: 95vw; max-height: 90vh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: absolute; }
 .modal-header { background: var(--primary); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
 .modal-header.year-header { background: var(--year-color); }
+.modal-header.danger-header { background: var(--danger); }
 .modal-close { background: transparent; border: none; color: white; font-size: 20px; cursor: pointer; }
 .modal-body { padding: 20px; }
 .form-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 15px; }
@@ -162,6 +164,10 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .year-switch-box select, .year-switch-box input { width: 100%; padding: 8px; border: 2px solid var(--year-color); border-radius: 4px; font-size: 13px; }
 .year-info { background: #fef3c7; border-left: 4px solid var(--warning); padding: 10px; margin: 10px 0; font-size: 11px; color: #92400e; border-radius: 4px; }
 .year-warning { background: #fee2e2; border: 2px solid var(--danger); border-radius: 6px; padding: 10px; margin-top: 15px; font-size: 11px; color: #991b1b; }
+.year-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 15px 0; }
+.year-stat-card { background: white; padding: 12px; border-radius: 6px; border: 2px solid var(--year-color); text-align: center; }
+.year-stat-card h5 { color: var(--year-color); font-size: 11px; margin-bottom: 5px; }
+.year-stat-card .value { font-size: 20px; font-weight: bold; color: var(--primary); }
 </style>
 </head>
 <body>
@@ -192,6 +198,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
       <button onclick="openModal('passwordModal')" data-tooltip="Modifier votre mot de passe">🔑 Mot de passe</button>
       <button onclick="openModal('cloudModal')" data-tooltip="Configurer et synchroniser avec Supabase">☁️ Synchronisation</button>
       <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Basculer l'inventaire de l'année n vers l'année n+1 (Admin uniquement)">📅 Bascule n → n+1</button>
+      <button id="btnYearDeleteHeader" onclick="openYearDeleteModal()" style="display:none; background:var(--danger);" data-tooltip="Supprimer une année d'inventaire (Admin uniquement)">🗑️ Suppr. année</button>
       <button onclick="doLogout()" data-tooltip="Vous déconnecter">🚪 Déconnexion</button>
     </div>
   </div>
@@ -320,7 +327,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL IMPORT EXCEL - SOLUTION FINALE : onchange INLINE dans HTML -->
+<!-- MODAL IMPORT EXCEL -->
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
@@ -392,6 +399,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
+<!-- MODAL BASCULE ANNÉE N → N+1 -->
 <div class="modal-overlay" id="yearSwitchModal">
   <div class="modal" style="width:650px;">
     <div class="modal-header year-header">
@@ -417,6 +425,33 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <div class="modal-footer">
       <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Lancer le basculement (double MDP requis)">📅 Basculer vers n+1</button>
       <button class="btn btn-close-modal" onclick="closeModal('yearSwitchModal')">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- NOUVEAU : MODAL SUPPRESSION D'ANNÉE -->
+<div class="modal-overlay" id="yearDeleteModal">
+  <div class="modal" style="width:600px;">
+    <div class="modal-header danger-header">
+      <h3>🗑️ Supprimer une année d'inventaire</h3>
+      <button class="modal-close" onclick="closeModal('yearDeleteModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="year-warning" style="margin-top:0;">
+        <b>⚠️ ATTENTION :</b> Cette opération est <b>IRRÉVERSIBLE</b>. Tous les biens de l'année sélectionnée seront définitivement supprimés (y compris les biens HU, mutés et en réforme).
+      </div>
+      <div style="margin-top:15px;">
+        <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📆 Année à supprimer :</label>
+        <select id="yearDeleteSelect" onchange="updateYearDeletePreview()" style="width:100%; padding:10px; border:2px solid var(--danger); border-radius:6px; font-size:14px; font-weight:bold;"></select>
+      </div>
+      <div id="yearDeletePreview" style="margin-top:15px;"></div>
+      <div class="year-warning" style="margin-top:15px;">
+        🔐 <b>Double authentification requise</b> : Kargougou + ktibw
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-year-delete" onclick="confirmYearDelete()" data-tooltip="Supprimer définitivement l'année sélectionnée">🗑️ Supprimer l'année</button>
+      <button class="btn btn-close-modal" onclick="closeModal('yearDeleteModal')">Annuler</button>
     </div>
   </div>
 </div>
@@ -750,6 +785,7 @@ async function doLogin() {
   document.getElementById('currentUserDisplay').textContent = '👤 ' + user.prenom + ' ' + user.nom + ' (' + user.type + ')';
   document.getElementById('loginError').textContent = '';
   document.getElementById('btnYearSwitchHeader').style.display = isAdmin() ? 'inline-block' : 'none';
+  document.getElementById('btnYearDeleteHeader').style.display = isAdmin() ? 'inline-block' : 'none';
   initApp();
 }
 
@@ -812,7 +848,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '32.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '33.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -3830,6 +3866,174 @@ async function executerYearSwitch(sourceYear, targetYear, biensACopier, biensExi
 }
 
 /* ===================================================================
+   NOUVEAU : SUPPRESSION D'ANNÉE (ADMIN UNIQUEMENT)
+   =================================================================== */
+
+function openYearDeleteModal() {
+  if (!isAdmin()) { alert('⛔ Admin uniquement.'); return; }
+  
+  const years = getAvailableYears();
+  const currentYear = getCurrentYear();
+  
+  // Exclure l'année courante de la liste des années supprimables
+  const yearsDeletable = years.filter(y => y !== currentYear);
+  
+  if (yearsDeletable.length === 0) {
+    alert('⚠️ Aucune année supprimable.\n\nVous ne pouvez pas supprimer l\'année courante (' + currentYear + ').\nSupprimez d\'abord les biens de cette année manuellement.');
+    return;
+  }
+  
+  const select = document.getElementById('yearDeleteSelect');
+  select.innerHTML = '';
+  yearsDeletable.forEach(y => {
+    const count = DB.biens.filter(b => getBienYear(b) === y).length;
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = `${y} (${count} bien(s) au total)`;
+    select.appendChild(opt);
+  });
+  
+  updateYearDeletePreview();
+  openModal('yearDeleteModal');
+}
+
+function updateYearDeletePreview() {
+  const year = parseInt(document.getElementById('yearDeleteSelect').value);
+  const preview = document.getElementById('yearDeletePreview');
+  
+  if (!year) {
+    preview.innerHTML = '';
+    return;
+  }
+  
+  const biensAnnee = DB.biens.filter(b => getBienYear(b) === year);
+  const parStatut = {
+    'Cochés': biensAnnee.filter(b => b.checked && !b.reforme && !b.hors_usage && !b.mutated).length,
+    'Non cochés': biensAnnee.filter(b => !b.checked && !b.reforme && !b.hors_usage && !b.mutated).length,
+    'Hors d\'usage': biensAnnee.filter(b => b.hors_usage).length,
+    'Mutés': biensAnnee.filter(b => b.mutated).length,
+    'Réformes': biensAnnee.filter(b => b.reforme).length
+  };
+  
+  const parDir = {};
+  biensAnnee.forEach(b => {
+    parDir[b.direction] = (parDir[b.direction] || 0) + 1;
+  });
+  
+  let html = `
+    <div class="year-stats">
+      <div class="year-stat-card">
+        <h5>📦 Total biens</h5>
+        <div class="value">${biensAnnee.length}</div>
+      </div>
+      <div class="year-stat-card">
+        <h5>✅ Cochés</h5>
+        <div class="value" style="color:#059669;">${parStatut['Cochés']}</div>
+      </div>
+      <div class="year-stat-card">
+        <h5>❌ Non cochés</h5>
+        <div class="value" style="color:#0891b2;">${parStatut['Non cochés']}</div>
+      </div>
+      <div class="year-stat-card">
+        <h5>🚫 Hors d'usage</h5>
+        <div class="value" style="color:#78350f;">${parStatut['Hors d\'usage']}</div>
+      </div>
+      <div class="year-stat-card">
+        <h5>🔄 Mutés</h5>
+        <div class="value" style="color:#0c4a6e;">${parStatut['Mutés']}</div>
+      </div>
+      <div class="year-stat-card">
+        <h5>📝 Réformes</h5>
+        <div class="value" style="color:#5b21b6;">${parStatut['Réformes']}</div>
+      </div>
+    </div>
+    <div style="margin-top:10px; padding:10px; background:#fee2e2; border-radius:4px; border:2px solid var(--danger);">
+      <b>📊 Répartition par direction :</b>
+      <div style="margin-top:5px; max-height:150px; overflow:auto; font-size:11px;">
+  `;
+  
+  Object.entries(parDir).sort((a, b) => b[1] - a[1]).forEach(([dir, count]) => {
+    html += `<div>• ${dir}: <b>${count}</b></div>`;
+  });
+  
+  html += `
+      </div>
+    </div>
+    <div style="margin-top:10px; padding:10px; background:#fef3c7; border-radius:4px; border:2px solid var(--warning); font-size:11px;">
+      ⚠️ <b>TOUS</b> ces biens seront <b>DÉFINITIVEMENT supprimés</b>. Cette action ne peut pas être annulée.
+    </div>
+  `;
+  
+  preview.innerHTML = html;
+}
+
+function confirmYearDelete() {
+  const year = parseInt(document.getElementById('yearDeleteSelect').value);
+  
+  if (!year) {
+    alert('❌ Veuillez sélectionner une année.');
+    return;
+  }
+  
+  const biensAnnee = DB.biens.filter(b => getBienYear(b) === year);
+  
+  if (biensAnnee.length === 0) {
+    alert('⚠️ Aucun bien trouvé pour cette année.');
+    return;
+  }
+  
+  const message = `🗑️ SUPPRESSION DÉFINITIVE DE L'ANNÉE ${year}\n\n` +
+    `📦 ${biensAnnee.length} bien(s) seront supprimés :\n` +
+    `  • ${biensAnnee.filter(b => b.checked && !b.reforme && !b.hors_usage && !b.mutated).length} coché(s)\n` +
+    `  • ${biensAnnee.filter(b => !b.checked && !b.reforme && !b.hors_usage && !b.mutated).length} non coché(s)\n` +
+    `  • ${biensAnnee.filter(b => b.hors_usage).length} hors d'usage\n` +
+    `  • ${biensAnnee.filter(b => b.mutated).length} muté(s)\n` +
+    `  • ${biensAnnee.filter(b => b.reforme).length} réforme(s)\n\n` +
+    `⚠️ CETTE ACTION EST IRRÉVERSIBLE !\n\n` +
+    `Confirmer la suppression ?`;
+  
+  if (!confirm(message)) return;
+  
+  requestPasswordVerification(
+    `Supprimer définitivement l'année ${year} (${biensAnnee.length} bien(s))`,
+    () => executerYearDelete(year, biensAnnee)
+  );
+}
+
+async function executerYearDelete(year, biensAnnee) {
+  const count = biensAnnee.length;
+  const idsToDelete = new Set(biensAnnee.map(b => b.id));
+  
+  DB.biens = DB.biens.filter(b => !idsToDelete.has(b.id));
+  
+  DB.actions.push({
+    date: new Date().toISOString(),
+    user: DB.currentUser?.username || 'inconnu',
+    action: `SUPPRESSION ANNÉE ${year} : ${count} bien(s) définitivement supprimé(s)`
+  });
+  
+  await saveDB();
+  closeModal('yearDeleteModal');
+  
+  // Si l'année supprimée était l'année courante, basculer vers l'année la plus récente
+  if (currentGlobalYear === year) {
+    const years = getAvailableYears();
+    currentGlobalYear = years[0] || getCurrentYear();
+    const yearSelect = document.getElementById('globalYearSelector');
+    if (yearSelect) {
+      updateGlobalYearSelector();
+      yearSelect.value = currentGlobalYear;
+    }
+  }
+  
+  refreshCurrentView();
+  buildTabs();
+  
+  alert(`✅ Année ${year} supprimée avec succès !\n\n🗑️ ${count} bien(s) définitivement supprimé(s).\n\n📅 Vous êtes maintenant sur l'année ${currentGlobalYear}.`);
+  showSaveNotification(`✅ Année ${year} supprimée : ${count} bien(s)`);
+}
+
+/* ===================================================================
    INITIALISATION
    =================================================================== */
 document.addEventListener('DOMContentLoaded', function() {
@@ -3850,6 +4054,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('app').style.display = 'block';
       document.getElementById('currentUserDisplay').textContent = '👤 ' + DB.currentUser.prenom + ' ' + DB.currentUser.nom + ' (' + DB.currentUser.type + ')';
       document.getElementById('btnYearSwitchHeader').style.display = isAdmin() ? 'inline-block' : 'none';
+      document.getElementById('btnYearDeleteHeader').style.display = isAdmin() ? 'inline-block' : 'none';
       initApp();
     }
     console.log('✅ Application initialisée avec succès');
