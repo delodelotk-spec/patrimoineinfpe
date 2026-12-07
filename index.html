@@ -7,7 +7,7 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.0/dist/umd/supabase.min.js"></script>
 <style>
-:root { --primary: #1e3a8a; --primary-light: #3b82f6; --danger: #ef4444; --success: #10b981; --warning: #f59e0b; --info: #06b6d4; --bg: #f0f4f8; --hu-color: #78350f; --mut-color: #0c4a6e; }
+:root { --primary: #1e3a8a; --primary-light: #3b82f6; --danger: #ef4444; --success: #10b981; --warning: #f59e0b; --info: #06b6d4; --bg: #f0f4f8; --hu-color: #78350f; --mut-color: #0c4a6e; --year-color: #9333ea; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background: var(--bg); color: #1a202c; }
 .dynamic-tooltip { position: fixed; background: #dbeafe; color: #1e3a8a; padding: 10px 14px; border-radius: 8px; font-size: 9pt; white-space: pre-wrap; word-wrap: break-word; z-index: 999999; box-shadow: 0 6px 20px rgba(0,0,0,0.4); pointer-events: none; max-width: 400px; min-width: 200px; text-align: left; line-height: 1.5; border: 2px solid #3b82f6; font-weight: 500; }
@@ -19,20 +19,21 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background:
 .login-box h2 { color: var(--primary); margin-bottom: 20px; text-align: center; }
 .login-box input { width: 100%; padding: 10px; margin: 8px 0; border: 2px solid var(--primary); border-radius: 4px; }
 .login-box button { width: 100%; padding: 10px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; margin-top: 10px; font-weight: bold; }
-#appHeader { background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; }
+#appHeader { background: var(--primary); color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
 #appHeader h1 { font-size: 16px; }
 #appHeader .user-info { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
 #appHeader button { background: var(--primary-light); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; }
+.year-selector { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 6px; }
+.year-selector label { font-size: 11px; font-weight: bold; color: white; }
+.year-selector select { padding: 4px 8px; border: 2px solid white; border-radius: 4px; font-size: 12px; font-weight: bold; background: white; color: var(--primary); cursor: pointer; min-width: 80px; }
 #tabsContainer { background: white; border-bottom: 2px solid var(--primary); display: flex; flex-wrap: wrap; padding: 0 10px; align-items: center; gap: 5px; }
 .tab-btn { padding: 10px 14px; background: transparent; border: none; cursor: pointer; font-size: 12px; color: var(--primary); border-bottom: 3px solid transparent; }
 .tab-btn:hover { background: #e0e7ff; }
 .tab-btn.active { background: var(--primary); color: white; border-bottom: 3px solid var(--warning); font-weight: bold; }
 .nav-combobox { margin-left: auto; padding: 8px 30px 8px 12px; border: 2px solid var(--primary); border-radius: 6px; font-size: 13px; background: white; color: var(--primary); font-weight: bold; cursor: pointer; min-width: 300px; max-width: 450px; -webkit-appearance: none; appearance: none; background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231e3a8a' stroke-width='2'%3e%3cpolyline points='6 9 12 15 18 9'/%3e%3c/svg%3e"); background-repeat: no-repeat; background-position: right 8px center; background-size: 16px; }
 #contentArea { padding: 15px; height: calc(100vh - 110px); overflow: auto; }
-
-/* CORRECTION : hover limité aux td du tbody, pas aux th */
 table.patrimoine-table { width: 100%; border-collapse: collapse; background: white; font-size: 12px; border: 2px solid red; }
-table.patrimoine-table thead { position: sticky; top: 0; background: var(--primary); color: white; z-index: 5; }
+table.patrimoine-table thead { position: sticky; top: 0; z-index: 5; }
 table.patrimoine-table thead tr { background: var(--primary) !important; }
 table.patrimoine-table th { padding: 8px; border: 1px solid black; text-align: left; font-weight: bold; background: var(--primary) !important; color: white !important; }
 table.patrimoine-table td { padding: 4px 6px; border: 1px solid black; transition: background 0.3s; }
@@ -47,7 +48,6 @@ td.cell-editing { padding: 2px !important; background: #fef9c3 !important; }
 td.cell-editing input, td.cell-editing select { width: 100%; padding: 4px; border: 2px solid var(--primary-light); border-radius: 3px; font-size: 11px; }
 td.editing { padding: 2px !important; }
 td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px solid var(--primary-light); border-radius: 3px; font-size: 11px; }
-
 .sub-content-title { background: linear-gradient(to right, #dbeafe, #eff6ff); border-left: 5px solid var(--primary); padding: 12px 18px; margin: 15px 0 12px 0; border-radius: 6px; font-size: 16px; font-weight: bold; color: var(--primary); display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .sub-content-title.hu-title { background: linear-gradient(to right, #fef3c7, #fffbeb); border-left-color: var(--hu-color); color: var(--hu-color); }
 .sub-content-title.mut-title { background: linear-gradient(to right, #cffafe, #ecfeff); border-left-color: var(--mut-color); color: var(--mut-color); }
@@ -66,6 +66,8 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-export-coches { background: #059669; padding: 6px 12px; }
 .btn-export-noncoches { background: #0891b2; padding: 6px 12px; }
 .btn-export-user { background: #7c3aed; padding: 6px 12px; }
+.btn-year-switch { background: var(--year-color); padding: 6px 12px; }
+.btn-delete-search { background: #dc2626; padding: 4px 8px; font-size: 10px; }
 .btn-doublons { background: #dc2626; padding: 6px 12px; }
 .btn-close-modal { background: #6b7280; padding: 8px 16px; }
 .btn-hu { background: var(--hu-color); padding: 4px 8px; font-size: 10px; }
@@ -77,8 +79,6 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .btn-cancel-multi { background: #6b7280; padding: 6px 12px; }
 .btn-replace-global { background: #7c3aed; padding: 6px 12px; }
 .btn:hover { opacity: 0.85; }
-
-/* CORRECTION : police 14pt pour tous les champs de recherche */
 .unified-search-frame { display: flex; gap: 4px; flex-wrap: nowrap; align-items: center; padding: 6px 8px; background: linear-gradient(to right, #eff6ff, #f5f3ff); border: 2px solid var(--primary); border-radius: 6px; margin-bottom: 10px; width: 100%; overflow-x: auto; }
 .unified-search-frame input { padding: 4px 6px; border: 2px solid var(--primary); border-radius: 4px; font-size: 14pt; font-family: 'Segoe UI', Tahoma, sans-serif; }
 .unified-search-frame input:focus { outline: none; border-color: var(--primary-light); }
@@ -88,11 +88,9 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .unified-search-frame .replace-input { border-color: #8b5cf6 !important; background: #faf5ff; }
 .unified-search-frame .replace-status { font-size: 12pt; color: #5b21b6; font-weight: bold; white-space: nowrap; min-width: 80px; }
 .unified-search-frame .separator { width: 2px; height: 28px; background: #cbd5e1; border-radius: 1px; flex-shrink: 0; }
-
 .user-export-bar { display: flex; gap: 8px; align-items: center; padding: 8px 12px; background: #faf5ff; border: 2px solid #7c3aed; border-radius: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .user-export-bar label { font-weight: bold; color: #5b21b6; font-size: 14pt; white-space: nowrap; }
-.user-export-bar select { padding: 4px 8px; border: 2px solid #8b5cf6; border-radius: 4px; font-size: 14pt; min-width: 200px; background: white; color: #5b21b6; font-weight: bold; font-family: 'Segoe UI', Tahoma, sans-serif; }
-
+.user-export-bar select { padding: 4px 8px; border: 2px solid #8b5cf6; border-radius: 4px; font-size: 14pt; min-width: 200px; background: white; color: #5b21b6; font-weight: bold; }
 .multi-edit-bar { display: flex; gap: 6px; align-items: center; padding: 8px; background: #fef3c7; border: 2px solid var(--warning); border-radius: 6px; margin-bottom: 10px; flex-wrap: wrap; }
 .multi-edit-bar label { font-weight: bold; color: #92400e; font-size: 11px; }
 .multi-edit-bar .count { font-weight: bold; color: #92400e; }
@@ -109,6 +107,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .modal-overlay.show { display: flex; }
 .modal { background: white; border-radius: 8px; min-width: 600px; max-width: 95vw; max-height: 90vh; overflow: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.4); position: absolute; }
 .modal-header { background: var(--primary); color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+.modal-header.year-header { background: var(--year-color); }
 .modal-close { background: transparent; border: none; color: white; font-size: 20px; cursor: pointer; }
 .modal-body { padding: 20px; }
 .form-line { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin-bottom: 15px; }
@@ -157,6 +156,12 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 .import-mode-box { display: flex; gap: 10px; align-items: center; padding: 10px; background: #fef3c7; border: 2px solid var(--warning); border-radius: 6px; margin-bottom: 10px; }
 .import-mode-box label { font-weight: bold; color: #92400e; font-size: 11px; }
 .import-mode-box input[type="radio"] { margin-right: 4px; }
+.year-switch-box { background: #faf5ff; border: 2px solid var(--year-color); border-radius: 8px; padding: 15px; margin: 15px 0; }
+.year-switch-box h4 { color: var(--year-color); margin-bottom: 10px; }
+.year-switch-box label { display: block; margin: 8px 0 4px 0; font-weight: bold; color: #5b21b6; }
+.year-switch-box select, .year-switch-box input { width: 100%; padding: 8px; border: 2px solid var(--year-color); border-radius: 4px; font-size: 13px; }
+.year-info { background: #fef3c7; border-left: 4px solid var(--warning); padding: 10px; margin: 10px 0; font-size: 11px; color: #92400e; border-radius: 4px; }
+.year-warning { background: #fee2e2; border: 2px solid var(--danger); border-radius: 6px; padding: 10px; margin-top: 15px; font-size: 11px; color: #991b1b; }
 </style>
 </head>
 <body>
@@ -180,8 +185,13 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
       <span id="currentUserDisplay"></span>
       <span id="supabaseStatus"></span>
       <span id="storageIndicator" class="storage-indicator">💾 0 Mo</span>
+      <div class="year-selector" data-tooltip="Naviguer entre les années d'inventaire">
+        <label>📅 Année :</label>
+        <select id="globalYearSelector" onchange="changeGlobalYear(this.value)"></select>
+      </div>
       <button onclick="openModal('passwordModal')" data-tooltip="Modifier votre mot de passe">🔑 Mot de passe</button>
       <button onclick="openModal('cloudModal')" data-tooltip="Configurer et synchroniser avec Supabase">☁️ Synchronisation</button>
+      <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Basculer l'inventaire de l'année n vers l'année n+1 (Admin uniquement)">📅 Bascule n → n+1</button>
       <button onclick="doLogout()" data-tooltip="Vous déconnecter">🚪 Déconnexion</button>
     </div>
   </div>
@@ -310,7 +320,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL IMPORT EXCEL - INPUT FILE STATIQUE -->
+<!-- MODAL IMPORT EXCEL - SOLUTION FINALE : onchange INLINE dans HTML -->
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
@@ -321,7 +331,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <label data-tooltip="Remplacer toute la liste par les biens importés"><input type="radio" name="importMode" value="replace"> Remplacer</label>
       </div>
       <label>📄 Fichier Excel</label>
-      <input type="file" id="importFile" accept=".xlsx,.xls">
+      <input type="file" id="importFile" accept=".xlsx,.xls" onchange="handleImportFileChange(this)">
       <div id="importFileStatus" style="font-size:11px; margin-top:5px; color:#6b7280;">Aucun fichier sélectionné</div>
       <label>📑 Feuille</label>
       <select id="importSheet"><option value="">-- Choisir un fichier d'abord --</option></select>
@@ -382,6 +392,35 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
+<div class="modal-overlay" id="yearSwitchModal">
+  <div class="modal" style="width:650px;">
+    <div class="modal-header year-header">
+      <h3>📅 Bascule d'inventaire année n → n+1</h3>
+      <button class="modal-close" onclick="closeModal('yearSwitchModal')">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="year-switch-box">
+        <h4>⚙️ Configuration du basculement</h4>
+        <div class="year-info">
+          💡 Cette opération va créer une copie de tous les biens <b>COCHÉS</b> de l'année source vers l'année cible. Les biens copiés seront marqués comme <b>NON COCHÉS</b> pour permettre un nouvel inventaire. Les biens de l'année source restent intacts.
+        </div>
+        <label>📆 Année source (année n) :</label>
+        <select id="yearSwitchSource" onchange="updateYearSwitchPreview()"></select>
+        <label>📆 Année cible (année n+1) :</label>
+        <input type="number" id="yearSwitchTarget" min="2020" max="2100" onchange="updateYearSwitchPreview()">
+        <div id="yearSwitchPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:4px; font-size:11px;"></div>
+      </div>
+      <div class="year-warning">
+        <b>⚠️ ATTENTION :</b> Cette opération nécessite une double authentification admin et est <b>IRRÉVERSIBLE</b>. Assurez-vous d'avoir une sauvegarde avant de procéder.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Lancer le basculement (double MDP requis)">📅 Basculer vers n+1</button>
+      <button class="btn btn-close-modal" onclick="closeModal('yearSwitchModal')">Annuler</button>
+    </div>
+  </div>
+</div>
+
 <script>
 const DIRECTIONS = ["Agence Comptable","Bureau comptable Matières principal","Direction de la Formation continue et de la Recherche-action","Direction de l'Administration des Finances","Direction du contrôle des marchés et des engagements financiers","Direction des Etudes et des Stages","Direction des Ressources humaines","Direction générale","Direction régionale de l'INFPE de Bankui","Direction régionale de l'INFPE de Oubri","Direction régionale de l'INFPE de Yaadga","Direction régionale de l'INFPE du Djôrô","Direction régionale de l'INFPE du Goulmou","Direction régionale de l'INFPE du Guiriko","Direction régionale de l'INFPE du Liptako","Direction régionale de l'INFPE du Nakambé","Secrétariat général"];
 const DIR_COLORS = ["#1e3a8a","#0e7490","#047857","#65a30d","#ca8a04","#ea580c","#dc2626","#9333ea","#c026d3","#db2777","#0d9488","#059669","#4f46e5","#7c3aed","#2563eb","#0891b2","#16a34a"];
@@ -405,6 +444,7 @@ let currentlyEditingCell = null;
 let currentSyntheseCode = null;
 let currentSyntheseBiens = [];
 let currentImportWorkbook = null;
+let currentGlobalYear = new Date().getFullYear();
 
 const DEFAULT_SUPABASE_URL = 'https://jpzbdhmktvbwzhhmxmaz.supabase.co';
 const DEFAULT_SUPABASE_KEY = 'sb_publishable_JbAgx2R8-dg3Uk-27Tr4Zw_lRFAP-wu';
@@ -464,6 +504,7 @@ function positionTooltip(e, tooltip) {
 }
 
 function getDateSuffix() { return new Date().toISOString().split('T')[0]; }
+function getCurrentYear() { return new Date().getFullYear(); }
 function cleanFilename(name) { return name.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 50); }
 function isAdmin() { return DB.currentUser && DB.currentUser.type === 'Administrateur'; }
 function showLoading(text = 'Veuillez patienter...') { document.getElementById('loadingText').textContent = text; document.getElementById('loadingOverlay').classList.add('show'); }
@@ -503,14 +544,63 @@ function confirmPasswordVerify() {
   }
 }
 
+/* ===== GESTION DES ANNÉES ===== */
+function getAvailableYears() {
+  const years = new Set();
+  years.add(getCurrentYear());
+  DB.biens.forEach(b => {
+    if (b.annee_inventaire) years.add(parseInt(b.annee_inventaire));
+  });
+  return [...years].sort((a, b) => b - a);
+}
+
+function getBienYear(bien) {
+  return bien.annee_inventaire ? parseInt(bien.annee_inventaire) : getCurrentYear();
+}
+
+function updateGlobalYearSelector() {
+  const select = document.getElementById('globalYearSelector');
+  if (!select) return;
+  const years = getAvailableYears();
+  const currentValue = select.value || currentGlobalYear;
+  select.innerHTML = '';
+  years.forEach(y => {
+    const count = DB.biens.filter(b => getBienYear(b) === y && !b.reforme && !b.hors_usage && !b.mutated).length;
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = `${y} (${count})`;
+    if (y == currentValue) opt.selected = true;
+    select.appendChild(opt);
+  });
+  if (!years.includes(parseInt(currentValue))) {
+    currentGlobalYear = years[0] || getCurrentYear();
+    select.value = currentGlobalYear;
+  } else {
+    currentGlobalYear = parseInt(currentValue);
+  }
+}
+
+function changeGlobalYear(year) {
+  currentGlobalYear = parseInt(year);
+  console.log('📅 Année sélectionnée :', currentGlobalYear);
+  refreshCurrentView();
+  buildTabs();
+}
+
+function filterByGlobalYear(biens) {
+  return biens.filter(b => getBienYear(b) === currentGlobalYear);
+}
+
 function supprimerDoublonsAutomatiquement() {
   const codeCounts = {};
   const idsADelete = new Set();
   let count = 0;
   DB.biens.forEach(b => {
     const code = (b['CODE MATIERE'] || '').trim();
+    const year = getBienYear(b);
+    const key = `${code}_${year}_${b.direction}`;
     if (!code) return;
-    if (!codeCounts[code]) codeCounts[code] = b.id;
+    if (!codeCounts[key]) codeCounts[key] = b.id;
     else { idsADelete.add(b.id); count++; }
   });
   if (count > 0) {
@@ -523,7 +613,7 @@ function supprimerDoublonsAutomatiquement() {
 
 function openIDB() {
   return new Promise((resolve, reject) => {
-    const req = indexedDB.open(DB_NAME, 3);
+    const req = indexedDB.open(DB_NAME, 5);
     req.onupgradeneeded = e => {
       const db = e.target.result;
       if (!db.objectStoreNames.contains('biens')) db.createObjectStore('biens', { keyPath: 'id' });
@@ -544,6 +634,13 @@ async function loadFromIDB() {
     const refs = await new Promise(r => { const req = tx.objectStore('refs').getAll(); req.onsuccess = () => r(req.result); });
     const settings = await new Promise(r => { const req = tx.objectStore('settings').getAll(); req.onsuccess = () => r(req.result); });
     DB.biens = biens || []; DB.users = users || [];
+    let migrated = false;
+    DB.biens.forEach(b => {
+      if (!b.annee_inventaire) {
+        b.annee_inventaire = getCurrentYear();
+        migrated = true;
+      }
+    });
     refs.forEach(r => {
       if (r.key === 'nomenclature') DB.nomenclature = r.value || {};
       else if (r.key === 'personnel') DB.personnel = r.value || [];
@@ -554,10 +651,11 @@ async function loadFromIDB() {
     DB.currentUser = null;
     if (DB.users.length === 0) {
       DB.users = [{ username: 'admin', password: 'admin', type: 'Administrateur', nom: 'Administrateur', prenom: 'Principal', directions: [...DIRECTIONS] }];
-      await saveDB();
     }
     const nbDoublons = supprimerDoublonsAutomatiquement();
-    if (nbDoublons > 0) await saveDB();
+    await saveDB();
+    if (nbDoublons > 0) showSaveNotification(`✅ ${nbDoublons} doublon(s) supprimé(s)`);
+    if (migrated) console.log(`✅ Migration année : ${DB.biens.length} bien(s)`);
     updateStorageIndicator();
   } catch(e) { console.error(e); }
 }
@@ -651,6 +749,7 @@ async function doLogin() {
   document.getElementById('app').style.display = 'block';
   document.getElementById('currentUserDisplay').textContent = '👤 ' + user.prenom + ' ' + user.nom + ' (' + user.type + ')';
   document.getElementById('loginError').textContent = '';
+  document.getElementById('btnYearSwitchHeader').style.display = isAdmin() ? 'inline-block' : 'none';
   initApp();
 }
 
@@ -713,7 +812,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '26.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '32.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -780,16 +879,18 @@ function getComboboxItems() {
   const items = [];
   allowedDirs.forEach(dir => {
     const dirId = 'dir_' + dir.replace(/[^a-zA-Z0-9]/g, '_');
-    const huCount = DB.biens.filter(b => b.direction === dir && b.hors_usage).length;
-    const mutCount = DB.biens.filter(b => b.direction === dir && b.mutated).length;
+    const dirBiens = filterByGlobalYear(DB.biens.filter(b => b.direction === dir));
+    const huCount = dirBiens.filter(b => b.hors_usage).length;
+    const mutCount = dirBiens.filter(b => b.mutated).length;
     items.push({ type: 'direction', value: dirId, label: '🏢 ' + dir, dirName: dir });
     items.push({ type: 'direction_hu', value: dirId + '_hu', label: `🚫 ${dir} - HU (${huCount})`, dirName: dir });
     items.push({ type: 'direction_mutated', value: dirId + '_mutated', label: `🔄 ${dir} - Mutés (${mutCount})`, dirName: dir });
   });
   items.push({ type: 'resume', value: 'resume', label: '📋 Résumé', dirName: null });
   items.push({ type: 'resumeNonCoches', value: 'resumeNonCoches', label: '📋 Résumé non cochés', dirName: null });
-  const huGlobalCount = DB.biens.filter(b => b.hors_usage).length;
-  const mutGlobalCount = DB.biens.filter(b => b.mutated).length;
+  const yearBiens = filterByGlobalYear(DB.biens);
+  const huGlobalCount = yearBiens.filter(b => b.hors_usage).length;
+  const mutGlobalCount = yearBiens.filter(b => b.mutated).length;
   items.push({ type: 'hu_global', value: 'hu_global', label: `🚫 Hors d'usage Global (${huGlobalCount})`, dirName: null });
   items.push({ type: 'mutated_global', value: 'mutated_global', label: `🔄 Biens mutés Global (${mutGlobalCount})`, dirName: null });
   items.sort((a, b) => {
@@ -819,8 +920,12 @@ function buildTabs() {
   });
   const allOptions = Array.from(combobox.options).filter(o => o.value !== '');
   if (allOptions.length > 0) {
-    combobox.value = allOptions[0].value;
-    currentComboboxValue = allOptions[0].value;
+    if (!combobox.value || !allOptions.find(o => o.value === combobox.value)) {
+      combobox.value = allOptions[0].value;
+      currentComboboxValue = allOptions[0].value;
+    } else {
+      currentComboboxValue = combobox.value;
+    }
   }
 }
 
@@ -844,6 +949,7 @@ function handleNavComboboxChange(value) {
 
 async function initApp() { 
   initSupabase(); 
+  updateGlobalYearSelector();
   buildTabs(); 
   const items = getComboboxItems();
   if (items.length > 0) handleNavComboboxChange(items[0].value);
@@ -878,8 +984,8 @@ function showSubTab(tabId, sub, btn) {
   document.getElementById(tabId + '_' + sub).classList.add('active');
 }
 
-/* CORRECTION : Ne plus préserver les recherches */
 function refreshCurrentView() {
+  updateGlobalYearSelector();
   if (currentTab === 'dashboard') renderDashboard();
   else if (currentTab === 'general') renderGeneralList();
   else if (currentTab === 'reformes') renderReformesGlobales();
@@ -896,9 +1002,7 @@ function refreshCurrentView() {
       const dirName = DIRECTIONS.find(d => currentTab === 'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') + '_mutated');
       if (dirName) renderDirectionMutatedView(dirName);
     } else {
-
-      const dirName = DIRECTIONS.find(d =>
-        'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') === currentTab);
+      const dirName = DIRECTIONS.find(d => 'dir_' + d.replace(/[^a-zA-Z0-9]/g, '_') === currentTab);
       if (dirName) renderDirectionTab(dirName);
     }
   }
@@ -907,29 +1011,29 @@ function refreshCurrentView() {
 function renderDashboard() {
   const content = document.getElementById('contentArea');
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
-  const biens = DB.biens.filter(b => userDirs.includes(b.direction));
+  const biens = filterByGlobalYear(DB.biens.filter(b => userDirs.includes(b.direction)));
   const totalBiens = biens.length;
   const nbDirections = new Set(biens.map(b => b.direction)).size;
   const parDir = {}; biens.filter(b => !b.hors_usage && !b.mutated).forEach(b => { parDir[b.direction] = (parDir[b.direction] || 0) + 1; });
   const sortedDirs = Object.entries(parDir).sort((a,b) => a[1] - b[1]);
   const maxVal = Math.max(...sortedDirs.map(x => x[1]), 1);
-  const huCount = DB.biens.filter(b => b.hors_usage && userDirs.includes(b.direction)).length;
-  const mutatedCount = DB.biens.filter(b => b.mutated && userDirs.includes(b.direction)).length;
-  const reformesCount = DB.biens.filter(b => b.reforme && userDirs.includes(b.direction)).length;
+  const huCount = filterByGlobalYear(DB.biens).filter(b => b.hors_usage && userDirs.includes(b.direction)).length;
+  const mutatedCount = filterByGlobalYear(DB.biens).filter(b => b.mutated && userDirs.includes(b.direction)).length;
+  const reformesCount = filterByGlobalYear(DB.biens).filter(b => b.reforme && userDirs.includes(b.direction)).length;
   let html = `
     <div style="display:flex; gap:20px; align-items:center; margin-bottom:20px;">
       ${DB.logo ? `<img src="${DB.logo}" style="max-width:150px; max-height:80px;">` : '<div style="width:150px; height:80px; background:#e5e7eb; display:flex; align-items:center; justify-content:center; border-radius:6px;">Logo</div>'}
-      <div><h2 style="color:var(--primary);">Tableau de bord - INFPE</h2><p style="color:#6b7280;">Système optimisé pour 10 Go</p></div>
+      <div><h2 style="color:var(--primary);">Tableau de bord - INFPE - Année ${currentGlobalYear}</h2><p style="color:#6b7280;">Système optimisé pour 10 Go</p></div>
     </div>
     <div class="dashboard-grid">
-      <div class="stat-card"><h4>📦 Total biens</h4><div class="value">${totalBiens}</div></div>
+      <div class="stat-card"><h4>📦 Total biens (${currentGlobalYear})</h4><div class="value">${totalBiens}</div></div>
       <div class="stat-card"><h4>🏢 Directions</h4><div class="value">${nbDirections}</div></div>
       <div class="stat-card" style="background:#fef3c7;"><h4>🚫 Hors d'usage</h4><div class="value" style="color:#78350f;">${huCount}</div></div>
       <div class="stat-card" style="background:#cffafe;"><h4>🔄 Mutés</h4><div class="value" style="color:#0c4a6e;">${mutatedCount}</div></div>
       <div class="stat-card" style="background:#ede9fe;"><h4>📝 Réformes</h4><div class="value" style="color:#5b21b6;">${reformesCount}</div></div>
     </div>
     <div class="chart-container">
-      <h4 style="color:var(--primary); margin-bottom:15px;">📊 Biens par direction</h4>
+      <h4 style="color:var(--primary); margin-bottom:15px;">📊 Biens par direction (${currentGlobalYear})</h4>
       <div class="bar-chart" id="dashChart">
         ${sortedDirs.map(([dir, n]) => {
           const h = (n / maxVal) * 160;
@@ -942,7 +1046,7 @@ function renderDashboard() {
 }
 
 function detecterDoublons(direction) {
-  const biens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   const codeCounts = {};
   const doublons = [];
   biens.forEach(b => {
@@ -974,7 +1078,7 @@ async function executerSuppressionDoublonsDirection(direction, doublons) {
 }
 
 function demanderSuppressionTousDoublons() {
-  const allBiens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const allBiens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const codeCounts = {};
   const doublons = [];
   allBiens.forEach(b => {
@@ -1001,14 +1105,14 @@ async function executerSuppressionTousDoublons(doublons) {
 }
 
 function demanderSuppressionTousBiens(direction) {
-  const count = DB.biens.filter(b => b.direction === direction).length;
+  const count = filterByGlobalYear(DB.biens).filter(b => b.direction === direction).length;
   if (count === 0) { alert(`Aucun bien.`); return; }
-  requestPasswordVerification(`Supprimer TOUS les ${count} biens de "${direction}"`, () => executerSuppressionTousBiens(direction));
+  requestPasswordVerification(`Supprimer TOUS les ${count} biens de "${direction}" (année ${currentGlobalYear})`, () => executerSuppressionTousBiens(direction));
 }
 
 async function executerSuppressionTousBiens(direction) {
-  DB.biens = DB.biens.filter(b => b.direction !== direction);
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression tous biens ${direction}` });
+  DB.biens = DB.biens.filter(b => !(b.direction === direction && getBienYear(b) === currentGlobalYear));
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression tous biens ${direction} (${currentGlobalYear})` });
   await saveDB();
   alert(`✅ Tous supprimés.`);
   refreshCurrentView();
@@ -1143,6 +1247,45 @@ function filterGlobalSearch(containerId) {
   if (countEl) countEl.textContent = globalFiltered.length + ' bien(s)';
 }
 
+async function deleteGlobalSearchResults(containerId) {
+  const searchId = containerId + '_search';
+  const globalInput = document.getElementById(searchId + '_global');
+  if (!globalInput) return;
+  const searchText = globalInput.value.trim().toLowerCase();
+  if (!searchText) {
+    alert('⚠️ Veuillez d\'abord saisir un texte dans le champ "Toutes colonnes..."');
+    return;
+  }
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  const direction = container.dataset.direction || null;
+  const biensToDelete = filterByGlobalYear(DB.biens).filter(b => {
+    if (direction && b.direction !== direction) return false;
+    if (b.reforme || b.hors_usage || b.mutated) return false;
+    return COLONNES.some(col => {
+      const val = (b[col] || '').toString().toLowerCase();
+      return val.includes(searchText);
+    });
+  });
+  if (biensToDelete.length === 0) {
+    alert('⚠️ Aucun bien ne correspond à la recherche.');
+    return;
+  }
+  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) correspondant à "${searchText}" (année ${currentGlobalYear}) ?\n\nCette action est IRRÉVERSIBLE.`)) return;
+  const idsToDelete = new Set(biensToDelete.map(b => b.id));
+  DB.biens = DB.biens.filter(b => !idsToDelete.has(b.id));
+  DB.actions.push({
+    date: new Date().toISOString(),
+    user: DB.currentUser?.username || 'inconnu',
+    action: `Suppression par recherche globale : "${searchText}" - ${biensToDelete.length} bien(s) (${currentGlobalYear})`
+  });
+  await saveDB();
+  showSaveNotification(`✅ ${biensToDelete.length} bien(s) supprimé(s) !`);
+  globalInput.value = '';
+  refreshCurrentView();
+  buildTabs();
+}
+
 async function executerRemplacementGlobal(containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
@@ -1155,7 +1298,7 @@ async function executerRemplacementGlobal(containerId) {
   const findText = findInput.value;
   const replaceText = toInput.value;
   if (!findText) { alert('❌ Veuillez saisir le texte à rechercher.'); return; }
-  let biensConcernes = DB.biens.filter(b => {
+  let biensConcernes = filterByGlobalYear(DB.biens).filter(b => {
     if (direction && b.direction !== direction) return false;
     if (b.reforme || b.hors_usage || b.mutated) return false;
     return COLONNES.some(col => {
@@ -1182,7 +1325,7 @@ async function executerRemplacementGlobal(containerId) {
     return `Bien ${b['CODE MATIERE'] || 'N/A'}:\n  ${modifications.join('\n  ')}`;
   }).join('\n\n');
   const dirLabel = direction || 'toutes les directions';
-  const messageConfirm = `🔄 Remplacement global\n\nRechercher : "${findText}"\nRemplacer par : "${replaceText || '(vide)'}"\nDirection : ${dirLabel}\n\n⚠️ ${biensConcernes.length} bien(s) modifié(s).\n\nAperçu :\n${apercu}${biensConcernes.length > 3 ? '\n\n...' : ''}\n\nConfirmer ?`;
+  const messageConfirm = `🔄 Remplacement global (année ${currentGlobalYear})\n\nRechercher : "${findText}"\nRemplacer par : "${replaceText || '(vide)'}"\nDirection : ${dirLabel}\n\n⚠️ ${biensConcernes.length} bien(s) modifié(s).\n\nAperçu :\n${apercu}${biensConcernes.length > 3 ? '\n\n...' : ''}\n\nConfirmer ?`;
   if (!confirm(messageConfirm)) return;
   let count = 0;
   let totalMods = 0;
@@ -1198,7 +1341,7 @@ async function executerRemplacementGlobal(containerId) {
     });
     if (modified) count++;
   });
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Remplacement global : "${findText}" → "${replaceText}" (${count} bien(s), ${totalMods} mod.) dans ${dirLabel}` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Remplacement global : "${findText}" → "${replaceText}" (${count} bien(s)) dans ${dirLabel} (${currentGlobalYear})` });
   await saveDB();
   if (statusEl) {
     statusEl.textContent = `✅ ${count} bien(s) modifié(s) !`;
@@ -1215,7 +1358,7 @@ function renderResume() {
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
     <div style="padding:10px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
-      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens cochés</h2>
+      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens cochés - Année ${currentGlobalYear}</h2>
       <div style="margin-bottom:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
         <select id="resumeDirectionSelect" onchange="updateResumeTable()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px;">
@@ -1241,7 +1384,7 @@ function updateResumeTable() {
   const selectEl = document.getElementById('resumeDirectionSelect');
   if (!selectEl) return;
   const selectedDir = selectEl.value;
-  let biens = DB.biens.filter(b => b.checked === true && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.checked === true && !b.reforme && !b.hors_usage && !b.mutated);
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   const synth = {};
   biens.forEach(b => {
@@ -1267,16 +1410,16 @@ function exportResumeExcel(checkedStatus) {
   const selectEl = document.getElementById('resumeDirectionSelect');
   if (!selectEl) return;
   const selectedDir = selectEl.value;
-  let biens = DB.biens.filter(b => b.checked === true && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.checked === true && !b.reforme && !b.hors_usage && !b.mutated);
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   if (biens.length === 0) { alert('Aucun bien.'); return; }
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
-  const filename = `Inventaire_Resume_Coches_${dirLabel}_${getDateSuffix()}`;
+  const filename = `Inventaire_Resume_Coches_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
   const rows = [COLONNES_MODAL];
   biens.forEach(b => {
     rows.push([b['CODE MATIERE']||'', b['DESIGNATION']||'', b['TYPE/MODELE']||'', b['ETAT']||'', b['FORMAT']||'', b['ANNEE D\'ACQUISITION']||'', b['BUREAU/SERVICE']||'', b['UTILISATEUR']||'', b.direction||'']);
   });
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Resume', `Résumé des biens cochés`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Resume', `Résumé des biens cochés - ${currentGlobalYear}`);
   if (ok) showSaveNotification(`✅ ${biens.length} exporté(s) !`);
 }
 
@@ -1285,7 +1428,7 @@ function renderResumeNonCoches() {
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
     <div style="padding:10px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
-      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens non cochés</h2>
+      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens non cochés - Année ${currentGlobalYear}</h2>
       <div style="margin-bottom:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
         <select id="resumeNonCochesDirectionSelect" onchange="updateResumeNonCochesTable()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px;">
@@ -1311,7 +1454,7 @@ function updateResumeNonCochesTable() {
   const selectEl = document.getElementById('resumeNonCochesDirectionSelect');
   if (!selectEl) return;
   const selectedDir = selectEl.value;
-  let biens = DB.biens.filter(b => b.checked !== true && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.checked !== true && !b.reforme && !b.hors_usage && !b.mutated);
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   const synth = {};
   biens.forEach(b => {
@@ -1517,7 +1660,7 @@ async function saveInlineEdit(bienId, containerId) {
   const newBureau = document.getElementById(`inline_bureau_${bienId}`)?.value.trim() || '';
   const newUtilisateur = document.getElementById(`inline_utilisateur_${bienId}`)?.value.trim() || '';
   if (newCode && newCode !== bien['CODE MATIERE']) {
-    const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newCode && b.id !== bienId);
+    const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newCode && b.id !== bienId && getBienYear(b) === currentGlobalYear);
     if (existingBien) {
       if (!confirm(`⚠️ Le code "${newCode}" existe déjà. Continuer ?`)) return;
     }
@@ -1645,7 +1788,7 @@ async function saveCellEdit() {
   const newValue = input.value.trim();
   if (newValue !== originalValue) {
     if (column === 'CODE MATIERE' && newValue) {
-      const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newValue && b.id !== bienId);
+      const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newValue && b.id !== bienId && getBienYear(b) === currentGlobalYear);
       if (existingBien) {
         if (!confirm(`⚠️ Le code "${newValue}" existe déjà. Continuer ?`)) { cancelCellEdit(); return; }
       }
@@ -1682,11 +1825,12 @@ function renderDirectionTab(direction) {
   if (!userDirs.includes(direction)) { content.innerHTML = '<p style="color:red; padding:20px;">⛔ Non autorisé.</p>'; return; }
   const tabId = 'dir_' + direction.replace(/[^a-zA-Z0-9]/g, '_');
   const admin = isAdmin();
-  const huCount = DB.biens.filter(b => b.direction === direction && b.hors_usage).length;
-  const mutCount = DB.biens.filter(b => b.direction === direction && b.mutated).length;
+  const dirBiens = filterByGlobalYear(DB.biens.filter(b => b.direction === direction));
+  const huCount = dirBiens.filter(b => b.hors_usage).length;
+  const mutCount = dirBiens.filter(b => b.mutated).length;
   content.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:8px;">
-      <h2 style="color:var(--primary);">🏢 ${direction}</h2>
+      <h2 style="color:var(--primary);">🏢 ${direction} - Année ${currentGlobalYear}</h2>
       <div>
         <button class="btn btn-primary" id="btnAddBien" data-tooltip="Ajouter un nouveau bien">➕ Nouveau bien</button>
         ${admin ? `<button class="btn btn-success" id="btnImportExcel" data-tooltip="Importer Excel">📥 Importer Excel</button>` : ''}
@@ -1735,7 +1879,7 @@ function renderDirectionTab(direction) {
 
 function buildUserExportBar(containerId, direction, checkedValue) {
   const statusLabel = checkedValue === true ? 'cochés' : 'non cochés';
-  const biensFiltres = DB.biens.filter(b => 
+  const biensFiltres = filterByGlobalYear(DB.biens).filter(b => 
     b.direction === direction && 
     b.checked === checkedValue && 
     !b.reforme && !b.hors_usage && !b.mutated
@@ -1772,7 +1916,7 @@ function exportByUser(containerId, direction, checkedValue) {
   const selectedUser = selectEl.value;
   if (!selectedUser) { alert('⚠️ Veuillez sélectionner un utilisateur.'); return; }
   const statusLabel = checkedValue === true ? 'cochés' : 'non cochés';
-  const biensToExport = DB.biens.filter(b => 
+  const biensToExport = filterByGlobalYear(DB.biens).filter(b => 
     b.direction === direction && 
     b.checked === checkedValue && 
     b['UTILISATEUR'] === selectedUser &&
@@ -1787,8 +1931,8 @@ function exportByUser(containerId, direction, checkedValue) {
   const userLabel = cleanFilename(selectedUser);
   const dirLabel = cleanFilename(direction);
   const statusKey = checkedValue === true ? 'Coches' : 'Non_Coches';
-  const filename = `Inventaire_Utilisateur_${userLabel}_${dirLabel}_${statusKey}_${getDateSuffix()}`;
-  const title = `Biens ${statusLabel} de ${selectedUser} - ${direction}`;
+  const filename = `Inventaire_Utilisateur_${userLabel}_${dirLabel}_${statusKey}_${currentGlobalYear}_${getDateSuffix()}`;
+  const title = `Biens ${statusLabel} de ${selectedUser} - ${direction} (${currentGlobalYear})`;
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Par_Utilisateur', title);
   if (ok) {
     showSaveNotification(`✅ ${biensToExport.length} bien(s) exporté(s) !`);
@@ -1802,11 +1946,11 @@ function exportByUser(containerId, direction, checkedValue) {
 function renderBiensList(direction, containerId, filterChecked, checkedValue, exportSuffix) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  let biens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   if (filterChecked === 'checked') biens = biens.filter(b => b.checked === checkedValue);
   const searchId = containerId + '_search';
   const tableId = containerId + '_table';
-  const tableTitle = `${exportSuffix.replace(/_/g, ' ')} - ${direction}`;
+  const tableTitle = `${exportSuffix.replace(/_/g, ' ')} - ${direction} (${currentGlobalYear})`;
   container.dataset.exportLabel = `${exportSuffix}_${cleanFilename(direction)}`;
   container.dataset.exportTitle = tableTitle;
   container.dataset.direction = direction;
@@ -1847,7 +1991,6 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   renderPaginatedTable(containerId, biens);
 }
 
-/* CORRECTION : Largeurs exactes demandées + "Rmpl glb" + champs recherche/par réduits de moitié */
 function buildUnifiedSearchFrame(searchId, biens, containerId) {
   return `
     <div class="unified-search-frame">
@@ -1859,13 +2002,14 @@ function buildUnifiedSearchFrame(searchId, biens, containerId) {
       <div class="separator"></div>
       <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:200px; flex:1 1 200px;" data-tooltip="Recherche instantanée dans TOUTES les colonnes">
       <div class="search-count" id="${searchId}_count">${biens.length} bien(s)</div>
+      <button class="btn btn-delete-search" onclick="deleteGlobalSearchResults('${containerId}')" data-tooltip="Supprimer tous les biens correspondant à la recherche 'Toutes colonnes'">🗑️ Suppr.</button>
       <button class="btn btn-primary" onclick="toggleAllCheck('${containerId}')" data-tooltip="Cocher/décocher les biens affichés" style="padding:4px 8px;">☑️ Tout</button>
       <button class="btn" style="background:#6b7280; color:white; padding:4px 8px;" onclick="chooseColumns('${containerId}')" data-tooltip="Afficher/masquer colonnes">👁️</button>
       <div class="separator"></div>
       <span class="replace-label" data-tooltip="Rechercher cette chaîne dans TOUTES les colonnes">🔁 Rmpl glb :</span>
-      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:1 1 60px; min-width:60px;" data-tooltip="Saisir la chaîne à rechercher">
+      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:0 0 120px; width:120px;" data-tooltip="Saisir la chaîne à rechercher">
       <span class="replace-arrow" data-tooltip="Remplacer par">➜</span>
-      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:1 1 60px; min-width:60px;" data-tooltip="Saisir la chaîne de remplacement">
+      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:0 0 120px; width:120px;" data-tooltip="Saisir la chaîne de remplacement">
       <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer la chaîne dans toutes les colonnes de la direction">🔄</button>
       <span class="replace-status" id="${searchId}_replace_status"></span>
     </div>
@@ -1879,7 +2023,7 @@ function doExportFiltered(containerId) {
   const title = container.dataset.exportTitle || 'Liste';
   const filteredBiens = getFilteredBiens(containerId);
   if (filteredBiens.length === 0) { alert('⚠️ Aucun bien à exporter.'); return; }
-  const filename = `Inventaire_${label}_Filtre_${getDateSuffix()}`;
+  const filename = `Inventaire_${label}_Filtre_${currentGlobalYear}_${getDateSuffix()}`;
   const rows = [COLONNES];
   filteredBiens.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Liste_filtree', title);
@@ -1893,7 +2037,7 @@ function doExportComplete(containerId) {
   const title = container.dataset.exportTitle || 'Liste';
   const biens = JSON.parse(container.dataset.biens || '[]');
   if (biens.length === 0) { alert('⚠️ Aucun bien à exporter.'); return; }
-  const filename = `Inventaire_${label}_Complet_${getDateSuffix()}`;
+  const filename = `Inventaire_${label}_Complet_${currentGlobalYear}_${getDateSuffix()}`;
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Liste_complete', title);
@@ -2079,7 +2223,7 @@ function updateCols(containerId, col, checked) {
 
 function renderSynthese(direction, containerId, onlyChecked) {
   const container = document.getElementById(containerId);
-  let biens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   if (onlyChecked !== null) biens = biens.filter(b => b.checked === onlyChecked);
   const synth = {};
   biens.forEach(b => {
@@ -2096,7 +2240,7 @@ function renderSynthese(direction, containerId, onlyChecked) {
   const rows = Object.values(synth);
   const label = onlyChecked ? 'cochés' : 'non cochés';
   container.innerHTML = `
-    <div class="sub-content-title">📊 Synthèse des biens ${label} - ${direction} <span class="count-badge">${rows.length}</span></div>
+    <div class="sub-content-title">📊 Synthèse des biens ${label} - ${direction} (${currentGlobalYear}) <span class="count-badge">${rows.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-synthese-dir="${direction}" data-synthese-checked="${onlyChecked}">📊 Exporter</button>
     </div>
@@ -2129,7 +2273,7 @@ function renderSynthese(direction, containerId, onlyChecked) {
 }
 
 function showSyntheseDetailsModal(code6, onlyChecked) {
-  let biens = DB.biens.filter(b => (b['CODE MATIERE']||'').toString().trim().substring(0,6) === code6 && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => (b['CODE MATIERE']||'').toString().trim().substring(0,6) === code6 && !b.reforme && !b.hors_usage && !b.mutated);
   if (biens.length === 0) { alert('Aucun bien.'); return; }
   currentSyntheseCode = code6;
   currentSyntheseBiens = biens;
@@ -2143,7 +2287,7 @@ function showSyntheseDetailsModal(code6, onlyChecked) {
     opt.textContent = `${d} (${count})`;
     dirSelect.appendChild(opt);
   });
-  document.getElementById('syntheseDetailsTitle').textContent = `📋 Code: ${code6} - ${biens.length} bien(s)`;
+  document.getElementById('syntheseDetailsTitle').textContent = `📋 Code: ${code6} - ${biens.length} bien(s) (${currentGlobalYear})`;
   refreshSyntheseDetailsTable();
   document.getElementById('btnExportSyntheseAll').onclick = () => exportSyntheseDetails('all');
   document.getElementById('btnExportSyntheseCoches').onclick = () => exportSyntheseDetails('coches');
@@ -2219,15 +2363,15 @@ function exportSyntheseDetails(mode) {
   const rows = [COLONNES];
   biensToExport.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
-  const filename = `Inventaire_Synthese_${currentSyntheseCode}_${dirLabel}_${label}_${getDateSuffix()}`;
-  const title = `Synthèse Code ${currentSyntheseCode} - ${label} - ${selectedDir}`;
+  const filename = `Inventaire_Synthese_${currentSyntheseCode}_${dirLabel}_${label}_${currentGlobalYear}_${getDateSuffix()}`;
+  const title = `Synthèse Code ${currentSyntheseCode} - ${label} - ${selectedDir} (${currentGlobalYear})`;
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese_details', title);
   if (ok) showSaveNotification(`✅ ${biensToExport.length} bien(s) exporté(s) !`);
 }
 
 function renderConfrontation(direction, containerId) {
   const container = document.getElementById(containerId);
-  const tousBiens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  const tousBiens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   const biensImportes = tousBiens.filter(b => b.source === 'import');
   const biensImportesCoches = biensImportes.filter(b => b.checked);
   const biensImportesNonCoches = biensImportes.filter(b => !b.checked);
@@ -2237,7 +2381,7 @@ function renderConfrontation(direction, containerId) {
     return `<div style="max-height:300px; overflow:auto;">${biens.map(b => `<div style="padding:6px 10px; border-bottom:1px solid #e5e7eb;"><b style="color:var(--primary);">${b['CODE MATIERE'] || 'N/A'}</b> - ${b['DESIGNATION'] || ''} - ${b['ETAT'] || 'N/A'}</div>`).join('')}</div>`;
   }
   container.innerHTML = `
-    <div class="sub-content-title">⚖️ Confrontation - ${direction}</div>
+    <div class="sub-content-title">⚖️ Confrontation - ${direction} (${currentGlobalYear})</div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-confrontation-dir="${direction}">📊 Exporter</button>
     </div>
@@ -2256,19 +2400,19 @@ function renderConfrontation(direction, containerId) {
 }
 
 function exportConfrontation(direction) {
-  const tousBiens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  const tousBiens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   const rows = [COLONNES];
   tousBiens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
-  const filename = `Inventaire_Confrontation_${cleanFilename(direction)}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Confrontation', `Confrontation - ${direction}`);
+  const filename = `Inventaire_Confrontation_${cleanFilename(direction)}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Confrontation', `Confrontation - ${direction} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
 function renderReformes(direction, containerId) {
   const container = document.getElementById(containerId);
-  const biens = DB.biens.filter(b => b.direction === direction && b.reforme);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.reforme);
   container.innerHTML = `
-    <div class="sub-content-title">📝 Réformes - ${direction} <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title">📝 Réformes - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-reforme-dir="${direction}">📊 Exporter</button>
     </div>
@@ -2300,11 +2444,11 @@ async function cancelReforme(id) {
 function renderGeneralList() {
   if (!isAdmin()) { document.getElementById('contentArea').innerHTML = '<p style="color:red; padding:20px;">⛔ Admin.</p>'; return; }
   const content = document.getElementById('contentArea');
-  const biens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
-  const huCount = DB.biens.filter(b => b.hors_usage).length;
-  const mutCount = DB.biens.filter(b => b.mutated).length;
+  const yearBiens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const huCount = filterByGlobalYear(DB.biens).filter(b => b.hors_usage).length;
+  const mutCount = filterByGlobalYear(DB.biens).filter(b => b.mutated).length;
   content.innerHTML = `
-    <h2 style="color:var(--primary); margin-bottom:15px;">📋 Liste générale des biens</h2>
+    <h2 style="color:var(--primary); margin-bottom:15px;">📋 Liste générale des biens - Année ${currentGlobalYear}</h2>
     <div class="sub-tabs">
       <button class="sub-tab-btn active" onclick="showSubTab('general', 'liste', this)">📋 Liste</button>
       <button class="sub-tab-btn" onclick="showSubTab('general', 'synthese', this)">📊 Synthèse</button>
@@ -2321,12 +2465,12 @@ function renderGeneralList() {
   cListe.dataset.exportLabel = 'Liste_Generale';
   cListe.dataset.exportTitle = 'Liste Générale Complète des Biens';
   cListe.innerHTML = `
-    <div class="sub-content-title">📋 Liste Complète <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title">📋 Liste Complète (${currentGlobalYear}) <span class="count-badge">${yearBiens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end; gap:5px; flex-wrap:wrap;">
       <button class="btn btn-export" data-export-container="general_liste" data-export-type="filtre">📊 Exporter (filtré)</button>
       <button class="btn btn-export-all" data-export-container="general_liste" data-export-type="complet">📊 Exporter (tout)</button>
     </div>
-    ${buildUnifiedSearchFrame('general_search', biens, 'general_liste')}
+    ${buildUnifiedSearchFrame('general_search', yearBiens, 'general_liste')}
     <div class="multi-edit-bar" id="general_liste_multi_edit_bar" style="display:none;">
       <label>📝 Sélection :</label>
       <span class="count">0 ligne(s)</span>
@@ -2343,11 +2487,11 @@ function renderGeneralList() {
       else doExportComplete(cid);
     });
   });
-  cListe.dataset.biens = JSON.stringify(biens);
+  cListe.dataset.biens = JSON.stringify(yearBiens);
   if (!window.visibleCols['general_liste']) window.visibleCols['general_liste'] = [...COLONNES, 'DIRECTION', 'ACTIONS'];
   fillTableHead('general_liste'); 
-  paginationState['general_liste'] = { page: 1, pageSize: 100, total: biens.length };
-  renderPaginatedTable('general_liste', biens);
+  paginationState['general_liste'] = { page: 1, pageSize: 100, total: yearBiens.length };
+  renderPaginatedTable('general_liste', yearBiens);
   renderGeneralSynthese();
   renderGeneralConfrontation();
   renderHUGlobalList();
@@ -2356,7 +2500,7 @@ function renderGeneralList() {
 
 function renderGeneralSynthese() {
   const c = document.getElementById('general_synthese');
-  const biens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const synth = {};
   biens.forEach(b => {
     const code6 = (b['CODE MATIERE']||'').substring(0,6);
@@ -2371,7 +2515,7 @@ function renderGeneralSynthese() {
   });
   const rows = Object.values(synth);
   c.innerHTML = `
-    <div class="sub-content-title">📊 Synthèse Générale <span class="count-badge">${rows.length}</span></div>
+    <div class="sub-content-title">📊 Synthèse Générale (${currentGlobalYear}) <span class="count-badge">${rows.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" id="btnExportGenSynthese">📊 Exporter</button>
     </div>
@@ -2403,13 +2547,13 @@ function renderGeneralSynthese() {
 
 function renderGeneralConfrontation() {
   const c = document.getElementById('general_confrontation');
-  const tousBiens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const tousBiens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const biensImportes = tousBiens.filter(b => b.source === 'import');
   const biensImportesCoches = biensImportes.filter(b => b.checked);
   const biensImportesNonCoches = biensImportes.filter(b => !b.checked);
   const biensSaisis = tousBiens.filter(b => b.source === 'saisie' || !b.source);
   c.innerHTML = `
-    <div class="sub-content-title">⚖️ Confrontation Générale</div>
+    <div class="sub-content-title">⚖️ Confrontation Générale (${currentGlobalYear})</div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" id="btnExportGenConfrontation">📊 Exporter</button>
     </div>
@@ -2423,16 +2567,16 @@ function renderGeneralConfrontation() {
 }
 
 function exportConfrontationAll() {
-  const tousBiens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const tousBiens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const rows = [COLONNES];
   tousBiens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
-  const filename = `Inventaire_Confrontation_Generale_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Confrontation_generale', 'Confrontation Générale');
+  const filename = `Inventaire_Confrontation_Generale_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Confrontation_generale', `Confrontation Générale (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
 function exportGeneralSynthese() {
-  const biens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const synth = {};
   biens.forEach(b => {
     const c = (b['CODE MATIERE']||'').substring(0,6);
@@ -2444,13 +2588,13 @@ function exportGeneralSynthese() {
   });
   const rows = [['Code','Désignation','Bon','Passable','En panne','Mauvais','Total']];
   Object.values(synth).forEach(r => rows.push([r.code, r.designation, r.Bon, r.Passable, r['En panne'], r.Mauvais, r.total]));
-  const filename = `Inventaire_Synthese_Generale_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese_generale', 'Synthèse Générale');
+  const filename = `Inventaire_Synthese_Generale_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese_generale', `Synthèse Générale (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
 function exportSynthese(direction, onlyChecked) {
-  let biens = DB.biens.filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && !b.reforme && !b.hors_usage && !b.mutated);
   if (onlyChecked !== null) biens = biens.filter(b => b.checked === onlyChecked);
   const synth = {};
   biens.forEach(b => {
@@ -2465,29 +2609,29 @@ function exportSynthese(direction, onlyChecked) {
   Object.values(synth).forEach(r => rows.push([r.code, r.designation, r.Bon, r.Passable, r['En panne'], r.Mauvais, r.total]));
   const label = onlyChecked ? 'Coches' : 'Non_Coches';
   const dirLabel = cleanFilename(direction);
-  const filename = `Inventaire_Synthese_${label}_${dirLabel}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese', `Synthèse - ${direction}`);
+  const filename = `Inventaire_Synthese_${label}_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese', `Synthèse - ${direction} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
 function exportReformes(direction) {
-  const biens = DB.biens.filter(b => b.direction === direction && b.reforme);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.reforme);
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const dirLabel = cleanFilename(direction);
-  const filename = `Inventaire_Reformes_${dirLabel}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${direction}`);
+  const filename = `Inventaire_Reformes_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${direction} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
 function renderHUList(direction, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  const biens = DB.biens.filter(b => b.direction === direction && b.hors_usage);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.hors_usage);
   container.dataset.exportLabel = `HU_${cleanFilename(direction)}`;
   container.dataset.exportTitle = `Hors d'Usage - ${direction}`;
   container.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste HU - ${direction} <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 Liste HU - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-hu-export="${direction}">📊 Exporter</button>
     </div>
@@ -2543,21 +2687,21 @@ function filterHUTable(containerId) {
 }
 
 function exportHUList(context) {
-  let biens = DB.biens.filter(b => b.hors_usage);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.hors_usage);
   if (context !== 'Global') biens = biens.filter(b => b.direction === context);
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
-  const filename = `Inventaire_HU_${cleanFilename(context)}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Hors_d_usage', `Biens Hors d'Usage - ${context}`);
+  const filename = `Inventaire_HU_${cleanFilename(context)}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Hors_d_usage', `Biens Hors d'Usage - ${context} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} HU exporté(s) !`);
 }
 
 function renderHUGlobalList() {
   const container = document.getElementById('general_hu');
   if (!container) return;
-  const biens = DB.biens.filter(b => b.hors_usage);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.hors_usage);
   container.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste Globale HU <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 Liste Globale HU (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-hu-export="Global">📊 Exporter</button>
     </div>
@@ -2575,9 +2719,9 @@ function renderHUGlobalList() {
 
 function renderHUGlobalView() {
   const content = document.getElementById('contentArea');
-  const biens = DB.biens.filter(b => b.hors_usage);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.hors_usage);
   content.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste Globale HU <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 Liste Globale HU (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="hu_global_view_content"></div>`;
   const container = document.getElementById('hu_global_view_content');
   container.innerHTML = `
@@ -2598,9 +2742,9 @@ function renderHUGlobalView() {
 
 function renderDirectionHUView(direction) {
   const content = document.getElementById('contentArea');
-  const biens = DB.biens.filter(b => b.direction === direction && b.hors_usage);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.hors_usage);
   content.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 HU - ${direction} <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 HU - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="dir_hu_view_content"></div>`;
   const container = document.getElementById('dir_hu_view_content');
   container.innerHTML = `
@@ -2622,11 +2766,11 @@ function renderDirectionHUView(direction) {
 function renderMutatedList(direction, containerId) {
   const container = document.getElementById(containerId);
   if (!container) return;
-  const biens = DB.biens.filter(b => b.direction === direction && b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.mutated);
   container.dataset.exportLabel = `Mutes_${cleanFilename(direction)}`;
   container.dataset.exportTitle = `Biens Mutés - ${direction}`;
   container.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Mutés - ${direction} <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Mutés - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-mut-export="${direction}">📊 Exporter</button>
     </div>
@@ -2685,21 +2829,21 @@ function filterMutatedTable(containerId) {
 }
 
 function exportMutatedList(context) {
-  let biens = DB.biens.filter(b => b.mutated);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.mutated);
   if (context !== 'Global') biens = biens.filter(b => b.direction === context);
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
-  const filename = `Inventaire_Mutes_${cleanFilename(context)}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Mutes', `Biens Mutés - ${context}`);
+  const filename = `Inventaire_Mutes_${cleanFilename(context)}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Mutes', `Biens Mutés - ${context} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} muté(s) exporté(s) !`);
 }
 
 function renderMutatedGlobalList() {
   const container = document.getElementById('general_mutated');
   if (!container) return;
-  const biens = DB.biens.filter(b => b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.mutated);
   container.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-mut-export="Global">📊 Exporter</button>
     </div>
@@ -2717,9 +2861,9 @@ function renderMutatedGlobalList() {
 
 function renderMutatedGlobalView() {
   const content = document.getElementById('contentArea');
-  const biens = DB.biens.filter(b => b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.mutated);
   content.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="mut_global_view_content"></div>`;
   const container = document.getElementById('mut_global_view_content');
   container.innerHTML = `
@@ -2740,9 +2884,9 @@ function renderMutatedGlobalView() {
 
 function renderDirectionMutatedView(direction) {
   const content = document.getElementById('contentArea');
-  const biens = DB.biens.filter(b => b.direction === direction && b.mutated);
+  const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.mutated);
   content.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Mutés - ${direction} <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Mutés - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="dir_mut_view_content"></div>`;
   const container = document.getElementById('dir_mut_view_content');
   container.innerHTML = `
@@ -2766,7 +2910,7 @@ function renderReformesGlobales() {
   const content = document.getElementById('contentArea');
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
-    <div class="sub-content-title">📝 Réformes - Vue globale</div>
+    <div class="sub-content-title">📝 Réformes - Vue globale (${currentGlobalYear})</div>
     <div style="padding:15px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
       <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
       <select id="reformesGlobalSelect" onchange="updateReformesGlobales()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px; margin-bottom:15px;">
@@ -2783,7 +2927,7 @@ function updateReformesGlobales() {
   if (!selectEl) return;
   const selectedDir = selectEl.value;
   const content = document.getElementById('reformesGlobalContent');
-  let biens = DB.biens.filter(b => b.reforme);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.reforme);
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   if (biens.length === 0) {
     content.innerHTML = '<p style="text-align:center; padding:20px; color:#6b7280;">Aucun bien en réforme.</p>';
@@ -2808,13 +2952,13 @@ function updateReformesGlobales() {
 }
 
 function exportReformesGlobales(selectedDir) {
-  let biens = DB.biens.filter(b => b.reforme);
+  let biens = filterByGlobalYear(DB.biens).filter(b => b.reforme);
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
-  const filename = `Inventaire_Reformes_${dirLabel}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${selectedDir}`);
+  const filename = `Inventaire_Reformes_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${selectedDir} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} réforme(s) exportée(s) !`);
 }
 
@@ -2851,7 +2995,7 @@ function renderParams() {
 function renderDoublonsParams() {
   const c = document.getElementById('params_doublons');
   if (!c) return;
-  const allBiens = DB.biens.filter(b => !b.reforme && !b.hors_usage && !b.mutated);
+  const allBiens = filterByGlobalYear(DB.biens).filter(b => !b.reforme && !b.hors_usage && !b.mutated);
   const codeCounts = {};
   allBiens.forEach(b => {
     const code = (b['CODE MATIERE'] || '').trim();
@@ -2861,7 +3005,7 @@ function renderDoublonsParams() {
   const totalDoublons = Object.values(codeCounts).reduce((sum, count) => sum + Math.max(0, count - 1), 0);
   c.innerHTML = `
     <div style="padding:15px; background:#fef3c7; border:2px solid var(--warning); border-radius:6px; margin-bottom:15px;">
-      <h4 style="color:var(--warning); margin-bottom:10px;">🗑️ Doublons</h4>
+      <h4 style="color:var(--warning); margin-bottom:10px;">🗑️ Doublons (${currentGlobalYear})</h4>
       <p style="font-size:13px; font-weight:bold; color:var(--danger);">⚠️ Total : ${totalDoublons}</p>
     </div>
     <div style="padding:15px; background:#fee2e2; border:2px solid var(--danger); border-radius:6px; margin-bottom:15px;">
@@ -3099,7 +3243,7 @@ function onNumeroInput() {
     if (!free && !endsWith99) {
       setTimeout(() => {
         const code = document.getElementById('codePreview').textContent;
-        if (code !== '—' && DB.biens.some(b => b['CODE MATIERE'] === code)) {
+        if (code !== '—' && DB.biens.some(b => b['CODE MATIERE'] === code && getBienYear(b) === currentGlobalYear)) {
           document.getElementById('duplicateWarning').style.display = 'block';
         } else { document.getElementById('duplicateWarning').style.display = 'none'; }
       }, 100);
@@ -3166,7 +3310,7 @@ async function saveNewBien(force = false) {
     document.getElementById('newNumero').focus(); 
     return; 
   }
-  if (!force && DB.biens.some(b => b['CODE MATIERE'] === finalCode)) { 
+  if (!force && DB.biens.some(b => b['CODE MATIERE'] === finalCode && getBienYear(b) === currentGlobalYear)) { 
     document.getElementById('duplicateWarning').style.display = 'block'; 
     return; 
   }
@@ -3181,6 +3325,7 @@ async function saveNewBien(force = false) {
     'UTILISATEUR': document.getElementById('newUtilisateur').value,
     'DIRECTION REGIONALE': document.getElementById('newDirection').value,
     'DATE INVENTAIRE': document.getElementById('newDateInv').value || new Date().toISOString().split('T')[0],
+    annee_inventaire: currentGlobalYear,
     checked: true, reforme: false, source: 'saisie'
   };
   DB.biens.push(bien); 
@@ -3205,7 +3350,7 @@ async function saveNewBien(force = false) {
   document.getElementById('newNumero').value = '';
   document.getElementById('newDateInv').value = new Date().toISOString().split('T')[0];
   document.getElementById('duplicateWarning').style.display = 'none';
-  showSaveNotification(`✅ Enregistré et COCHÉ ! Code: ${finalCode}`);
+  showSaveNotification(`✅ Enregistré et COCHÉ ! Code: ${finalCode} (${currentGlobalYear})`);
   updateCodePreview();
   refreshCurrentView();
   buildTabs();
@@ -3223,12 +3368,60 @@ async function deleteBien(id, btnElement) {
 }
 
 /* ===================================================================
-   IMPORT EXCEL - SOLUTION FINALE
-   - Input file STATIQUE (jamais cloné)
-   - Gestionnaire 'change' attaché UNE SEULE FOIS au démarrage
-   - Workbook stocké dans variable globale
-   - Bouton "Importer" avec onclick DIRECT dans le HTML
+   IMPORT EXCEL - SOLUTION FINALE : onchange INLINE dans le HTML
    =================================================================== */
+
+function handleImportFileChange(input) {
+  console.log('📄 handleImportFileChange() appelé');
+  const file = input.files[0];
+  if (!file) {
+    console.log('⚠️ Pas de fichier');
+    return;
+  }
+  console.log('📄 Fichier:', file.name, 'Taille:', file.size);
+  
+  const fileStatus = document.getElementById('importFileStatus');
+  const preview = document.getElementById('importPreview');
+  const sheetSelect = document.getElementById('importSheet');
+  
+  fileStatus.textContent = `📄 ${file.name} - Chargement...`;
+  fileStatus.style.color = '#059669';
+  
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      console.log('📖 Lecture du fichier...');
+      const data = new Uint8Array(ev.target.result);
+      const wb = XLSX.read(data, { type: 'array' });
+      currentImportWorkbook = wb;
+      
+      sheetSelect.innerHTML = wb.SheetNames.map(s => `<option value="${s}">${s}</option>`).join('');
+      
+      console.log('✅ Feuilles trouvées:', wb.SheetNames);
+      fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
+      fileStatus.style.color = '#059669';
+      
+      const firstSheet = wb.Sheets[wb.SheetNames[0]];
+      const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
+      if (rows.length > 1) {
+        preview.style.display = 'block';
+        preview.innerHTML = `<b>Aperçu :</b> ${rows.length - 1} ligne(s) dans "${wb.SheetNames[0]}"<br>
+          <b>Colonnes :</b> ${(rows[0] || []).slice(0, 5).map(h => String(h || '')).join(', ')}${(rows[0] || []).length > 5 ? '...' : ''}`;
+      }
+    } catch(err) {
+      console.error('❌ Erreur lecture:', err);
+      fileStatus.textContent = `❌ Erreur: ${err.message}`;
+      fileStatus.style.color = '#dc2626';
+      alert('❌ Erreur de lecture : ' + err.message);
+    }
+  };
+  reader.onerror = function() {
+    console.error('❌ FileReader error');
+    fileStatus.textContent = '❌ Erreur de lecture';
+    fileStatus.style.color = '#dc2626';
+  };
+  reader.readAsArrayBuffer(file);
+}
 
 function openImport(direction) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
@@ -3286,7 +3479,7 @@ function processImport() {
     
     const modeLabel = mode === 'append' ? 'AJOUTER' : 'REMPLACER';
     requestPasswordVerification(
-      `${modeLabel} ${rows.length - 1} ligne(s) dans "${dir}"`,
+      `${modeLabel} ${rows.length - 1} ligne(s) dans "${dir}" (année ${currentGlobalYear})`,
       () => executerImport(importData)
     );
   } catch(err) {
@@ -3305,7 +3498,7 @@ async function executerImport(importData) {
   let skipped = 0;
   
   if (mode === 'replace') {
-    DB.biens = DB.biens.filter(b => b.direction !== dir);
+    DB.biens = DB.biens.filter(b => !(b.direction === dir && getBienYear(b) === currentGlobalYear));
   }
   
   for (let i = 1; i < rows.length; i++) {
@@ -3317,7 +3510,8 @@ async function executerImport(importData) {
       direction: dir, 
       checked: false, 
       reforme: false, 
-      source: 'import' 
+      source: 'import',
+      annee_inventaire: currentGlobalYear
     };
     
     COLONNES.forEach((c, idx) => { 
@@ -3329,7 +3523,7 @@ async function executerImport(importData) {
     if (!bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
     
     if (mode === 'append' && bien['CODE MATIERE']) {
-      const existing = DB.biens.find(b => b['CODE MATIERE'] === bien['CODE MATIERE'] && b.direction === dir);
+      const existing = DB.biens.find(b => b['CODE MATIERE'] === bien['CODE MATIERE'] && b.direction === dir && getBienYear(b) === currentGlobalYear);
       if (existing) {
         skipped++;
         continue;
@@ -3344,7 +3538,7 @@ async function executerImport(importData) {
   DB.actions.push({ 
     date: new Date().toISOString(), 
     user: DB.currentUser?.username || 'inconnu', 
-    action: `Import ${mode} : ${count} bien(s) ${modeLabel} dans ${dir}${skipped > 0 ? ` (${skipped} doublon(s) ignoré(s))` : ''}` 
+    action: `Import ${mode} : ${count} bien(s) ${modeLabel} dans ${dir} (${currentGlobalYear})${skipped > 0 ? ` (${skipped} doublon(s) ignoré(s))` : ''}` 
   });
   
   await saveDB();
@@ -3397,14 +3591,14 @@ function exportExcelPatrimoine() {
     const wb = XLSX.utils.book_new();
     const userDirs = DB.currentUser?.directions || DIRECTIONS;
     userDirs.forEach(dir => {
-      const biens = DB.biens.filter(b => b.direction === dir);
+      const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === dir);
       const rows = [COLONNES];
       biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
       const ws = XLSX.utils.aoa_to_sheet(rows);
       const sheetName = cleanFilename(dir).substring(0, 31);
       XLSX.utils.book_append_sheet(wb, ws, sheetName || 'Direction');
     });
-    const filename = `Inventaire_Patrimoine_${getDateSuffix()}`;
+    const filename = `Inventaire_Patrimoine_${currentGlobalYear}_${getDateSuffix()}`;
     const ok = triggerExcelDownload(wb, filename);
     if (ok) showSaveNotification(`✅ Exporté !`);
   } catch(e) {
@@ -3464,71 +3658,183 @@ document.addEventListener('keydown', function(e) {
 });
 
 /* ===================================================================
-   INITIALISATION AU DÉMARRAGE :
-   - Attacher le gestionnaire 'change' sur l'input file STATIQUE
-   - Cela se fait UNE SEULE FOIS au chargement de la page
+   BASCULE ANNÉE N → N+1
+   =================================================================== */
+
+function openYearSwitchModal() {
+  if (!isAdmin()) { alert('⛔ Admin uniquement.'); return; }
+  
+  const years = getAvailableYears();
+  const sourceSelect = document.getElementById('yearSwitchSource');
+  sourceSelect.innerHTML = '';
+  years.forEach(y => {
+    const count = DB.biens.filter(b => getBienYear(b) === y && b.checked && !b.reforme && !b.hors_usage && !b.mutated).length;
+    const opt = document.createElement('option');
+    opt.value = y;
+    opt.textContent = `${y} (${count} bien(s) coché(s))`;
+    sourceSelect.appendChild(opt);
+  });
+  
+  const targetInput = document.getElementById('yearSwitchTarget');
+  const maxYear = years.length > 0 ? Math.max(...years) : getCurrentYear();
+  targetInput.value = maxYear + 1;
+  
+  updateYearSwitchPreview();
+  openModal('yearSwitchModal');
+}
+
+function updateYearSwitchPreview() {
+  const sourceYear = parseInt(document.getElementById('yearSwitchSource').value);
+  const targetYear = parseInt(document.getElementById('yearSwitchTarget').value);
+  const preview = document.getElementById('yearSwitchPreview');
+  
+  if (!sourceYear || !targetYear) {
+    preview.innerHTML = '<span style="color:#6b7280;">Sélectionnez une année source et cible</span>';
+    return;
+  }
+  
+  if (targetYear <= sourceYear) {
+    preview.innerHTML = '<span style="color:#dc2626;">❌ L\'année cible doit être supérieure à l\'année source</span>';
+    return;
+  }
+  
+  const biensACopier = DB.biens.filter(b => 
+    getBienYear(b) === sourceYear && 
+    b.checked === true && 
+    !b.reforme && 
+    !b.hors_usage && 
+    !b.mutated
+  );
+  
+  const parDir = {};
+  biensACopier.forEach(b => {
+    parDir[b.direction] = (parDir[b.direction] || 0) + 1;
+  });
+  
+  let html = `<b>Aperçu du basculement ${sourceYear} → ${targetYear} :</b><br>`;
+  html += `📦 <b>${biensACopier.length}</b> bien(s) coché(s) seront copiés<br>`;
+  html += `<div style="margin-top:8px; max-height:150px; overflow:auto;">`;
+  Object.entries(parDir).sort((a, b) => a[0].localeCompare(b[0])).forEach(([dir, count]) => {
+    html += `  • ${dir}: ${count}<br>`;
+  });
+  html += `</div>`;
+  html += `<div style="margin-top:8px; padding:6px; background:#fef3c7; border-radius:4px; font-size:10px;">`;
+  html += `💡 Les biens copiés seront marqués comme <b>NON COCHÉS</b> dans l'année ${targetYear}`;
+  html += `</div>`;
+  
+  preview.innerHTML = html;
+}
+
+function confirmYearSwitch() {
+  const sourceYear = parseInt(document.getElementById('yearSwitchSource').value);
+  const targetYear = parseInt(document.getElementById('yearSwitchTarget').value);
+  
+  if (!sourceYear || !targetYear) {
+    alert('❌ Veuillez sélectionner les années source et cible.');
+    return;
+  }
+  
+  if (targetYear <= sourceYear) {
+    alert('❌ L\'année cible doit être supérieure à l\'année source.');
+    return;
+  }
+  
+  const biensACopier = DB.biens.filter(b => 
+    getBienYear(b) === sourceYear && 
+    b.checked === true && 
+    !b.reforme && 
+    !b.hors_usage && 
+    !b.mutated
+  );
+  
+  if (biensACopier.length === 0) {
+    alert(`⚠️ Aucun bien coché trouvé pour l'année ${sourceYear}.`);
+    return;
+  }
+  
+  const biensExistants = DB.biens.filter(b => getBienYear(b) === targetYear);
+  let message = `📅 Bascule année ${sourceYear} → ${targetYear}\n\n`;
+  message += `📦 ${biensACopier.length} bien(s) coché(s) seront copiés\n`;
+  if (biensExistants.length > 0) {
+    message += `\n⚠️ ATTENTION : ${biensExistants.length} bien(s) existent déjà dans l'année ${targetYear}.\n`;
+    message += `Les doublons (même code matière + même direction) seront ignorés.\n`;
+  }
+  message += `\nLes biens copiés seront marqués comme NON COCHÉS.\n\n`;
+  message += `Confirmer le basculement ?`;
+  
+  if (!confirm(message)) return;
+  
+  requestPasswordVerification(
+    `Basculer ${biensACopier.length} bien(s) de ${sourceYear} vers ${targetYear}`,
+    () => executerYearSwitch(sourceYear, targetYear, biensACopier, biensExistants)
+  );
+}
+
+async function executerYearSwitch(sourceYear, targetYear, biensACopier, biensExistants) {
+  let copied = 0;
+  let skipped = 0;
+  
+  for (const bien of biensACopier) {
+    const existing = biensExistants.find(b => 
+      b['CODE MATIERE'] === bien['CODE MATIERE'] && 
+      b.direction === bien.direction
+    );
+    
+    if (existing) {
+      skipped++;
+      continue;
+    }
+    
+    const newBien = {
+      ...bien,
+      id: 'b_' + Date.now() + '_' + copied + '_' + Math.random().toString(36).substr(2, 5),
+      annee_inventaire: targetYear,
+      checked: false,
+      'DATE INVENTAIRE': '',
+      source: 'year_switch',
+      original_year: sourceYear
+    };
+    
+    DB.biens.push(newBien);
+    copied++;
+  }
+  
+  DB.actions.push({
+    date: new Date().toISOString(),
+    user: DB.currentUser?.username || 'inconnu',
+    action: `Bascule année ${sourceYear} → ${targetYear} : ${copied} bien(s) copié(s), ${skipped} doublon(s) ignoré(s)`
+  });
+  
+  await saveDB();
+  closeModal('yearSwitchModal');
+  
+  // Basculer automatiquement vers l'année cible
+  currentGlobalYear = targetYear;
+  const yearSelect = document.getElementById('globalYearSelector');
+  if (yearSelect) {
+    updateGlobalYearSelector();
+    yearSelect.value = targetYear;
+  }
+  
+  refreshCurrentView();
+  buildTabs();
+  
+  let message = `✅ Bascule année ${sourceYear} → ${targetYear} réussi !\n\n`;
+  message += `📦 ${copied} bien(s) copié(s) et marqués NON COCHÉS\n`;
+  if (skipped > 0) {
+    message += `⚠️ ${skipped} doublon(s) ignoré(s) (déjà existant dans ${targetYear})`;
+  }
+  message += `\n\n📅 Vous êtes maintenant sur l'année ${targetYear}.\nTous les utilisateurs peuvent naviguer entre les années via le sélecteur en haut.`;
+  alert(message);
+  showSaveNotification(`✅ Bascule ${sourceYear} → ${targetYear} : ${copied} bien(s) copié(s)`);
+}
+
+/* ===================================================================
+   INITIALISATION
    =================================================================== */
 document.addEventListener('DOMContentLoaded', function() {
   initDynamicTooltips();
-  
-  const fileInput = document.getElementById('importFile');
-  if (fileInput) {
-    console.log('✅ Input file trouvé, attachement du gestionnaire change...');
-    fileInput.addEventListener('change', function(e) {
-      console.log('📄 Changement de fichier détecté');
-      const file = e.target.files[0];
-      if (!file) {
-        console.log('⚠️ Pas de fichier');
-        return;
-      }
-      console.log('📄 Fichier:', file.name, 'Taille:', file.size);
-      
-      const fileStatus = document.getElementById('importFileStatus');
-      const preview = document.getElementById('importPreview');
-      const sheetSelect = document.getElementById('importSheet');
-      
-      fileStatus.textContent = `📄 ${file.name} - Chargement...`;
-      fileStatus.style.color = '#059669';
-      
-      const reader = new FileReader();
-      reader.onload = function(ev) {
-        try {
-          console.log('📖 Lecture du fichier...');
-          const data = new Uint8Array(ev.target.result);
-          const wb = XLSX.read(data, { type: 'array' });
-          currentImportWorkbook = wb;
-          
-          sheetSelect.innerHTML = wb.SheetNames.map(s => `<option value="${s}">${s}</option>`).join('');
-          
-          console.log('✅ Feuilles trouvées:', wb.SheetNames);
-          fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
-          fileStatus.style.color = '#059669';
-          
-          const firstSheet = wb.Sheets[wb.SheetNames[0]];
-          const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1 });
-          if (rows.length > 1) {
-            preview.style.display = 'block';
-            preview.innerHTML = `<b>Aperçu :</b> ${rows.length - 1} ligne(s) dans "${wb.SheetNames[0]}"<br>
-              <b>Colonnes :</b> ${(rows[0] || []).slice(0, 5).map(h => String(h || '')).join(', ')}${(rows[0] || []).length > 5 ? '...' : ''}`;
-          }
-        } catch(err) {
-          console.error('❌ Erreur lecture:', err);
-          fileStatus.textContent = `❌ Erreur: ${err.message}`;
-          fileStatus.style.color = '#dc2626';
-          alert('❌ Erreur de lecture : ' + err.message);
-        }
-      };
-      reader.onerror = function() {
-        console.error('❌ FileReader error');
-        fileStatus.textContent = '❌ Erreur de lecture';
-        fileStatus.style.color = '#dc2626';
-      };
-      reader.readAsArrayBuffer(file);
-    });
-    console.log('✅ Gestionnaire change attaché avec succès');
-  } else {
-    console.error('❌ ERREUR CRITIQUE : Input file non trouvé !');
-  }
+  console.log('✅ DOMContentLoaded - Application prête');
 });
 
 (async function start() {
@@ -3543,6 +3849,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('loginScreen').style.display = 'none';
       document.getElementById('app').style.display = 'block';
       document.getElementById('currentUserDisplay').textContent = '👤 ' + DB.currentUser.prenom + ' ' + DB.currentUser.nom + ' (' + DB.currentUser.type + ')';
+      document.getElementById('btnYearSwitchHeader').style.display = isAdmin() ? 'inline-block' : 'none';
       initApp();
     }
     console.log('✅ Application initialisée avec succès');
