@@ -10,7 +10,7 @@
 :root { --primary: #1e3a8a; --primary-light: #3b82f6; --danger: #ef4444; --success: #10b981; --warning: #f59e0b; --info: #06b6d4; --bg: #f0f4f8; --hu-color: #78350f; --mut-color: #0c4a6e; --year-color: #9333ea; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background: var(--bg); color: #1a202c; }
-.dynamic-tooltip { position: fixed; background: #dbeafe; color: #1e3a8a; padding: 10px 14px; border-radius: 8px; font-size: 9pt; white-space: pre-wrap; word-wrap: break-word; z-index: 999999; box-shadow: 0 6px 20px rgba(0,0,0,0.4); pointer-events: none; max-width: 400px; min-width: 200px; text-align: left; line-height: 1.5; border: 2px solid #3b82f6; font-weight: 500; }
+.dynamic-tooltip { position: fixed; background: #dbeafe; color: #1e3a8a; padding: 8px 12px; border-radius: 6px; font-size: 10pt; white-space: pre-wrap; word-wrap: break-word; z-index: 999999; box-shadow: 0 4px 12px rgba(0,0,0,0.3); pointer-events: none; max-width: 320px; min-width: 150px; text-align: left; line-height: 1.4; border: 2px solid #3b82f6; font-weight: 500; }
 #xlsxStatus { position: fixed; bottom: 20px; right: 20px; padding: 10px 15px; border-radius: 6px; font-size: 11px; font-weight: bold; z-index: 999997; display: none; }
 #xlsxStatus.ok { background: #d1fae5; color: #065f46; border: 2px solid #10b981; display: block; }
 #xlsxStatus.err { background: #fee2e2; color: #991b1b; border: 2px solid #ef4444; display: block; }
@@ -25,7 +25,7 @@ body { font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 12px; background:
 #appHeader button { background: var(--primary-light); color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 11px; }
 .year-selector { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 6px; }
 .year-selector label { font-size: 11px; font-weight: bold; color: white; }
-.year-selector select { padding: 4px 8px; border: 2px solid white; border-radius: 4px; font-size: 12px; font-weight: bold; background: white; color: var(--primary); cursor: pointer; min-width: 80px; }
+.year-selector select { padding: 4px 8px; border: 2px solid white; border-radius: 4px; font-size: 12px; font-weight: bold; background: white; color: var(--primary); cursor: pointer; min-width: 100px; }
 #tabsContainer { background: white; border-bottom: 2px solid var(--primary); display: flex; flex-wrap: wrap; padding: 0 10px; align-items: center; gap: 5px; }
 .tab-btn { padding: 10px 14px; background: transparent; border: none; cursor: pointer; font-size: 12px; color: var(--primary); border-bottom: 3px solid transparent; }
 .tab-btn:hover { background: #e0e7ff; }
@@ -179,7 +179,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <h2>🏛️ INFPE - Gestion du Patrimoine</h2>
     <input type="text" id="loginUser" placeholder="Nom d'utilisateur" autocomplete="off">
     <input type="password" id="loginPass" placeholder="Mot de passe">
-    <button onclick="doLogin()" data-tooltip="Connectez-vous avec vos identifiants">Se connecter</button>
+    <button onclick="doLogin()" data-tooltip="Connexion">Se connecter</button>
     <p id="loginError" style="color:red; margin-top:10px; text-align:center;"></p>
   </div>
 </div>
@@ -191,21 +191,21 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
       <span id="currentUserDisplay"></span>
       <span id="supabaseStatus"></span>
       <span id="storageIndicator" class="storage-indicator">💾 0 Mo</span>
-      <div class="year-selector" data-tooltip="Naviguer entre les années d'inventaire">
+      <div class="year-selector" data-tooltip="Naviguer entre les années">
         <label>📅 Année :</label>
         <select id="globalYearSelector" onchange="changeGlobalYear(this.value)"></select>
       </div>
-      <button onclick="openModal('passwordModal')" data-tooltip="Modifier votre mot de passe">🔑 Mot de passe</button>
-      <button onclick="openModal('cloudModal')" data-tooltip="Configurer et synchroniser avec Supabase">☁️ Synchronisation</button>
-      <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Basculer l'inventaire de l'année n vers l'année n+1 (Admin uniquement)">📅 Bascule n → n+1</button>
-      <button id="btnYearDeleteHeader" onclick="openYearDeleteModal()" style="display:none; background:var(--danger);" data-tooltip="Supprimer une année d'inventaire (Admin uniquement)">🗑️ Suppr. année</button>
-      <button onclick="doLogout()" data-tooltip="Vous déconnecter">🚪 Déconnexion</button>
+      <button onclick="openModal('passwordModal')" data-tooltip="Modifier le mot de passe">🔑 Mot de passe</button>
+      <button onclick="openModal('cloudModal')" data-tooltip="Synchronisation cloud">☁️ Sync</button>
+      <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Bascule n → n+1 (Admin)">📅 Bascule n→n+1</button>
+      <button id="btnYearDeleteHeader" onclick="openYearDeleteModal()" style="display:none; background:var(--danger);" data-tooltip="Supprimer une année (Admin)">🗑️ Suppr. année</button>
+      <button onclick="doLogout()" data-tooltip="Déconnexion">🚪 Déconnexion</button>
     </div>
   </div>
   <div id="tabsContainer">
     <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')" data-tooltip="Vue d'ensemble">📊 Tableau de bord</button>
-    <button class="tab-btn" data-tab="general" onclick="showTab('general')" data-tooltip="Liste complète (Admin)">📋 Liste générale</button>
-    <button class="tab-btn" data-tab="reformes" onclick="showTab('reformes')" data-tooltip="Vue globale des réformes">🔄 Réformes</button>
+    <button class="tab-btn" data-tab="general" onclick="showTab('general')" data-tooltip="Liste complète">📋 Liste générale</button>
+    <button class="tab-btn" data-tab="reformes" onclick="showTab('reformes')" data-tooltip="Réformes">🔄 Réformes</button>
     <button class="tab-btn" data-tab="params" onclick="showTab('params')" data-tooltip="Configuration">⚙️ Paramètres</button>
     <select class="nav-combobox" id="navCombobox" onchange="handleNavComboboxChange(this.value)" data-tooltip="Sélectionnez une direction"></select>
   </div>
@@ -327,15 +327,14 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL IMPORT EXCEL -->
 <div class="modal-overlay" id="importModal">
   <div class="modal" style="width:550px;">
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
     <div class="modal-body">
       <div class="import-mode-box">
         <label>📌 Mode d'import :</label>
-        <label data-tooltip="Ajouter les biens importés à la liste existante"><input type="radio" name="importMode" value="append" checked> Ajouter à la liste</label>
-        <label data-tooltip="Remplacer toute la liste par les biens importés"><input type="radio" name="importMode" value="replace"> Remplacer</label>
+        <label data-tooltip="Ajouter à la liste existante"><input type="radio" name="importMode" value="append" checked> Ajouter</label>
+        <label data-tooltip="Remplacer la liste"><input type="radio" name="importMode" value="replace"> Remplacer</label>
       </div>
       <label>📄 Fichier Excel</label>
       <input type="file" id="importFile" accept=".xlsx,.xls" onchange="handleImportFileChange(this)">
@@ -381,15 +380,15 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <div class="modal-body">
       <div style="margin-bottom:15px; padding:12px; background:#eff6ff; border-radius:6px; border:2px solid var(--primary);">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Filtrer par direction :</label>
-        <select id="syntheseDetailsDirSelect" onchange="refreshSyntheseDetailsTable()" class="synthese-dir-select" data-tooltip="Filtrer les biens par direction pour l'export">
+        <select id="syntheseDetailsDirSelect" onchange="refreshSyntheseDetailsTable()" class="synthese-dir-select" data-tooltip="Filtrer par direction">
           <option value="Tout" selected>Toutes les directions</option>
         </select>
         <div id="syntheseDetailsCount" style="margin-top:8px; font-weight:bold; color:var(--primary);"></div>
       </div>
       <div id="syntheseDetailsExportZone" style="margin-bottom:15px; padding:10px; background:#f0fdf4; border-radius:6px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Exporter tous les biens de ce code">📊 Exporter tous</button>
-        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Exporter uniquement les biens cochés">✅ Exporter cochés</button>
-        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Exporter uniquement les biens non cochés">❌ Exporter non cochés</button>
+        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Exporter tous">📊 Tous</button>
+        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Exporter cochés">✅ Cochés</button>
+        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Exporter non cochés">❌ Non cochés</button>
       </div>
       <div id="syntheseDetailsContent" style="overflow:auto; max-height:50vh;"></div>
     </div>
@@ -399,46 +398,44 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
   </div>
 </div>
 
-<!-- MODAL BASCULE ANNÉE N → N+1 -->
 <div class="modal-overlay" id="yearSwitchModal">
   <div class="modal" style="width:650px;">
     <div class="modal-header year-header">
-      <h3>📅 Bascule d'inventaire année n → n+1</h3>
+      <h3>📅 Bascule année n → n+1</h3>
       <button class="modal-close" onclick="closeModal('yearSwitchModal')">×</button>
     </div>
     <div class="modal-body">
       <div class="year-switch-box">
-        <h4>⚙️ Configuration du basculement</h4>
+        <h4>⚙️ Configuration</h4>
         <div class="year-info">
-          💡 Cette opération va créer une copie de tous les biens <b>COCHÉS</b> de l'année source vers l'année cible. Les biens copiés seront marqués comme <b>NON COCHÉS</b> pour permettre un nouvel inventaire. Les biens de l'année source restent intacts.
+          💡 Copie les biens <b>COCHÉS</b> de l'année source vers l'année cible (NON COCHÉS).
         </div>
-        <label>📆 Année source (année n) :</label>
+        <label>📆 Année source (n) :</label>
         <select id="yearSwitchSource" onchange="updateYearSwitchPreview()"></select>
-        <label>📆 Année cible (année n+1) :</label>
+        <label>📆 Année cible (n+1) :</label>
         <input type="number" id="yearSwitchTarget" min="2020" max="2100" onchange="updateYearSwitchPreview()">
         <div id="yearSwitchPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:4px; font-size:11px;"></div>
       </div>
       <div class="year-warning">
-        <b>⚠️ ATTENTION :</b> Cette opération nécessite une double authentification admin et est <b>IRRÉVERSIBLE</b>. Assurez-vous d'avoir une sauvegarde avant de procéder.
+        <b>⚠️ ATTENTION :</b> Double authentification requise.
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Lancer le basculement (double MDP requis)">📅 Basculer vers n+1</button>
+      <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Lancer la bascule">📅 Basculer</button>
       <button class="btn btn-close-modal" onclick="closeModal('yearSwitchModal')">Annuler</button>
     </div>
   </div>
 </div>
 
-<!-- NOUVEAU : MODAL SUPPRESSION D'ANNÉE -->
 <div class="modal-overlay" id="yearDeleteModal">
-  <div class="modal" style="width:600px;">
+  <div class="modal" style="width:650px;">
     <div class="modal-header danger-header">
-      <h3>🗑️ Supprimer une année d'inventaire</h3>
+      <h3>🗑️ Supprimer une année</h3>
       <button class="modal-close" onclick="closeModal('yearDeleteModal')">×</button>
     </div>
     <div class="modal-body">
       <div class="year-warning" style="margin-top:0;">
-        <b>⚠️ ATTENTION :</b> Cette opération est <b>IRRÉVERSIBLE</b>. Tous les biens de l'année sélectionnée seront définitivement supprimés (y compris les biens HU, mutés et en réforme).
+        <b>⚠️ IRRÉVERSIBLE :</b> Suppression locale ET cloud.
       </div>
       <div style="margin-top:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📆 Année à supprimer :</label>
@@ -446,11 +443,11 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
       </div>
       <div id="yearDeletePreview" style="margin-top:15px;"></div>
       <div class="year-warning" style="margin-top:15px;">
-        🔐 <b>Double authentification requise</b> : Kargougou + ktibw
+        🔐 Double authentification : Kargougou + ktibw
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-year-delete" onclick="confirmYearDelete()" data-tooltip="Supprimer définitivement l'année sélectionnée">🗑️ Supprimer l'année</button>
+      <button class="btn btn-year-delete" onclick="confirmYearDelete()" data-tooltip="Supprimer définitivement">🗑️ Supprimer</button>
       <button class="btn btn-close-modal" onclick="closeModal('yearDeleteModal')">Annuler</button>
     </div>
   </div>
@@ -493,11 +490,11 @@ const SECRET_PASS_2 = 'ktibw';
 window.addEventListener('load', function() {
   const statusEl = document.getElementById('xlsxStatus');
   if (typeof XLSX !== 'undefined') {
-    statusEl.textContent = '✅ Bibliothèque Excel chargée (v' + (XLSX.version || '?') + ')';
+    statusEl.textContent = '✅ Excel chargé (v' + (XLSX.version || '?') + ')';
     statusEl.className = 'ok';
     setTimeout(() => { statusEl.style.display = 'none'; }, 5000);
   } else {
-    statusEl.textContent = '❌ Bibliothèque Excel NON chargée.';
+    statusEl.textContent = '❌ Excel NON chargé.';
     statusEl.className = 'err';
   }
 });
@@ -583,9 +580,7 @@ function confirmPasswordVerify() {
 function getAvailableYears() {
   const years = new Set();
   years.add(getCurrentYear());
-  DB.biens.forEach(b => {
-    if (b.annee_inventaire) years.add(parseInt(b.annee_inventaire));
-  });
+  DB.biens.forEach(b => { if (b.annee_inventaire) years.add(parseInt(b.annee_inventaire)); });
   return [...years].sort((a, b) => b - a);
 }
 
@@ -617,7 +612,6 @@ function updateGlobalYearSelector() {
 
 function changeGlobalYear(year) {
   currentGlobalYear = parseInt(year);
-  console.log('📅 Année sélectionnée :', currentGlobalYear);
   refreshCurrentView();
   buildTabs();
 }
@@ -640,7 +634,7 @@ function supprimerDoublonsAutomatiquement() {
   });
   if (count > 0) {
     DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
-    DB.actions.push({ date: new Date().toISOString(), user: 'SYSTEME', action: `Suppression automatique de ${count} doublon(s)` });
+    DB.actions.push({ date: new Date().toISOString(), user: 'SYSTEME', action: `Suppression auto de ${count} doublon(s)` });
     return count;
   }
   return 0;
@@ -670,12 +664,7 @@ async function loadFromIDB() {
     const settings = await new Promise(r => { const req = tx.objectStore('settings').getAll(); req.onsuccess = () => r(req.result); });
     DB.biens = biens || []; DB.users = users || [];
     let migrated = false;
-    DB.biens.forEach(b => {
-      if (!b.annee_inventaire) {
-        b.annee_inventaire = getCurrentYear();
-        migrated = true;
-      }
-    });
+    DB.biens.forEach(b => { if (!b.annee_inventaire) { b.annee_inventaire = getCurrentYear(); migrated = true; } });
     refs.forEach(r => {
       if (r.key === 'nomenclature') DB.nomenclature = r.value || {};
       else if (r.key === 'personnel') DB.personnel = r.value || [];
@@ -690,7 +679,7 @@ async function loadFromIDB() {
     const nbDoublons = supprimerDoublonsAutomatiquement();
     await saveDB();
     if (nbDoublons > 0) showSaveNotification(`✅ ${nbDoublons} doublon(s) supprimé(s)`);
-    if (migrated) console.log(`✅ Migration année : ${DB.biens.length} bien(s)`);
+    if (migrated) console.log(`✅ Migration : ${DB.biens.length} bien(s)`);
     updateStorageIndicator();
   } catch(e) { console.error(e); }
 }
@@ -721,6 +710,17 @@ function triggerBackgroundSync() {
 async function syncToSupabaseBackground() {
   if (!supabase) return;
   try {
+    const { data: remoteBiens, error: fetchErr } = await supabase.from('biens').select('id');
+    if (fetchErr) throw fetchErr;
+    const remoteIds = new Set((remoteBiens || []).map(b => b.id));
+    const localIds = new Set(DB.biens.map(b => b.id));
+    const idsToDelete = [...remoteIds].filter(id => !localIds.has(id));
+    if (idsToDelete.length > 0) {
+      for (let i = 0; i < idsToDelete.length; i += 100) {
+        const batch = idsToDelete.slice(i, i + 100);
+        await supabase.from('biens').delete().in('id', batch);
+      }
+    }
     const batchSize = 100;
     for (let i = 0; i < DB.biens.length; i += batchSize) {
       const batch = DB.biens.slice(i, i + batchSize);
@@ -848,7 +848,7 @@ async function syncToSupabase() {
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '33.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '35.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -856,12 +856,12 @@ function saveSystemJSON() {
   a.href = url; a.download = `Inventaire_Systeme_Complet_${getDateSuffix()}.json`;
   document.body.appendChild(a); a.click(); document.body.removeChild(a);
   URL.revokeObjectURL(url);
-  showSaveNotification(`✅ Sauvegarde complète exportée !`);
+  showSaveNotification(`✅ Sauvegarde exportée !`);
 }
 
 function triggerExcelDownload(wb, filename) {
   try {
-    if (typeof XLSX === 'undefined') { alert('❌ Bibliothèque Excel non chargée.'); return false; }
+    if (typeof XLSX === 'undefined') { alert('❌ Excel non chargé.'); return false; }
     if (typeof XLSX.writeFile === 'function') { XLSX.writeFile(wb, filename + '.xlsx'); return true; }
     const wbout = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     const blob = new Blob([wbout], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
@@ -871,12 +871,12 @@ function triggerExcelDownload(wb, filename) {
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
     setTimeout(() => URL.revokeObjectURL(url), 1000);
     return true;
-  } catch(e) { console.error('❌ Erreur export Excel:', e); alert('❌ Erreur : ' + e.message); return false; }
+  } catch(e) { console.error('❌ Erreur Excel:', e); alert('❌ Erreur : ' + e.message); return false; }
 }
 
 function createExcelWithInstitutionalHeader(dataRows, filename, sheetName, tableTitle) {
   try {
-    if (typeof XLSX === 'undefined') { alert('❌ Bibliothèque Excel non chargée.'); return false; }
+    if (typeof XLSX === 'undefined') { alert('❌ Excel non chargé.'); return false; }
     const wb = XLSX.utils.book_new();
     const headerRows = [["INSTITUT NATIONAL DE FORMATION DES PERSONNEL DE L'EDUCATION"],["DIRECTION GENERALE"],["SECRETARIAT GENERAL"],["BUREAU COMPTABLE DES MATIERES PRINCIPAL"],[""],["INVENTAIRE REGLEMENTAIRE DU PATRIMOINE"],[""],[tableTitle || "LISTE DES BIENS"],[""]];
     const allRows = [...headerRows, ...dataRows];
@@ -905,7 +905,7 @@ function createExcelWithInstitutionalHeader(dataRows, filename, sheetName, table
     const safeSheetName = (sheetName || 'Inventaire').replace(/[^a-zA-Z0-9 _-]/g, '').substring(0, 31) || 'Inventaire';
     XLSX.utils.book_append_sheet(wb, ws, safeSheetName);
     return triggerExcelDownload(wb, filename);
-  } catch(e) { console.error('❌ Erreur export Excel:', e); alert('❌ Erreur : ' + e.message); return false; }
+  } catch(e) { console.error('❌ Erreur Excel:', e); alert('❌ Erreur : ' + e.message); return false; }
 }
 
 function getComboboxItems() {
@@ -1289,7 +1289,7 @@ async function deleteGlobalSearchResults(containerId) {
   if (!globalInput) return;
   const searchText = globalInput.value.trim().toLowerCase();
   if (!searchText) {
-    alert('⚠️ Veuillez d\'abord saisir un texte dans le champ "Toutes colonnes..."');
+    alert('⚠️ Saisir d\'abord un texte dans "Toutes colonnes..."');
     return;
   }
   const container = document.getElementById(containerId);
@@ -1304,16 +1304,16 @@ async function deleteGlobalSearchResults(containerId) {
     });
   });
   if (biensToDelete.length === 0) {
-    alert('⚠️ Aucun bien ne correspond à la recherche.');
+    alert('⚠️ Aucun bien ne correspond.');
     return;
   }
-  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) correspondant à "${searchText}" (année ${currentGlobalYear}) ?\n\nCette action est IRRÉVERSIBLE.`)) return;
+  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) correspondant à "${searchText}" (année ${currentGlobalYear}) ?\n\nAction IRRÉVERSIBLE et SYNCHRONISÉE.`)) return;
   const idsToDelete = new Set(biensToDelete.map(b => b.id));
   DB.biens = DB.biens.filter(b => !idsToDelete.has(b.id));
   DB.actions.push({
     date: new Date().toISOString(),
     user: DB.currentUser?.username || 'inconnu',
-    action: `Suppression par recherche globale : "${searchText}" - ${biensToDelete.length} bien(s) (${currentGlobalYear})`
+    action: `Suppression recherche : "${searchText}" - ${biensToDelete.length} bien(s) (${currentGlobalYear})`
   });
   await saveDB();
   showSaveNotification(`✅ ${biensToDelete.length} bien(s) supprimé(s) !`);
@@ -1333,7 +1333,7 @@ async function executerRemplacementGlobal(containerId) {
   if (!findInput || !toInput) return;
   const findText = findInput.value;
   const replaceText = toInput.value;
-  if (!findText) { alert('❌ Veuillez saisir le texte à rechercher.'); return; }
+  if (!findText) { alert('❌ Saisir le texte à rechercher.'); return; }
   let biensConcernes = filterByGlobalYear(DB.biens).filter(b => {
     if (direction && b.direction !== direction) return false;
     if (b.reforme || b.hors_usage || b.mutated) return false;
@@ -1377,7 +1377,7 @@ async function executerRemplacementGlobal(containerId) {
     });
     if (modified) count++;
   });
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Remplacement global : "${findText}" → "${replaceText}" (${count} bien(s)) dans ${dirLabel} (${currentGlobalYear})` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Remplacement : "${findText}" → "${replaceText}" (${count} bien(s)) dans ${dirLabel} (${currentGlobalYear})` });
   await saveDB();
   if (statusEl) {
     statusEl.textContent = `✅ ${count} bien(s) modifié(s) !`;
@@ -1538,7 +1538,7 @@ function updateMultiEditBar(containerId) {
 }
 
 function startMultiEdit(containerId) {
-  if (multiEditingRows.length === 0) { alert('⚠️ Veuillez sélectionner au moins une ligne.'); return; }
+  if (multiEditingRows.length === 0) { alert('⚠️ Sélectionner au moins une ligne.'); return; }
   multiEditingRows.forEach(bienId => {
     const bien = DB.biens.find(b => b.id === bienId);
     if (bien) bien._originalValues = {...bien};
@@ -1868,8 +1868,8 @@ function renderDirectionTab(direction) {
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:8px;">
       <h2 style="color:var(--primary);">🏢 ${direction} - Année ${currentGlobalYear}</h2>
       <div>
-        <button class="btn btn-primary" id="btnAddBien" data-tooltip="Ajouter un nouveau bien">➕ Nouveau bien</button>
-        ${admin ? `<button class="btn btn-success" id="btnImportExcel" data-tooltip="Importer Excel">📥 Importer Excel</button>` : ''}
+        <button class="btn btn-primary" id="btnAddBien" data-tooltip="Ajouter un bien">➕ Nouveau bien</button>
+        ${admin ? `<button class="btn btn-success" id="btnImportExcel" data-tooltip="Importer Excel">📥 Importer</button>` : ''}
         ${admin ? `<button class="btn btn-delete" id="btnDeleteAll" data-tooltip="Tout supprimer">🗑️ Tout supprimer</button>` : ''}
         ${admin ? `<button class="btn btn-doublons" id="btnDoublons" data-tooltip="Supprimer les doublons">🗑️ Doublons</button>` : ''}
       </div>
@@ -1930,15 +1930,15 @@ function buildUserExportBar(containerId, direction, checkedValue) {
   const selectId = containerId + '_user_export_select';
   return `
     <div class="user-export-bar">
-      <label data-tooltip="Sélectionner un utilisateur pour exporter ses biens ${statusLabel}">👤 Export par utilisateur (${statusLabel}) :</label>
-      <select id="${selectId}" data-tooltip="Liste des utilisateurs ayant des biens ${statusLabel}">
-        <option value="">-- Sélectionner un utilisateur --</option>
+      <label data-tooltip="Exporter par utilisateur (${statusLabel})">👤 Export utilisateur (${statusLabel}) :</label>
+      <select id="${selectId}" data-tooltip="Liste des utilisateurs">
+        <option value="">-- Sélectionner --</option>
         ${users.map(u => {
           const count = biensFiltres.filter(b => b['UTILISATEUR'] === u).length;
           return `<option value="${u.replace(/"/g, '&quot;')}">${u} (${count})</option>`;
         }).join('')}
       </select>
-      <button class="btn btn-export-user" onclick="exportByUser('${containerId}', '${direction.replace(/'/g, "\\'")}', ${checkedValue})" data-tooltip="Exporter les biens ${statusLabel} de l'utilisateur">📊 Exporter Excel</button>
+      <button class="btn btn-export-user" onclick="exportByUser('${containerId}', '${direction.replace(/'/g, "\\'")}', ${checkedValue})" data-tooltip="Exporter Excel">📊 Exporter</button>
       <span id="${containerId}_user_export_status" style="font-size:10px; color:#5b21b6; font-weight:bold;"></span>
     </div>
   `;
@@ -1950,7 +1950,7 @@ function exportByUser(containerId, direction, checkedValue) {
   const statusEl = document.getElementById(containerId + '_user_export_status');
   if (!selectEl) return;
   const selectedUser = selectEl.value;
-  if (!selectedUser) { alert('⚠️ Veuillez sélectionner un utilisateur.'); return; }
+  if (!selectedUser) { alert('⚠️ Sélectionner un utilisateur.'); return; }
   const statusLabel = checkedValue === true ? 'cochés' : 'non cochés';
   const biensToExport = filterByGlobalYear(DB.biens).filter(b => 
     b.direction === direction && 
@@ -1997,8 +1997,8 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   container.innerHTML = `
     <div class="sub-content-title">📋 ${tableTitle} <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end; gap:5px; flex-wrap:wrap;">
-      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre" data-tooltip="Exporter uniquement les biens affichés">📊 Exporter (filtré)</button>
-      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet" data-tooltip="Exporter tous les biens">📊 Exporter (tout)</button>
+      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre" data-tooltip="Exporter filtré">📊 Exporter (filtré)</button>
+      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet" data-tooltip="Exporter tout">📊 Exporter (tout)</button>
     </div>
     ${userExportBar}
     ${buildUnifiedSearchFrame(searchId, biens, containerId)}
@@ -2030,23 +2030,23 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
 function buildUnifiedSearchFrame(searchId, biens, containerId) {
   return `
     <div class="unified-search-frame">
-      <input type="text" id="${searchId}_code" placeholder="Code" maxlength="6" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Rechercher les codes qui COMMENCENT par ces caractères">
-      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:100px; flex:0 0 100px;" data-tooltip="Recherche dans la colonne Année">
-      <input type="text" id="${searchId}_numero" placeholder="N°" maxlength="4" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Rechercher les 4 derniers chiffres">
-      <input type="text" id="${searchId}_general" placeholder="🔍 Recherche..." oninput="filterTable('${containerId}')" style="width:400px; flex:1 1 400px;" data-tooltip="Recherche globale (désignation, bureau, utilisateur)">
-      <input type="number" id="${searchId}_limit" placeholder="Nb" min="1" style="width:80px; flex:0 0 80px;" data-tooltip="Limiter le nombre d'items affichés">
+      <input type="text" id="${searchId}_code" placeholder="Code" maxlength="6" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Recherche par début de code">
+      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:100px; flex:0 0 100px;" data-tooltip="Recherche Année">
+      <input type="text" id="${searchId}_numero" placeholder="N°" maxlength="4" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="4 derniers chiffres">
+      <input type="text" id="${searchId}_general" placeholder="🔍 Recherche..." oninput="filterTable('${containerId}')" style="width:400px; flex:1 1 400px;" data-tooltip="Recherche globale">
+      <input type="number" id="${searchId}_limit" placeholder="Nb" min="1" style="width:80px; flex:0 0 80px;" data-tooltip="Limiter les items">
       <div class="separator"></div>
-      <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:200px; flex:1 1 200px;" data-tooltip="Recherche instantanée dans TOUTES les colonnes">
+      <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:200px; flex:1 1 200px;" data-tooltip="Recherche toutes colonnes">
       <div class="search-count" id="${searchId}_count">${biens.length} bien(s)</div>
-      <button class="btn btn-delete-search" onclick="deleteGlobalSearchResults('${containerId}')" data-tooltip="Supprimer tous les biens correspondant à la recherche 'Toutes colonnes'">🗑️ Suppr.</button>
-      <button class="btn btn-primary" onclick="toggleAllCheck('${containerId}')" data-tooltip="Cocher/décocher les biens affichés" style="padding:4px 8px;">☑️ Tout</button>
+      <button class="btn btn-delete-search" onclick="deleteGlobalSearchResults('${containerId}')" data-tooltip="Supprimer résultats">🗑️ Suppr.</button>
+      <button class="btn btn-primary" onclick="toggleAllCheck('${containerId}')" data-tooltip="Cocher/décocher tout" style="padding:4px 8px;">☑️ Tout</button>
       <button class="btn" style="background:#6b7280; color:white; padding:4px 8px;" onclick="chooseColumns('${containerId}')" data-tooltip="Afficher/masquer colonnes">👁️</button>
       <div class="separator"></div>
-      <span class="replace-label" data-tooltip="Rechercher cette chaîne dans TOUTES les colonnes">🔁 Rmpl glb :</span>
-      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:0 0 120px; width:120px;" data-tooltip="Saisir la chaîne à rechercher">
+      <span class="replace-label" data-tooltip="Rechercher dans toutes colonnes">🔁 Rmpl glb :</span>
+      <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:0 0 120px; width:120px;" data-tooltip="Chaîne à rechercher">
       <span class="replace-arrow" data-tooltip="Remplacer par">➜</span>
-      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:0 0 120px; width:120px;" data-tooltip="Saisir la chaîne de remplacement">
-      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer la chaîne dans toutes les colonnes de la direction">🔄</button>
+      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:0 0 120px; width:120px;" data-tooltip="Chaîne de remplacement">
+      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer dans la direction">🔄</button>
       <span class="replace-status" id="${searchId}_replace_status"></span>
     </div>
   `;
@@ -2144,15 +2144,15 @@ function fillTableBody(containerId, biens) {
       if (c === 'ACTIONS') {
         html += `<td style="white-space:nowrap;">
           <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleCheck('${b.id}', this.checked)" data-tooltip="Cocher/décocher">
-          <input type="checkbox" data-multi-select="1" ${isSelected ? 'checked' : ''} onchange="toggleMultiEditSelection('${b.id}', this, '${containerId}')" data-tooltip="Sélectionner pour édition multiple">
-          <button class="btn btn-edit" onclick="startInlineEdit('${b.id}', '${containerId}')" data-tooltip="Éditer la ligne complète">✏️</button>
-          <button class="btn btn-hu" onclick="markAsHU('${b.id}', this)" data-tooltip="Marquer Hors d'Usage">🚫 HU</button>
-          <button class="btn btn-mutate" onclick="openMutateModal('${b.id}')" data-tooltip="Muter vers une autre direction">🔄</button>
-          ${admin ? `<button class="btn btn-delete" onclick="deleteBien('${b.id}', this)" data-tooltip="Supprimer définitivement">🗑️</button>` : ''}
-          ${!isExistants ? `<button class="btn btn-reforme" onclick="proposeReforme('${b.id}', this)" data-tooltip="Proposer à la réforme">📝</button>` : ''}
+          <input type="checkbox" data-multi-select="1" ${isSelected ? 'checked' : ''} onchange="toggleMultiEditSelection('${b.id}', this, '${containerId}')" data-tooltip="Sélectionner">
+          <button class="btn btn-edit" onclick="startInlineEdit('${b.id}', '${containerId}')" data-tooltip="Éditer">✏️</button>
+          <button class="btn btn-hu" onclick="markAsHU('${b.id}', this)" data-tooltip="Marquer HU">🚫 HU</button>
+          <button class="btn btn-mutate" onclick="openMutateModal('${b.id}')" data-tooltip="Muter">🔄</button>
+          ${admin ? `<button class="btn btn-delete" onclick="deleteBien('${b.id}', this)" data-tooltip="Supprimer">🗑️</button>` : ''}
+          ${!isExistants ? `<button class="btn btn-reforme" onclick="proposeReforme('${b.id}', this)" data-tooltip="Réforme">📝</button>` : ''}
         </td>`;
       } else { 
-        html += `<td class="editable-cell" onclick="startCellEdit(this, '${b.id}', '${c}', '${containerId}')" data-tooltip="Cliquer pour modifier directement">${b[c] || ''}</td>`; 
+        html += `<td class="editable-cell" onclick="startCellEdit(this, '${b.id}', '${c}', '${containerId}')" data-tooltip="Cliquer pour modifier">${b[c] || ''}</td>`; 
       }
     });
     html += '</tr>';
@@ -2284,11 +2284,11 @@ function renderSynthese(direction, containerId, onlyChecked) {
       <table class="patrimoine-table">
         <thead><tr><th>Code</th><th>Désignation</th><th style="background:#10b981;">Bon</th><th style="background:#f59e0b;">Passable</th><th style="background:#ef4444;">En panne</th><th style="background:#7c2d12;">Mauvais</th><th style="background:#1e3a8a; color:white;">Total</th></tr></thead>
         <tbody>${rows.map(r => {
-          let tooltipContent = `Code: ${r.code} | Total: ${r.total}\n\n📍 Répartition par direction :\n`;
+          let tooltipContent = `Code: ${r.code} | Total: ${r.total}\n\n📍 Répartition :\n`;
           Object.entries(r.parDirection).sort((a, b) => a[0].localeCompare(b[0], 'fr', { sensitivity: 'base' })).forEach(([dir, qty]) => {
             tooltipContent += `  • ${dir}: ${qty}\n`;
           });
-          tooltipContent += `\n💡 Cliquez pour voir la liste détaillée`;
+          tooltipContent += `\n💡 Cliquez pour détails`;
           const escapedTooltip = tooltipContent.trim().replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           const escapedCode = r.code.replace(/'/g, "\\'").replace(/"/g, '&quot;');
           return `<tr>
@@ -2559,11 +2559,11 @@ function renderGeneralSynthese() {
       <table class="patrimoine-table">
         <thead><tr><th>Code</th><th>Désignation</th><th style="background:#10b981;">Bon</th><th style="background:#f59e0b;">Passable</th><th style="background:#ef4444;">En panne</th><th style="background:#7c2d12;">Mauvais</th><th style="background:#1e3a8a; color:white;">Total</th></tr></thead>
         <tbody>${rows.map(r => {
-          let tooltipContent = `Code: ${r.code} | Total: ${r.total}\n\n📍 Répartition par direction :\n`;
+          let tooltipContent = `Code: ${r.code} | Total: ${r.total}\n\n📍 Répartition :\n`;
           Object.entries(r.parDirection).sort((a, b) => a[0].localeCompare(b[0], 'fr', { sensitivity: 'base' })).forEach(([dir, qty]) => {
             tooltipContent += `  • ${dir}: ${qty}\n`;
           });
-          tooltipContent += `\n💡 Cliquez pour voir la liste détaillée`;
+          tooltipContent += `\n💡 Cliquez pour détails`;
           const escapedTooltip = tooltipContent.trim().replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
           const escapedCode = r.code.replace(/'/g, "\\'").replace(/"/g, '&quot;');
           return `<tr>
@@ -3046,7 +3046,7 @@ function renderDoublonsParams() {
     </div>
     <div style="padding:15px; background:#fee2e2; border:2px solid var(--danger); border-radius:6px; margin-bottom:15px;">
       <h4 style="color:var(--danger); margin-bottom:10px;">🔐 Sécurité</h4>
-      <p style="font-size:12px;">Double mot de passe requis : <b>Kargougou</b> + <b>ktibw</b></p>
+      <p style="font-size:12px;">Double mot de passe : <b>Kargougou</b> + <b>ktibw</b></p>
     </div>
     <button class="btn btn-doublons" style="width:100%; padding:12px; font-size:13px;" onclick="demanderSuppressionTousDoublons()">
       🗑️ Supprimer TOUS les doublons (${totalDoublons})
@@ -3396,24 +3396,22 @@ function forceSaveDuplicate() { saveNewBien(true); }
 
 async function deleteBien(id, btnElement) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  if (!confirm('Supprimer ?')) return;
+  if (!confirm('Supprimer définitivement ?')) return;
   if (btnElement) { const row = btnElement.closest('tr'); if (row) { row.classList.add('row-deleting'); await new Promise(r => setTimeout(r, 600)); } }
   DB.biens = DB.biens.filter(x => x.id !== id);
-  await saveDB(); refreshCurrentView();
+  await saveDB();
+  refreshCurrentView();
   buildTabs();
 }
 
 /* ===================================================================
-   IMPORT EXCEL - SOLUTION FINALE : onchange INLINE dans le HTML
+   IMPORT EXCEL - onchange INLINE dans le HTML
    =================================================================== */
 
 function handleImportFileChange(input) {
   console.log('📄 handleImportFileChange() appelé');
   const file = input.files[0];
-  if (!file) {
-    console.log('⚠️ Pas de fichier');
-    return;
-  }
+  if (!file) { console.log('⚠️ Pas de fichier'); return; }
   console.log('📄 Fichier:', file.name, 'Taille:', file.size);
   
   const fileStatus = document.getElementById('importFileStatus');
@@ -3426,14 +3424,14 @@ function handleImportFileChange(input) {
   const reader = new FileReader();
   reader.onload = function(ev) {
     try {
-      console.log('📖 Lecture du fichier...');
+      console.log('📖 Lecture...');
       const data = new Uint8Array(ev.target.result);
       const wb = XLSX.read(data, { type: 'array' });
       currentImportWorkbook = wb;
       
       sheetSelect.innerHTML = wb.SheetNames.map(s => `<option value="${s}">${s}</option>`).join('');
       
-      console.log('✅ Feuilles trouvées:', wb.SheetNames);
+      console.log('✅ Feuilles:', wb.SheetNames);
       fileStatus.textContent = `✅ ${file.name} chargé - ${wb.SheetNames.length} feuille(s)`;
       fileStatus.style.color = '#059669';
       
@@ -3445,7 +3443,7 @@ function handleImportFileChange(input) {
           <b>Colonnes :</b> ${(rows[0] || []).slice(0, 5).map(h => String(h || '')).join(', ')}${(rows[0] || []).length > 5 ? '...' : ''}`;
       }
     } catch(err) {
-      console.error('❌ Erreur lecture:', err);
+      console.error('❌ Erreur:', err);
       fileStatus.textContent = `❌ Erreur: ${err.message}`;
       fileStatus.style.color = '#dc2626';
       alert('❌ Erreur de lecture : ' + err.message);
@@ -3477,7 +3475,6 @@ function openImport(direction) {
   preview.style.display = 'none';
   
   openModal('importModal');
-  console.log('✅ Modal import ouverte');
 }
 
 function processImport() {
@@ -3494,19 +3491,17 @@ function processImport() {
   const dir = document.getElementById('importDirection').value;
   const mode = document.querySelector('input[name="importMode"]:checked').value;
   
-  console.log('🔍 sheet:', sheet, 'dir:', dir, 'mode:', mode);
-  
   if (!sheet) { alert('❌ Feuille requise.'); return; }
   
   try {
     showLoading('Lecture...');
     const ws = currentImportWorkbook.Sheets[sheet];
     const rows = XLSX.utils.sheet_to_json(ws, { header: 1 });
-    console.log('📊 Lignes lues:', rows.length);
+    console.log('📊 Lignes:', rows.length);
     
     if (rows.length < 2) { 
       hideLoading(); 
-      alert('⚠️ Feuille vide ou sans données.'); 
+      alert('⚠️ Feuille vide.'); 
       return; 
     }
     
@@ -3520,7 +3515,7 @@ function processImport() {
     );
   } catch(err) {
     hideLoading();
-    console.error('❌ Erreur import:', err);
+    console.error('❌ Erreur:', err);
     alert('❌ Erreur : ' + err.message);
   }
 }
@@ -3620,10 +3615,7 @@ async function importAllData(event) {
 
 function exportExcelPatrimoine() {
   try {
-    if (typeof XLSX === 'undefined') {
-      alert('❌ Bibliothèque Excel non chargée.');
-      return;
-    }
+    if (typeof XLSX === 'undefined') { alert('❌ Excel non chargé.'); return; }
     const wb = XLSX.utils.book_new();
     const userDirs = DB.currentUser?.directions || DIRECTIONS;
     userDirs.forEach(dir => {
@@ -3707,7 +3699,7 @@ function openYearSwitchModal() {
     const count = DB.biens.filter(b => getBienYear(b) === y && b.checked && !b.reforme && !b.hors_usage && !b.mutated).length;
     const opt = document.createElement('option');
     opt.value = y;
-    opt.textContent = `${y} (${count} bien(s) coché(s))`;
+    opt.textContent = `${y} (${count} coché(s))`;
     sourceSelect.appendChild(opt);
   });
   
@@ -3725,12 +3717,12 @@ function updateYearSwitchPreview() {
   const preview = document.getElementById('yearSwitchPreview');
   
   if (!sourceYear || !targetYear) {
-    preview.innerHTML = '<span style="color:#6b7280;">Sélectionnez une année source et cible</span>';
+    preview.innerHTML = '<span style="color:#6b7280;">Sélectionnez les années</span>';
     return;
   }
   
   if (targetYear <= sourceYear) {
-    preview.innerHTML = '<span style="color:#dc2626;">❌ L\'année cible doit être supérieure à l\'année source</span>';
+    preview.innerHTML = '<span style="color:#dc2626;">❌ Année cible > année source</span>';
     return;
   }
   
@@ -3743,19 +3735,17 @@ function updateYearSwitchPreview() {
   );
   
   const parDir = {};
-  biensACopier.forEach(b => {
-    parDir[b.direction] = (parDir[b.direction] || 0) + 1;
-  });
+  biensACopier.forEach(b => { parDir[b.direction] = (parDir[b.direction] || 0) + 1; });
   
-  let html = `<b>Aperçu du basculement ${sourceYear} → ${targetYear} :</b><br>`;
-  html += `📦 <b>${biensACopier.length}</b> bien(s) coché(s) seront copiés<br>`;
+  let html = `<b>Aperçu ${sourceYear} → ${targetYear} :</b><br>`;
+  html += `📦 <b>${biensACopier.length}</b> bien(s) coché(s) copiés<br>`;
   html += `<div style="margin-top:8px; max-height:150px; overflow:auto;">`;
   Object.entries(parDir).sort((a, b) => a[0].localeCompare(b[0])).forEach(([dir, count]) => {
     html += `  • ${dir}: ${count}<br>`;
   });
   html += `</div>`;
   html += `<div style="margin-top:8px; padding:6px; background:#fef3c7; border-radius:4px; font-size:10px;">`;
-  html += `💡 Les biens copiés seront marqués comme <b>NON COCHÉS</b> dans l'année ${targetYear}`;
+  html += `💡 Biens copiés marqués <b>NON COCHÉS</b> dans ${targetYear}`;
   html += `</div>`;
   
   preview.innerHTML = html;
@@ -3765,15 +3755,8 @@ function confirmYearSwitch() {
   const sourceYear = parseInt(document.getElementById('yearSwitchSource').value);
   const targetYear = parseInt(document.getElementById('yearSwitchTarget').value);
   
-  if (!sourceYear || !targetYear) {
-    alert('❌ Veuillez sélectionner les années source et cible.');
-    return;
-  }
-  
-  if (targetYear <= sourceYear) {
-    alert('❌ L\'année cible doit être supérieure à l\'année source.');
-    return;
-  }
+  if (!sourceYear || !targetYear) { alert('❌ Années requises.'); return; }
+  if (targetYear <= sourceYear) { alert('❌ Année cible > source.'); return; }
   
   const biensACopier = DB.biens.filter(b => 
     getBienYear(b) === sourceYear && 
@@ -3784,19 +3767,17 @@ function confirmYearSwitch() {
   );
   
   if (biensACopier.length === 0) {
-    alert(`⚠️ Aucun bien coché trouvé pour l'année ${sourceYear}.`);
+    alert(`⚠️ Aucun bien coché pour l'année ${sourceYear}.`);
     return;
   }
   
   const biensExistants = DB.biens.filter(b => getBienYear(b) === targetYear);
-  let message = `📅 Bascule année ${sourceYear} → ${targetYear}\n\n`;
-  message += `📦 ${biensACopier.length} bien(s) coché(s) seront copiés\n`;
+  let message = `📅 Bascule ${sourceYear} → ${targetYear}\n\n`;
+  message += `📦 ${biensACopier.length} bien(s) copiés\n`;
   if (biensExistants.length > 0) {
-    message += `\n⚠️ ATTENTION : ${biensExistants.length} bien(s) existent déjà dans l'année ${targetYear}.\n`;
-    message += `Les doublons (même code matière + même direction) seront ignorés.\n`;
+    message += `\n⚠️ ${biensExistants.length} bien(s) existent déjà dans ${targetYear}.\nDoublons ignorés.\n`;
   }
-  message += `\nLes biens copiés seront marqués comme NON COCHÉS.\n\n`;
-  message += `Confirmer le basculement ?`;
+  message += `\nBiens copiés marqués NON COCHÉS.\n\nConfirmer ?`;
   
   if (!confirm(message)) return;
   
@@ -3816,10 +3797,7 @@ async function executerYearSwitch(sourceYear, targetYear, biensACopier, biensExi
       b.direction === bien.direction
     );
     
-    if (existing) {
-      skipped++;
-      continue;
-    }
+    if (existing) { skipped++; continue; }
     
     const newBien = {
       ...bien,
@@ -3838,13 +3816,12 @@ async function executerYearSwitch(sourceYear, targetYear, biensACopier, biensExi
   DB.actions.push({
     date: new Date().toISOString(),
     user: DB.currentUser?.username || 'inconnu',
-    action: `Bascule année ${sourceYear} → ${targetYear} : ${copied} bien(s) copié(s), ${skipped} doublon(s) ignoré(s)`
+    action: `Bascule ${sourceYear} → ${targetYear} : ${copied} copié(s), ${skipped} ignoré(s)`
   });
   
   await saveDB();
   closeModal('yearSwitchModal');
   
-  // Basculer automatiquement vers l'année cible
   currentGlobalYear = targetYear;
   const yearSelect = document.getElementById('globalYearSelector');
   if (yearSelect) {
@@ -3855,18 +3832,16 @@ async function executerYearSwitch(sourceYear, targetYear, biensACopier, biensExi
   refreshCurrentView();
   buildTabs();
   
-  let message = `✅ Bascule année ${sourceYear} → ${targetYear} réussi !\n\n`;
-  message += `📦 ${copied} bien(s) copié(s) et marqués NON COCHÉS\n`;
-  if (skipped > 0) {
-    message += `⚠️ ${skipped} doublon(s) ignoré(s) (déjà existant dans ${targetYear})`;
-  }
-  message += `\n\n📅 Vous êtes maintenant sur l'année ${targetYear}.\nTous les utilisateurs peuvent naviguer entre les années via le sélecteur en haut.`;
+  let message = `✅ Bascule ${sourceYear} → ${targetYear} réussi !\n\n`;
+  message += `📦 ${copied} bien(s) copiés NON COCHÉS\n`;
+  if (skipped > 0) message += `⚠️ ${skipped} doublon(s) ignorés\n`;
+  message += `\n📅 Année actuelle : ${targetYear}`;
   alert(message);
-  showSaveNotification(`✅ Bascule ${sourceYear} → ${targetYear} : ${copied} bien(s) copié(s)`);
+  showSaveNotification(`✅ Bascule ${sourceYear} → ${targetYear} : ${copied} bien(s)`);
 }
 
 /* ===================================================================
-   NOUVEAU : SUPPRESSION D'ANNÉE (ADMIN UNIQUEMENT)
+   SUPPRESSION D'ANNÉE (ADMIN UNIQUEMENT)
    =================================================================== */
 
 function openYearDeleteModal() {
@@ -3874,12 +3849,10 @@ function openYearDeleteModal() {
   
   const years = getAvailableYears();
   const currentYear = getCurrentYear();
-  
-  // Exclure l'année courante de la liste des années supprimables
   const yearsDeletable = years.filter(y => y !== currentYear);
   
   if (yearsDeletable.length === 0) {
-    alert('⚠️ Aucune année supprimable.\n\nVous ne pouvez pas supprimer l\'année courante (' + currentYear + ').\nSupprimez d\'abord les biens de cette année manuellement.');
+    alert('⚠️ Aucune année supprimable.\n\nL\'année courante (' + currentYear + ') ne peut pas être supprimée.');
     return;
   }
   
@@ -3889,7 +3862,7 @@ function openYearDeleteModal() {
     const count = DB.biens.filter(b => getBienYear(b) === y).length;
     const opt = document.createElement('option');
     opt.value = y;
-    opt.textContent = `${y} (${count} bien(s) au total)`;
+    opt.textContent = `${y} (${count} bien(s))`;
     select.appendChild(opt);
   });
   
@@ -3901,10 +3874,7 @@ function updateYearDeletePreview() {
   const year = parseInt(document.getElementById('yearDeleteSelect').value);
   const preview = document.getElementById('yearDeletePreview');
   
-  if (!year) {
-    preview.innerHTML = '';
-    return;
-  }
+  if (!year) { preview.innerHTML = ''; return; }
   
   const biensAnnee = DB.biens.filter(b => getBienYear(b) === year);
   const parStatut = {
@@ -3916,39 +3886,19 @@ function updateYearDeletePreview() {
   };
   
   const parDir = {};
-  biensAnnee.forEach(b => {
-    parDir[b.direction] = (parDir[b.direction] || 0) + 1;
-  });
+  biensAnnee.forEach(b => { parDir[b.direction] = (parDir[b.direction] || 0) + 1; });
   
   let html = `
     <div class="year-stats">
-      <div class="year-stat-card">
-        <h5>📦 Total biens</h5>
-        <div class="value">${biensAnnee.length}</div>
-      </div>
-      <div class="year-stat-card">
-        <h5>✅ Cochés</h5>
-        <div class="value" style="color:#059669;">${parStatut['Cochés']}</div>
-      </div>
-      <div class="year-stat-card">
-        <h5>❌ Non cochés</h5>
-        <div class="value" style="color:#0891b2;">${parStatut['Non cochés']}</div>
-      </div>
-      <div class="year-stat-card">
-        <h5>🚫 Hors d'usage</h5>
-        <div class="value" style="color:#78350f;">${parStatut['Hors d\'usage']}</div>
-      </div>
-      <div class="year-stat-card">
-        <h5>🔄 Mutés</h5>
-        <div class="value" style="color:#0c4a6e;">${parStatut['Mutés']}</div>
-      </div>
-      <div class="year-stat-card">
-        <h5>📝 Réformes</h5>
-        <div class="value" style="color:#5b21b6;">${parStatut['Réformes']}</div>
-      </div>
+      <div class="year-stat-card"><h5>📦 Total</h5><div class="value">${biensAnnee.length}</div></div>
+      <div class="year-stat-card"><h5>✅ Cochés</h5><div class="value" style="color:#059669;">${parStatut['Cochés']}</div></div>
+      <div class="year-stat-card"><h5>❌ Non cochés</h5><div class="value" style="color:#0891b2;">${parStatut['Non cochés']}</div></div>
+      <div class="year-stat-card"><h5>🚫 HU</h5><div class="value" style="color:#78350f;">${parStatut['Hors d\'usage']}</div></div>
+      <div class="year-stat-card"><h5>🔄 Mutés</h5><div class="value" style="color:#0c4a6e;">${parStatut['Mutés']}</div></div>
+      <div class="year-stat-card"><h5>📝 Réformes</h5><div class="value" style="color:#5b21b6;">${parStatut['Réformes']}</div></div>
     </div>
     <div style="margin-top:10px; padding:10px; background:#fee2e2; border-radius:4px; border:2px solid var(--danger);">
-      <b>📊 Répartition par direction :</b>
+      <b>📊 Par direction :</b>
       <div style="margin-top:5px; max-height:150px; overflow:auto; font-size:11px;">
   `;
   
@@ -3960,7 +3910,7 @@ function updateYearDeletePreview() {
       </div>
     </div>
     <div style="margin-top:10px; padding:10px; background:#fef3c7; border-radius:4px; border:2px solid var(--warning); font-size:11px;">
-      ⚠️ <b>TOUS</b> ces biens seront <b>DÉFINITIVEMENT supprimés</b>. Cette action ne peut pas être annulée.
+      ⚠️ <b>TOUS</b> ces biens seront <b>DÉFINITIVEMENT supprimés</b> localement ET dans le cloud.
     </div>
   `;
   
@@ -3970,27 +3920,21 @@ function updateYearDeletePreview() {
 function confirmYearDelete() {
   const year = parseInt(document.getElementById('yearDeleteSelect').value);
   
-  if (!year) {
-    alert('❌ Veuillez sélectionner une année.');
-    return;
-  }
+  if (!year) { alert('❌ Sélectionner une année.'); return; }
   
   const biensAnnee = DB.biens.filter(b => getBienYear(b) === year);
   
-  if (biensAnnee.length === 0) {
-    alert('⚠️ Aucun bien trouvé pour cette année.');
-    return;
-  }
+  if (biensAnnee.length === 0) { alert('⚠️ Aucun bien.'); return; }
   
   const message = `🗑️ SUPPRESSION DÉFINITIVE DE L'ANNÉE ${year}\n\n` +
-    `📦 ${biensAnnee.length} bien(s) seront supprimés :\n` +
+    `📦 ${biensAnnee.length} bien(s) supprimés :\n` +
     `  • ${biensAnnee.filter(b => b.checked && !b.reforme && !b.hors_usage && !b.mutated).length} coché(s)\n` +
     `  • ${biensAnnee.filter(b => !b.checked && !b.reforme && !b.hors_usage && !b.mutated).length} non coché(s)\n` +
-    `  • ${biensAnnee.filter(b => b.hors_usage).length} hors d'usage\n` +
+    `  • ${biensAnnee.filter(b => b.hors_usage).length} HU\n` +
     `  • ${biensAnnee.filter(b => b.mutated).length} muté(s)\n` +
     `  • ${biensAnnee.filter(b => b.reforme).length} réforme(s)\n\n` +
-    `⚠️ CETTE ACTION EST IRRÉVERSIBLE !\n\n` +
-    `Confirmer la suppression ?`;
+    `⚠️ IRRÉVERSIBLE et SYNCHRONISÉ avec le cloud !\n\n` +
+    `Confirmer ?`;
   
   if (!confirm(message)) return;
   
@@ -4015,7 +3959,6 @@ async function executerYearDelete(year, biensAnnee) {
   await saveDB();
   closeModal('yearDeleteModal');
   
-  // Si l'année supprimée était l'année courante, basculer vers l'année la plus récente
   if (currentGlobalYear === year) {
     const years = getAvailableYears();
     currentGlobalYear = years[0] || getCurrentYear();
@@ -4029,7 +3972,7 @@ async function executerYearDelete(year, biensAnnee) {
   refreshCurrentView();
   buildTabs();
   
-  alert(`✅ Année ${year} supprimée avec succès !\n\n🗑️ ${count} bien(s) définitivement supprimé(s).\n\n📅 Vous êtes maintenant sur l'année ${currentGlobalYear}.`);
+  alert(`✅ Année ${year} supprimée DÉFINITIVEMENT !\n\n🗑️ ${count} bien(s) supprimés localement ET dans le cloud.\n\n📅 À la prochaine ouverture, ces biens ne seront plus visibles.\n\n📅 Année actuelle : ${currentGlobalYear}`);
   showSaveNotification(`✅ Année ${year} supprimée : ${count} bien(s)`);
 }
 
@@ -4057,7 +4000,7 @@ document.addEventListener('DOMContentLoaded', function() {
       document.getElementById('btnYearDeleteHeader').style.display = isAdmin() ? 'inline-block' : 'none';
       initApp();
     }
-    console.log('✅ Application initialisée avec succès');
+    console.log('✅ Application initialisée');
   } catch(e) {
     console.error('Erreur démarrage:', e);
     alert('Erreur. Vérifiez votre connexion.');
