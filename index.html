@@ -195,19 +195,19 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <label>📅 Année :</label>
         <select id="globalYearSelector" onchange="changeGlobalYear(this.value)"></select>
       </div>
-      <button onclick="openModal('passwordModal')" data-tooltip="Modifier le mot de passe">🔑 Mot de passe</button>
-      <button onclick="openModal('cloudModal')" data-tooltip="Synchronisation cloud">☁️ Sync</button>
-      <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Bascule n → n+1 (Admin)">📅 Bascule n→n+1</button>
-      <button id="btnYearDeleteHeader" onclick="openYearDeleteModal()" style="display:none; background:var(--danger);" data-tooltip="Supprimer une année (Admin)">🗑️ Suppr. année</button>
-      <button onclick="doLogout()" data-tooltip="Déconnexion">🚪 Déconnexion</button>
+      <button onclick="openModal('passwordModal')" data-tooltip="Mot de passe">🔑 MDP</button>
+      <button onclick="openModal('cloudModal')" data-tooltip="Synchronisation">☁️ Sync</button>
+      <button id="btnYearSwitchHeader" onclick="openYearSwitchModal()" style="display:none; background:var(--year-color);" data-tooltip="Bascule n→n+1 (Admin)">📅 Bascule</button>
+      <button id="btnYearDeleteHeader" onclick="openYearDeleteModal()" style="display:none; background:var(--danger);" data-tooltip="Supprimer année (Admin)">🗑️ Année</button>
+      <button onclick="doLogout()" data-tooltip="Déconnexion">🚪 Sortie</button>
     </div>
   </div>
   <div id="tabsContainer">
-    <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')" data-tooltip="Vue d'ensemble">📊 Tableau de bord</button>
-    <button class="tab-btn" data-tab="general" onclick="showTab('general')" data-tooltip="Liste complète">📋 Liste générale</button>
+    <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')" data-tooltip="Tableau de bord">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="general" onclick="showTab('general')" data-tooltip="Liste générale">📋 Liste</button>
     <button class="tab-btn" data-tab="reformes" onclick="showTab('reformes')" data-tooltip="Réformes">🔄 Réformes</button>
-    <button class="tab-btn" data-tab="params" onclick="showTab('params')" data-tooltip="Configuration">⚙️ Paramètres</button>
-    <select class="nav-combobox" id="navCombobox" onchange="handleNavComboboxChange(this.value)" data-tooltip="Sélectionnez une direction"></select>
+    <button class="tab-btn" data-tab="params" onclick="showTab('params')" data-tooltip="Paramètres">⚙️ Config</button>
+    <select class="nav-combobox" id="navCombobox" onchange="handleNavComboboxChange(this.value)" data-tooltip="Sélectionner direction"></select>
   </div>
   <div id="contentArea"></div>
 </div>
@@ -215,7 +215,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 <!-- MODALS -->
 <div class="modal-overlay" id="addBienModal">
   <div class="modal" style="width:950px;">
-    <div class="modal-header"><h3>➕ Ajouter un nouveau bien</h3><button class="modal-close" onclick="closeModal('addBienModal')">×</button></div>
+    <div class="modal-header"><h3>➕ Ajouter un bien</h3><button class="modal-close" onclick="closeModal('addBienModal')">×</button></div>
     <div class="modal-body">
       <div class="form-line">
         <div><label>Code matière</label><input type="text" id="newCodeMat" maxlength="6" oninput="onCodeMatInput()"></div>
@@ -236,31 +236,31 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <div><label>Date inventaire</label><input type="date" id="newDateInv"></div>
       </div>
       <div style="margin-top:15px; padding:15px; background:#eff6ff; border:2px solid var(--primary); border-radius:6px;">
-        <b>📋 Aperçu du code matière :</b>
+        <b>📋 Aperçu :</b>
         <div id="codePreview" style="font-size:14px; color:var(--primary); font-family:monospace; background:white; padding:8px; border-radius:4px; border:1px solid #bfdbfe; margin-top:5px;">—</div>
       </div>
       <div style="margin-top:15px; padding:15px; background:#f8fafc; border:1px solid #cbd5e1; border-radius:6px;">
-        <b>Conserver les valeurs après enregistrement :</b>
+        <b>Conserver après enregistrement :</b>
         <div class="checkbox-grid">
-          <label data-tooltip="Garder la désignation"><input type="checkbox" id="keepDesignation"> Désignation</label>
-          <label data-tooltip="Garder l'état"><input type="checkbox" id="keepEtat"> État</label>
-          <label data-tooltip="Garder le format"><input type="checkbox" id="keepFormat"> Format</label>
-          <label data-tooltip="Garder l'année"><input type="checkbox" id="keepAnnee"> Année</label>
-          <label data-tooltip="Garder le service"><input type="checkbox" id="keepBureau"> Service</label>
-          <label data-tooltip="Garder l'utilisateur"><input type="checkbox" id="keepUtilisateur"> Utilisateur</label>
-          <label style="background:#fee2e2; border-color:#ef4444;" data-tooltip="Saisie libre (mode .99)"><input type="checkbox" id="freeCodeMat"> Libre</label>
+          <label data-tooltip="Garder désignation"><input type="checkbox" id="keepDesignation"> Désignation</label>
+          <label data-tooltip="Garder état"><input type="checkbox" id="keepEtat"> État</label>
+          <label data-tooltip="Garder format"><input type="checkbox" id="keepFormat"> Format</label>
+          <label data-tooltip="Garder année"><input type="checkbox" id="keepAnnee"> Année</label>
+          <label data-tooltip="Garder service"><input type="checkbox" id="keepBureau"> Service</label>
+          <label data-tooltip="Garder utilisateur"><input type="checkbox" id="keepUtilisateur"> Utilisateur</label>
+          <label style="background:#fee2e2; border-color:#ef4444;" data-tooltip="Saisie libre"><input type="checkbox" id="freeCodeMat"> Libre</label>
         </div>
       </div>
       <div id="duplicateWarning" style="display:none; margin-top:15px; padding:10px; background:#fee2e2; border:2px solid var(--danger); border-radius:6px;">
-        ⚠️ <b>Code déjà existant !</b>
-        <button class="btn btn-edit" onclick="forceSaveDuplicate()" style="margin-left:10px;">Enregistrer quand même</button>
+        ⚠️ <b>Code existant !</b>
+        <button class="btn btn-edit" onclick="forceSaveDuplicate()">Enregistrer quand même</button>
       </div>
       <div id="libreModeInfo" style="display:none; margin-top:10px; padding:10px; background:#fef3c7; border:2px solid var(--warning); border-radius:6px;">
-        💡 <b>Mode saisie libre :</b> Le champ Désignation est éditable.
+        💡 <b>Mode libre :</b> Désignation éditable.
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-primary" onclick="saveNewBien()" data-tooltip="Enregistrer et cocher">💾 Enregistrer</button>
+      <button class="btn btn-primary" onclick="saveNewBien()" data-tooltip="Enregistrer">💾 Enregistrer</button>
       <button class="btn" style="background:#6b7280; color:white;" onclick="closeModal('addBienModal')">Fermer</button>
     </div>
   </div>
@@ -268,12 +268,12 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 
 <div class="modal-overlay" id="mutateModal">
   <div class="modal" style="width:500px;">
-    <div class="modal-header"><h3>🔄 Muter le bien</h3><button class="modal-close" onclick="closeModal('mutateModal')">×</button></div>
+    <div class="modal-header"><h3>🔄 Muter</h3><button class="modal-close" onclick="closeModal('mutateModal')">×</button></div>
     <div class="modal-body">
       <div id="mutateInfo" style="padding:10px; background:#eff6ff; border:1px solid var(--primary); border-radius:4px; margin-bottom:15px;"></div>
       <label>Nouvelle Direction :</label>
       <select id="mutateTargetDir" style="width:100%; padding:8px; margin-top:5px; border:2px solid var(--primary); border-radius:4px;"></select>
-      <label style="margin-top:10px;">Motif (Optionnel) :</label>
+      <label style="margin-top:10px;">Motif :</label>
       <textarea id="mutateReason" placeholder="Raison..." style="width:100%; margin-top:5px;"></textarea>
     </div>
     <div class="modal-footer">
@@ -285,7 +285,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 
 <div class="modal-overlay" id="passwordModal">
   <div class="modal" style="width:400px;">
-    <div class="modal-header"><h3>🔑 Changer le mot de passe</h3><button class="modal-close" onclick="closeModal('passwordModal')">×</button></div>
+    <div class="modal-header"><h3>🔑 Mot de passe</h3><button class="modal-close" onclick="closeModal('passwordModal')">×</button></div>
     <div class="modal-body">
       <label>Ancien</label><input type="password" id="oldPass">
       <label>Nouveau</label><input type="password" id="newPass1">
@@ -297,10 +297,10 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 
 <div class="modal-overlay" id="cloudModal">
   <div class="modal" style="width:700px; max-height:80vh; overflow:auto;">
-    <div class="modal-header"><h3>☁️ Synchronisation Cloud</h3><button class="modal-close" onclick="closeModal('cloudModal')">×</button></div>
+    <div class="modal-header"><h3>☁️ Synchronisation</h3><button class="modal-close" onclick="closeModal('cloudModal')">×</button></div>
     <div class="modal-body">
       <div class="supabase-config">
-        <h4 style="color:var(--primary); margin-bottom:10px;">⚙️ Configuration Supabase</h4>
+        <h4 style="color:var(--primary); margin-bottom:10px;">⚙️ Supabase</h4>
         <label>URL</label><input type="text" id="supabaseUrl">
         <label>Clé</label><input type="text" id="supabaseKey">
         <div style="margin-top:15px;">
@@ -314,7 +314,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <label class="btn btn-success" style="width:100%; text-align:center; display:block; margin-bottom:10px; cursor:pointer;">📤 Importer JSON<input type="file" accept=".json" onchange="importAllData(event)" style="display:none;"></label>
         <button class="btn btn-edit" onclick="exportExcelPatrimoine()" style="width:100%; margin-bottom:10px;">📊 Exporter Excel</button>
         <button class="btn btn-info" onclick="syncToSupabase()" style="width:100%;">🔄 Synchroniser</button>
-        <button class="btn btn-primary" onclick="saveSystemJSON()" style="width:100%; margin-top:10px;">💾 JSON Général du Système</button>
+        <button class="btn btn-primary" onclick="saveSystemJSON()" style="width:100%; margin-top:10px;">💾 JSON Système</button>
       </div>
     </div>
   </div>
@@ -322,7 +322,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 
 <div class="modal-overlay" id="userModal">
   <div class="modal" style="width:700px;">
-    <div class="modal-header"><h3>👤 Gestion des utilisateurs</h3><button class="modal-close" onclick="closeModal('userModal')">×</button></div>
+    <div class="modal-header"><h3>👤 Utilisateurs</h3><button class="modal-close" onclick="closeModal('userModal')">×</button></div>
     <div class="modal-body" id="userModalBody"></div>
   </div>
 </div>
@@ -332,21 +332,21 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <div class="modal-header"><h3>📥 Importer Excel</h3><button class="modal-close" onclick="closeModal('importModal')">×</button></div>
     <div class="modal-body">
       <div class="import-mode-box">
-        <label>📌 Mode d'import :</label>
-        <label data-tooltip="Ajouter à la liste existante"><input type="radio" name="importMode" value="append" checked> Ajouter</label>
+        <label>📌 Mode :</label>
+        <label data-tooltip="Ajouter à la liste"><input type="radio" name="importMode" value="append" checked> Ajouter</label>
         <label data-tooltip="Remplacer la liste"><input type="radio" name="importMode" value="replace"> Remplacer</label>
       </div>
-      <label>📄 Fichier Excel</label>
+      <label>📄 Fichier</label>
       <input type="file" id="importFile" accept=".xlsx,.xls" onchange="handleImportFileChange(this)">
-      <div id="importFileStatus" style="font-size:11px; margin-top:5px; color:#6b7280;">Aucun fichier sélectionné</div>
+      <div id="importFileStatus" style="font-size:11px; margin-top:5px; color:#6b7280;">Aucun fichier</div>
       <label>📑 Feuille</label>
-      <select id="importSheet"><option value="">-- Choisir un fichier d'abord --</option></select>
+      <select id="importSheet"><option value="">-- Choisir fichier --</option></select>
       <label>🏢 Direction</label>
       <select id="importDirection"></select>
       <div id="importPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:6px; font-size:11px; display:none;"></div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-primary" onclick="processImport()" data-tooltip="Démarrer l'importation">📥 Importer</button>
+      <button class="btn btn-primary" onclick="processImport()" data-tooltip="Importer">📥 Importer</button>
       <button class="btn btn-close-modal" onclick="closeModal('importModal')">Annuler</button>
     </div>
   </div>
@@ -358,8 +358,8 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <div class="modal-body">
       <div class="password-verify-box">
         <h4>⚠️ Double authentification</h4>
-        <label>Premier mot de passe :</label><input type="password" id="verifyPass1" autocomplete="off">
-        <label>Second mot de passe :</label><input type="password" id="verifyPass2" autocomplete="off">
+        <label>Premier MDP :</label><input type="password" id="verifyPass1" autocomplete="off">
+        <label>Second MDP :</label><input type="password" id="verifyPass2" autocomplete="off">
         <div id="passwordVerifyError" class="password-error">❌ Incorrects !</div>
       </div>
       <p id="passwordVerifyAction" style="font-size:12px; color:#6b7280; margin-top:10px;"></p>
@@ -379,16 +379,16 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     </div>
     <div class="modal-body">
       <div style="margin-bottom:15px; padding:12px; background:#eff6ff; border-radius:6px; border:2px solid var(--primary);">
-        <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Filtrer par direction :</label>
-        <select id="syntheseDetailsDirSelect" onchange="refreshSyntheseDetailsTable()" class="synthese-dir-select" data-tooltip="Filtrer par direction">
-          <option value="Tout" selected>Toutes les directions</option>
+        <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
+        <select id="syntheseDetailsDirSelect" onchange="refreshSyntheseDetailsTable()" class="synthese-dir-select" data-tooltip="Filtrer">
+          <option value="Tout" selected>Toutes</option>
         </select>
         <div id="syntheseDetailsCount" style="margin-top:8px; font-weight:bold; color:var(--primary);"></div>
       </div>
       <div id="syntheseDetailsExportZone" style="margin-bottom:15px; padding:10px; background:#f0fdf4; border-radius:6px; display:flex; gap:10px; flex-wrap:wrap; justify-content:flex-end;">
-        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Exporter tous">📊 Tous</button>
-        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Exporter cochés">✅ Cochés</button>
-        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Exporter non cochés">❌ Non cochés</button>
+        <button class="btn btn-export" id="btnExportSyntheseAll" data-tooltip="Tous">📊 Tous</button>
+        <button class="btn btn-export-coches" id="btnExportSyntheseCoches" data-tooltip="Cochés">✅ Cochés</button>
+        <button class="btn btn-export-noncoches" id="btnExportSyntheseNonCoches" data-tooltip="Non cochés">❌ Non</button>
       </div>
       <div id="syntheseDetailsContent" style="overflow:auto; max-height:50vh;"></div>
     </div>
@@ -401,7 +401,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 <div class="modal-overlay" id="yearSwitchModal">
   <div class="modal" style="width:650px;">
     <div class="modal-header year-header">
-      <h3>📅 Bascule année n → n+1</h3>
+      <h3>📅 Bascule n → n+1</h3>
       <button class="modal-close" onclick="closeModal('yearSwitchModal')">×</button>
     </div>
     <div class="modal-body">
@@ -417,11 +417,11 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
         <div id="yearSwitchPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:4px; font-size:11px;"></div>
       </div>
       <div class="year-warning">
-        <b>⚠️ ATTENTION :</b> Double authentification requise.
+        <b>⚠️ IRRÉVERSIBLE</b> - Double authentification requise.
       </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Lancer la bascule">📅 Basculer</button>
+      <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Basculer">📅 Basculer</button>
       <button class="btn btn-close-modal" onclick="closeModal('yearSwitchModal')">Annuler</button>
     </div>
   </div>
@@ -430,15 +430,15 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 <div class="modal-overlay" id="yearDeleteModal">
   <div class="modal" style="width:650px;">
     <div class="modal-header danger-header">
-      <h3>🗑️ Supprimer une année</h3>
+      <h3>🗑️ Supprimer année</h3>
       <button class="modal-close" onclick="closeModal('yearDeleteModal')">×</button>
     </div>
     <div class="modal-body">
       <div class="year-warning" style="margin-top:0;">
-        <b>⚠️ IRRÉVERSIBLE :</b> Suppression locale ET cloud.
+        <b>⚠️ IRRÉVERSIBLE :</b> Suppression locale ET cloud. Les biens ne reviendront PAS.
       </div>
       <div style="margin-top:15px;">
-        <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📆 Année à supprimer :</label>
+        <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📆 Année :</label>
         <select id="yearDeleteSelect" onchange="updateYearDeletePreview()" style="width:100%; padding:10px; border:2px solid var(--danger); border-radius:6px; font-size:14px; font-weight:bold;"></select>
       </div>
       <div id="yearDeletePreview" style="margin-top:15px;"></div>
@@ -539,7 +539,7 @@ function getDateSuffix() { return new Date().toISOString().split('T')[0]; }
 function getCurrentYear() { return new Date().getFullYear(); }
 function cleanFilename(name) { return name.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 50); }
 function isAdmin() { return DB.currentUser && DB.currentUser.type === 'Administrateur'; }
-function showLoading(text = 'Veuillez patienter...') { document.getElementById('loadingText').textContent = text; document.getElementById('loadingOverlay').classList.add('show'); }
+function showLoading(text = 'Patientez...') { document.getElementById('loadingText').textContent = text; document.getElementById('loadingOverlay').classList.add('show'); }
 function hideLoading() { document.getElementById('loadingOverlay').classList.remove('show'); }
 function showSaveNotification(text) {
   const notif = document.createElement('div');
@@ -634,7 +634,7 @@ function supprimerDoublonsAutomatiquement() {
   });
   if (count > 0) {
     DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
-    DB.actions.push({ date: new Date().toISOString(), user: 'SYSTEME', action: `Suppression auto de ${count} doublon(s)` });
+    DB.actions.push({ date: new Date().toISOString(), user: 'SYSTEME', action: `Suppression auto ${count} doublon(s)` });
     return count;
   }
   return 0;
@@ -707,31 +707,51 @@ function triggerBackgroundSync() {
   syncTimeout = setTimeout(() => { syncToSupabaseBackground(); }, 1500);
 }
 
+/* ===================================================================
+   CORRECTION CRITIQUE : SYNCHRONISATION AVEC SUPPRESSION CLOUD
+   =================================================================== */
 async function syncToSupabaseBackground() {
   if (!supabase) return;
   try {
+    console.log('🔄 Début synchro Supabase...');
+    
+    // 1. Récupérer tous les IDs existants dans Supabase
     const { data: remoteBiens, error: fetchErr } = await supabase.from('biens').select('id');
     if (fetchErr) throw fetchErr;
+    
     const remoteIds = new Set((remoteBiens || []).map(b => b.id));
     const localIds = new Set(DB.biens.map(b => b.id));
+    
+    // 2. Supprimer dans Supabase les biens qui n'existent plus localement
     const idsToDelete = [...remoteIds].filter(id => !localIds.has(id));
     if (idsToDelete.length > 0) {
+      console.log(`🗑️ Suppression cloud : ${idsToDelete.length} bien(s)`);
+      // Supprimer par lots de 100
       for (let i = 0; i < idsToDelete.length; i += 100) {
         const batch = idsToDelete.slice(i, i + 100);
-        await supabase.from('biens').delete().in('id', batch);
+        const { error: delErr } = await supabase.from('biens').delete().in('id', batch);
+        if (delErr) console.warn('⚠️ Erreur suppression cloud:', delErr.message);
       }
     }
+    
+    // 3. Upsert des biens locaux
     const batchSize = 100;
     for (let i = 0; i < DB.biens.length; i += batchSize) {
       const batch = DB.biens.slice(i, i + batchSize);
       await supabase.from('biens').upsert(batch, { onConflict: 'id' });
     }
+    
     if (DB.users.length > 0) await supabase.from('users').upsert(DB.users, { onConflict: 'username' });
     const refsToSync = [{ key: 'nomenclature', value: DB.nomenclature }, { key: 'personnel', value: DB.personnel }, { key: 'services', value: DB.services }, { key: 'modeles', value: DB.modeles }];
     for (const ref of refsToSync) await supabase.from('refs').upsert(ref, { onConflict: 'key' });
     if (DB.logo) await supabase.from('settings').upsert({ key: 'logo', value: DB.logo }, { onConflict: 'key' });
+    
+    console.log('✅ Synchro Supabase réussie');
     updateSupabaseStatus(true);
-  } catch(e) { console.warn('⚠️ Synchro:', e.message); updateSupabaseStatus(false); }
+  } catch(e) { 
+    console.warn('⚠️ Synchro:', e.message); 
+    updateSupabaseStatus(false); 
+  }
 }
 
 async function loadFromSupabase() {
@@ -843,12 +863,12 @@ function autoFillSupabase() {
 async function syncToSupabase() {
   if (!supabase) { alert('Supabase non configuré.'); return; }
   showLoading('Synchronisation...');
-  try { await syncToSupabaseBackground(); hideLoading(); alert('✅ Synchronisé !'); } 
+  try { await syncToSupabaseBackground(); hideLoading(); alert('✅ Synchronisé ! Les suppressions sont définitives.'); } 
   catch(e) { hideLoading(); alert('❌ ' + e.message); }
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '35.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '36.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -927,8 +947,8 @@ function getComboboxItems() {
   const yearBiens = filterByGlobalYear(DB.biens);
   const huGlobalCount = yearBiens.filter(b => b.hors_usage).length;
   const mutGlobalCount = yearBiens.filter(b => b.mutated).length;
-  items.push({ type: 'hu_global', value: 'hu_global', label: `🚫 Hors d'usage Global (${huGlobalCount})`, dirName: null });
-  items.push({ type: 'mutated_global', value: 'mutated_global', label: `🔄 Biens mutés Global (${mutGlobalCount})`, dirName: null });
+  items.push({ type: 'hu_global', value: 'hu_global', label: `🚫 HU Global (${huGlobalCount})`, dirName: null });
+  items.push({ type: 'mutated_global', value: 'mutated_global', label: `🔄 Mutés Global (${mutGlobalCount})`, dirName: null });
   items.sort((a, b) => {
     const labelA = a.label.replace(/[^\w\sÀ-ÿ]/g, '').trim();
     const labelB = b.label.replace(/[^\w\sÀ-ÿ]/g, '').trim();
@@ -1059,12 +1079,12 @@ function renderDashboard() {
   let html = `
     <div style="display:flex; gap:20px; align-items:center; margin-bottom:20px;">
       ${DB.logo ? `<img src="${DB.logo}" style="max-width:150px; max-height:80px;">` : '<div style="width:150px; height:80px; background:#e5e7eb; display:flex; align-items:center; justify-content:center; border-radius:6px;">Logo</div>'}
-      <div><h2 style="color:var(--primary);">Tableau de bord - INFPE - Année ${currentGlobalYear}</h2><p style="color:#6b7280;">Système optimisé pour 10 Go</p></div>
+      <div><h2 style="color:var(--primary);">Dashboard - INFPE - ${currentGlobalYear}</h2><p style="color:#6b7280;">Système optimisé 10 Go</p></div>
     </div>
     <div class="dashboard-grid">
-      <div class="stat-card"><h4>📦 Total biens (${currentGlobalYear})</h4><div class="value">${totalBiens}</div></div>
+      <div class="stat-card"><h4>📦 Total (${currentGlobalYear})</h4><div class="value">${totalBiens}</div></div>
       <div class="stat-card"><h4>🏢 Directions</h4><div class="value">${nbDirections}</div></div>
-      <div class="stat-card" style="background:#fef3c7;"><h4>🚫 Hors d'usage</h4><div class="value" style="color:#78350f;">${huCount}</div></div>
+      <div class="stat-card" style="background:#fef3c7;"><h4>🚫 HU</h4><div class="value" style="color:#78350f;">${huCount}</div></div>
       <div class="stat-card" style="background:#cffafe;"><h4>🔄 Mutés</h4><div class="value" style="color:#0c4a6e;">${mutatedCount}</div></div>
       <div class="stat-card" style="background:#ede9fe;"><h4>📝 Réformes</h4><div class="value" style="color:#5b21b6;">${reformesCount}</div></div>
     </div>
@@ -1106,7 +1126,7 @@ function demanderSuppressionDoublonsDirection(direction) {
 async function executerSuppressionDoublonsDirection(direction, doublons) {
   const idsADelete = new Set(doublons.map(d => d.id));
   DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression ${doublons.length} doublon(s) dans ${direction}` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression ${doublons.length} doublon(s) ${direction}` });
   await saveDB();
   alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
   refreshCurrentView();
@@ -1133,7 +1153,7 @@ function demanderSuppressionTousDoublons() {
 async function executerSuppressionTousDoublons(doublons) {
   const idsADelete = new Set(doublons.map(d => d.id));
   DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression globale de ${doublons.length} doublon(s)` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression globale ${doublons.length} doublon(s)` });
   await saveDB();
   alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
   refreshCurrentView();
@@ -1143,7 +1163,7 @@ async function executerSuppressionTousDoublons(doublons) {
 function demanderSuppressionTousBiens(direction) {
   const count = filterByGlobalYear(DB.biens).filter(b => b.direction === direction).length;
   if (count === 0) { alert(`Aucun bien.`); return; }
-  requestPasswordVerification(`Supprimer TOUS les ${count} biens de "${direction}" (année ${currentGlobalYear})`, () => executerSuppressionTousBiens(direction));
+  requestPasswordVerification(`Supprimer TOUS les ${count} biens de "${direction}" (${currentGlobalYear})`, () => executerSuppressionTousBiens(direction));
 }
 
 async function executerSuppressionTousBiens(direction) {
@@ -1156,7 +1176,7 @@ async function executerSuppressionTousBiens(direction) {
 }
 
 async function markAsHU(bienId, btnElement) {
-  if (!confirm('Marquer ce bien comme HORS D\'USAGE ?')) return;
+  if (!confirm('Marquer HORS D\'USAGE ?')) return;
   const bien = DB.biens.find(b => b.id === bienId);
   if (!bien) return;
   if (btnElement) {
@@ -1166,15 +1186,15 @@ async function markAsHU(bienId, btnElement) {
   bien.hors_usage = true;
   bien.hors_usage_date = new Date().toISOString();
   bien.hors_usage_by = DB.currentUser?.username || 'inconnu';
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `HU: ${bien['CODE MATIERE']} - ${bien['DESIGNATION']}` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `HU: ${bien['CODE MATIERE']}` });
   await saveDB();
-  showSaveNotification('✅ Bien marqué Hors d\'Usage !');
+  showSaveNotification('✅ Marqué HU !');
   refreshCurrentView();
   buildTabs();
 }
 
 async function restoreFromHU(bienId) {
-  if (!confirm('Restaurer ce bien ?')) return;
+  if (!confirm('Restaurer ?')) return;
   const bien = DB.biens.find(b => b.id === bienId);
   if (!bien) return;
   bien.hors_usage = false;
@@ -1201,7 +1221,7 @@ function openMutateModal(bienId) {
   const bien = DB.biens.find(b => b.id === bienId);
   if (!bien) return;
   mutatingBienId = bienId;
-  document.getElementById('mutateInfo').innerHTML = `<b>Code :</b> ${bien['CODE MATIERE'] || 'N/A'}<br><b>Désignation :</b> ${bien['DESIGNATION'] || 'N/A'}<br><b>Direction actuelle :</b> ${bien.direction}`;
+  document.getElementById('mutateInfo').innerHTML = `<b>Code :</b> ${bien['CODE MATIERE'] || 'N/A'}<br><b>Désignation :</b> ${bien['DESIGNATION'] || 'N/A'}<br><b>Direction :</b> ${bien.direction}`;
   const select = document.getElementById('mutateTargetDir');
   select.innerHTML = '';
   DIRECTIONS.forEach(d => {
@@ -1221,7 +1241,7 @@ async function confirmMutation() {
   const newDirection = document.getElementById('mutateTargetDir').value;
   const reason = document.getElementById('mutateReason').value.trim();
   if (!newDirection || newDirection === bien.direction) { alert('❌ Direction invalide.'); return; }
-  if (!confirm(`Muter de "${bien.direction}" vers "${newDirection}" ?`)) return;
+  if (!confirm(`Muter vers "${newDirection}" ?`)) return;
   const oldDirection = bien.direction;
   bien.original_direction = oldDirection;
   bien.direction = newDirection;
@@ -1241,7 +1261,7 @@ async function confirmMutation() {
 async function restoreMutation(bienId) {
   const bien = DB.biens.find(b => b.id === bienId);
   if (!bien || !bien.mutated) return;
-  if (!confirm(`Annuler la mutation et retourner vers "${bien.original_direction}" ?`)) return;
+  if (!confirm(`Annuler mutation vers "${bien.original_direction}" ?`)) return;
   const newDir = bien.original_direction;
   bien.direction = newDir;
   bien['DIRECTION REGIONALE'] = newDir;
@@ -1307,7 +1327,7 @@ async function deleteGlobalSearchResults(containerId) {
     alert('⚠️ Aucun bien ne correspond.');
     return;
   }
-  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) correspondant à "${searchText}" (année ${currentGlobalYear}) ?\n\nAction IRRÉVERSIBLE et SYNCHRONISÉE.`)) return;
+  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) pour "${searchText}" (${currentGlobalYear}) ?\n\nAction IRRÉVERSIBLE et SYNCHRONISÉE.`)) return;
   const idsToDelete = new Set(biensToDelete.map(b => b.id));
   DB.biens = DB.biens.filter(b => !idsToDelete.has(b.id));
   DB.actions.push({
@@ -1361,7 +1381,7 @@ async function executerRemplacementGlobal(containerId) {
     return `Bien ${b['CODE MATIERE'] || 'N/A'}:\n  ${modifications.join('\n  ')}`;
   }).join('\n\n');
   const dirLabel = direction || 'toutes les directions';
-  const messageConfirm = `🔄 Remplacement global (année ${currentGlobalYear})\n\nRechercher : "${findText}"\nRemplacer par : "${replaceText || '(vide)'}"\nDirection : ${dirLabel}\n\n⚠️ ${biensConcernes.length} bien(s) modifié(s).\n\nAperçu :\n${apercu}${biensConcernes.length > 3 ? '\n\n...' : ''}\n\nConfirmer ?`;
+  const messageConfirm = `🔄 Remplacement (${currentGlobalYear})\n\nRechercher : "${findText}"\nRemplacer par : "${replaceText || '(vide)'}"\nDirection : ${dirLabel}\n\n⚠️ ${biensConcernes.length} bien(s) modifié(s).\n\nAperçu :\n${apercu}${biensConcernes.length > 3 ? '\n\n...' : ''}\n\nConfirmer ?`;
   if (!confirm(messageConfirm)) return;
   let count = 0;
   let totalMods = 0;
@@ -1394,7 +1414,7 @@ function renderResume() {
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
     <div style="padding:10px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
-      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens cochés - Année ${currentGlobalYear}</h2>
+      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé cochés - ${currentGlobalYear}</h2>
       <div style="margin-bottom:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
         <select id="resumeDirectionSelect" onchange="updateResumeTable()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px;">
@@ -1403,7 +1423,7 @@ function renderResume() {
         </select>
       </div>
       <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
-        <button class="btn btn-export" onclick="exportResumeExcel('coches')">📊 Exporter Excel</button>
+        <button class="btn btn-export" onclick="exportResumeExcel('coches')">📊 Exporter</button>
       </div>
       <div style="overflow-x:auto; border:2px solid red; border-radius:6px;">
         <table class="patrimoine-table">
@@ -1455,7 +1475,7 @@ function exportResumeExcel(checkedStatus) {
   biens.forEach(b => {
     rows.push([b['CODE MATIERE']||'', b['DESIGNATION']||'', b['TYPE/MODELE']||'', b['ETAT']||'', b['FORMAT']||'', b['ANNEE D\'ACQUISITION']||'', b['BUREAU/SERVICE']||'', b['UTILISATEUR']||'', b.direction||'']);
   });
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Resume', `Résumé des biens cochés - ${currentGlobalYear}`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Resume', `Résumé cochés - ${currentGlobalYear}`);
   if (ok) showSaveNotification(`✅ ${biens.length} exporté(s) !`);
 }
 
@@ -1464,7 +1484,7 @@ function renderResumeNonCoches() {
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
     <div style="padding:10px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
-      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé des biens non cochés - Année ${currentGlobalYear}</h2>
+      <h2 style="color:var(--primary); margin-bottom:10px;">📋 Résumé non cochés - ${currentGlobalYear}</h2>
       <div style="margin-bottom:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
         <select id="resumeNonCochesDirectionSelect" onchange="updateResumeNonCochesTable()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px;">
@@ -1473,7 +1493,7 @@ function renderResumeNonCoches() {
         </select>
       </div>
       <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
-        <button class="btn btn-export" onclick="exportResumeExcel('nonCoches')">📊 Exporter Excel</button>
+        <button class="btn btn-export" onclick="exportResumeExcel('nonCoches')">📊 Exporter</button>
       </div>
       <div style="overflow-x:auto; border:2px solid red; border-radius:6px;">
         <table class="patrimoine-table">
@@ -1533,7 +1553,7 @@ function updateMultiEditBar(containerId) {
   if (multiEditingRows.length === 0) { bar.style.display = 'none'; }
   else {
     bar.style.display = 'flex';
-    bar.querySelector('.count').textContent = `${multiEditingRows.length} ligne(s) sélectionnée(s)`;
+    bar.querySelector('.count').textContent = `${multiEditingRows.length} ligne(s)`;
   }
 }
 
@@ -1570,9 +1590,9 @@ function startMultiEdit(containerId) {
   const bar = document.getElementById(containerId + '_multi_edit_bar');
   if (bar) {
     bar.innerHTML = `
-      <label>📝 Mode édition multiple :</label>
-      <span class="count">${multiEditingRows.length} ligne(s) en édition</span>
-      <button class="btn btn-save-multi" onclick="saveMultiEdit('${containerId}')">💾 Valider tout</button>
+      <label>📝 Édition multiple :</label>
+      <span class="count">${multiEditingRows.length} ligne(s)</span>
+      <button class="btn btn-save-multi" onclick="saveMultiEdit('${containerId}')">💾 Valider</button>
       <button class="btn btn-cancel-multi" onclick="cancelMultiEdit('${containerId}')">❌ Annuler</button>
     `;
   }
@@ -1604,7 +1624,7 @@ async function saveMultiEdit(containerId) {
     if (!bien['DATE INVENTAIRE']) bien['DATE INVENTAIRE'] = new Date().toISOString().split('T')[0];
     count++;
   }
-  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Modification groupée de ${count} bien(s)` });
+  DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Modification groupée ${count} bien(s)` });
   await saveDB();
   multiEditingRows = [];
   showSaveNotification(`✅ ${count} ligne(s) modifiée(s) et cochée(s) !`);
@@ -1698,7 +1718,7 @@ async function saveInlineEdit(bienId, containerId) {
   if (newCode && newCode !== bien['CODE MATIERE']) {
     const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newCode && b.id !== bienId && getBienYear(b) === currentGlobalYear);
     if (existingBien) {
-      if (!confirm(`⚠️ Le code "${newCode}" existe déjà. Continuer ?`)) return;
+      if (!confirm(`⚠️ Code "${newCode}" existe déjà. Continuer ?`)) return;
     }
   }
   bien['CODE MATIERE'] = newCode;
@@ -1826,7 +1846,7 @@ async function saveCellEdit() {
     if (column === 'CODE MATIERE' && newValue) {
       const existingBien = DB.biens.find(b => b['CODE MATIERE'] === newValue && b.id !== bienId && getBienYear(b) === currentGlobalYear);
       if (existingBien) {
-        if (!confirm(`⚠️ Le code "${newValue}" existe déjà. Continuer ?`)) { cancelCellEdit(); return; }
+        if (!confirm(`⚠️ Code "${newValue}" existe déjà. Continuer ?`)) { cancelCellEdit(); return; }
       }
     }
     bien[column] = newValue;
@@ -1866,17 +1886,17 @@ function renderDirectionTab(direction) {
   const mutCount = dirBiens.filter(b => b.mutated).length;
   content.innerHTML = `
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px; flex-wrap:wrap; gap:8px;">
-      <h2 style="color:var(--primary);">🏢 ${direction} - Année ${currentGlobalYear}</h2>
+      <h2 style="color:var(--primary);">🏢 ${direction} - ${currentGlobalYear}</h2>
       <div>
-        <button class="btn btn-primary" id="btnAddBien" data-tooltip="Ajouter un bien">➕ Nouveau bien</button>
-        ${admin ? `<button class="btn btn-success" id="btnImportExcel" data-tooltip="Importer Excel">📥 Importer</button>` : ''}
-        ${admin ? `<button class="btn btn-delete" id="btnDeleteAll" data-tooltip="Tout supprimer">🗑️ Tout supprimer</button>` : ''}
-        ${admin ? `<button class="btn btn-doublons" id="btnDoublons" data-tooltip="Supprimer les doublons">🗑️ Doublons</button>` : ''}
+        <button class="btn btn-primary" id="btnAddBien" data-tooltip="Ajouter">➕ Nouveau</button>
+        ${admin ? `<button class="btn btn-success" id="btnImportExcel" data-tooltip="Importer">📥 Import</button>` : ''}
+        ${admin ? `<button class="btn btn-delete" id="btnDeleteAll" data-tooltip="Tout supprimer">🗑️ Tout</button>` : ''}
+        ${admin ? `<button class="btn btn-doublons" id="btnDoublons" data-tooltip="Doublons">🗑️ Doublons</button>` : ''}
       </div>
     </div>
     <div class="sub-tabs">
       <button class="sub-tab-btn active" onclick="showSubTab('${tabId}', 'biens', this)">📋 Liste</button>
-      <button class="sub-tab-btn" onclick="showSubTab('${tabId}', 'existants', this)">✅ Existant</button>
+      <button class="sub-tab-btn" onclick="showSubTab('${tabId}', 'existants', this)">✅ Existants</button>
       <button class="sub-tab-btn" onclick="showSubTab('${tabId}', 'noncoches', this)">❌ Non cochés</button>
       <button class="sub-tab-btn" onclick="showSubTab('${tabId}', 'synthese', this)">📊 Synthèse</button>
       <button class="sub-tab-btn" onclick="showSubTab('${tabId}', 'syntheseNon', this)">📊 Synthèse NC</button>
@@ -1930,15 +1950,15 @@ function buildUserExportBar(containerId, direction, checkedValue) {
   const selectId = containerId + '_user_export_select';
   return `
     <div class="user-export-bar">
-      <label data-tooltip="Exporter par utilisateur (${statusLabel})">👤 Export utilisateur (${statusLabel}) :</label>
-      <select id="${selectId}" data-tooltip="Liste des utilisateurs">
+      <label data-tooltip="Export par utilisateur (${statusLabel})">👤 Utilisateur (${statusLabel}) :</label>
+      <select id="${selectId}" data-tooltip="Liste utilisateurs">
         <option value="">-- Sélectionner --</option>
         ${users.map(u => {
           const count = biensFiltres.filter(b => b['UTILISATEUR'] === u).length;
           return `<option value="${u.replace(/"/g, '&quot;')}">${u} (${count})</option>`;
         }).join('')}
       </select>
-      <button class="btn btn-export-user" onclick="exportByUser('${containerId}', '${direction.replace(/'/g, "\\'")}', ${checkedValue})" data-tooltip="Exporter Excel">📊 Exporter</button>
+      <button class="btn btn-export-user" onclick="exportByUser('${containerId}', '${direction.replace(/'/g, "\\'")}', ${checkedValue})" data-tooltip="Exporter">📊 Exporter</button>
       <span id="${containerId}_user_export_status" style="font-size:10px; color:#5b21b6; font-weight:bold;"></span>
     </div>
   `;
@@ -1968,7 +1988,7 @@ function exportByUser(containerId, direction, checkedValue) {
   const dirLabel = cleanFilename(direction);
   const statusKey = checkedValue === true ? 'Coches' : 'Non_Coches';
   const filename = `Inventaire_Utilisateur_${userLabel}_${dirLabel}_${statusKey}_${currentGlobalYear}_${getDateSuffix()}`;
-  const title = `Biens ${statusLabel} de ${selectedUser} - ${direction} (${currentGlobalYear})`;
+  const title = `Biens ${statusLabel} ${selectedUser} - ${direction} (${currentGlobalYear})`;
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Par_Utilisateur', title);
   if (ok) {
     showSaveNotification(`✅ ${biensToExport.length} bien(s) exporté(s) !`);
@@ -1997,8 +2017,8 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
   container.innerHTML = `
     <div class="sub-content-title">📋 ${tableTitle} <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end; gap:5px; flex-wrap:wrap;">
-      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre" data-tooltip="Exporter filtré">📊 Exporter (filtré)</button>
-      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet" data-tooltip="Exporter tout">📊 Exporter (tout)</button>
+      <button class="btn btn-export" data-export-container="${containerId}" data-export-type="filtre" data-tooltip="Exporter filtré">📊 Filtré</button>
+      <button class="btn btn-export-all" data-export-container="${containerId}" data-export-type="complet" data-tooltip="Exporter tout">📊 Tout</button>
     </div>
     ${userExportBar}
     ${buildUnifiedSearchFrame(searchId, biens, containerId)}
@@ -2030,23 +2050,23 @@ function renderBiensList(direction, containerId, filterChecked, checkedValue, ex
 function buildUnifiedSearchFrame(searchId, biens, containerId) {
   return `
     <div class="unified-search-frame">
-      <input type="text" id="${searchId}_code" placeholder="Code" maxlength="6" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Recherche par début de code">
-      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:100px; flex:0 0 100px;" data-tooltip="Recherche Année">
+      <input type="text" id="${searchId}_code" placeholder="Code" maxlength="6" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="Début de code">
+      <input type="text" id="${searchId}_annee" placeholder="📅 Année" oninput="filterTable('${containerId}')" style="width:100px; flex:0 0 100px;" data-tooltip="Colonne Année">
       <input type="text" id="${searchId}_numero" placeholder="N°" maxlength="4" oninput="filterTable('${containerId}')" style="width:80px; flex:0 0 80px;" data-tooltip="4 derniers chiffres">
       <input type="text" id="${searchId}_general" placeholder="🔍 Recherche..." oninput="filterTable('${containerId}')" style="width:400px; flex:1 1 400px;" data-tooltip="Recherche globale">
-      <input type="number" id="${searchId}_limit" placeholder="Nb" min="1" style="width:80px; flex:0 0 80px;" data-tooltip="Limiter les items">
+      <input type="number" id="${searchId}_limit" placeholder="Nb" min="1" style="width:80px; flex:0 0 80px;" data-tooltip="Limiter items">
       <div class="separator"></div>
       <input type="text" id="${searchId}_global" placeholder="🔎 Toutes colonnes..." oninput="filterGlobalSearch('${containerId}')" style="width:200px; flex:1 1 200px;" data-tooltip="Recherche toutes colonnes">
       <div class="search-count" id="${searchId}_count">${biens.length} bien(s)</div>
       <button class="btn btn-delete-search" onclick="deleteGlobalSearchResults('${containerId}')" data-tooltip="Supprimer résultats">🗑️ Suppr.</button>
       <button class="btn btn-primary" onclick="toggleAllCheck('${containerId}')" data-tooltip="Cocher/décocher tout" style="padding:4px 8px;">☑️ Tout</button>
-      <button class="btn" style="background:#6b7280; color:white; padding:4px 8px;" onclick="chooseColumns('${containerId}')" data-tooltip="Afficher/masquer colonnes">👁️</button>
+      <button class="btn" style="background:#6b7280; color:white; padding:4px 8px;" onclick="chooseColumns('${containerId}')" data-tooltip="Colonnes">👁️</button>
       <div class="separator"></div>
       <span class="replace-label" data-tooltip="Rechercher dans toutes colonnes">🔁 Rmpl glb :</span>
       <input type="text" id="${searchId}_replace" class="replace-input" placeholder="Rech." style="flex:0 0 120px; width:120px;" data-tooltip="Chaîne à rechercher">
       <span class="replace-arrow" data-tooltip="Remplacer par">➜</span>
-      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:0 0 120px; width:120px;" data-tooltip="Chaîne de remplacement">
-      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer dans la direction">🔄</button>
+      <input type="text" id="${searchId}_replace_to" class="replace-input" placeholder="Par" style="flex:0 0 120px; width:120px;" data-tooltip="Chaîne remplacement">
+      <button class="btn btn-replace-global" onclick="executerRemplacementGlobal('${containerId}')" data-tooltip="Remplacer">🔄</button>
       <span class="replace-status" id="${searchId}_replace_status"></span>
     </div>
   `;
@@ -2058,12 +2078,12 @@ function doExportFiltered(containerId) {
   const label = container.dataset.exportLabel || 'Export';
   const title = container.dataset.exportTitle || 'Liste';
   const filteredBiens = getFilteredBiens(containerId);
-  if (filteredBiens.length === 0) { alert('⚠️ Aucun bien à exporter.'); return; }
+  if (filteredBiens.length === 0) { alert('⚠️ Aucun bien.'); return; }
   const filename = `Inventaire_${label}_Filtre_${currentGlobalYear}_${getDateSuffix()}`;
   const rows = [COLONNES];
   filteredBiens.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Liste_filtree', title);
-  if (ok) showSaveNotification(`✅ ${filteredBiens.length} bien(s) exporté(s) !`);
+  if (ok) showSaveNotification(`✅ ${filteredBiens.length} exporté(s) !`);
 }
 
 function doExportComplete(containerId) {
@@ -2072,12 +2092,12 @@ function doExportComplete(containerId) {
   const label = container.dataset.exportLabel || 'Export';
   const title = container.dataset.exportTitle || 'Liste';
   const biens = JSON.parse(container.dataset.biens || '[]');
-  if (biens.length === 0) { alert('⚠️ Aucun bien à exporter.'); return; }
+  if (biens.length === 0) { alert('⚠️ Aucun bien.'); return; }
   const filename = `Inventaire_${label}_Complet_${currentGlobalYear}_${getDateSuffix()}`;
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Liste_complete', title);
-  if (ok) showSaveNotification(`✅ ${biens.length} bien(s) exporté(s) !`);
+  if (ok) showSaveNotification(`✅ ${biens.length} exporté(s) !`);
 }
 
 function renderPaginatedTable(containerId, biens) {
@@ -2143,16 +2163,16 @@ function fillTableBody(containerId, biens) {
     cols.forEach((c, idx) => {
       if (c === 'ACTIONS') {
         html += `<td style="white-space:nowrap;">
-          <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleCheck('${b.id}', this.checked)" data-tooltip="Cocher/décocher">
+          <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleCheck('${b.id}', this.checked)" data-tooltip="Cocher">
           <input type="checkbox" data-multi-select="1" ${isSelected ? 'checked' : ''} onchange="toggleMultiEditSelection('${b.id}', this, '${containerId}')" data-tooltip="Sélectionner">
           <button class="btn btn-edit" onclick="startInlineEdit('${b.id}', '${containerId}')" data-tooltip="Éditer">✏️</button>
-          <button class="btn btn-hu" onclick="markAsHU('${b.id}', this)" data-tooltip="Marquer HU">🚫 HU</button>
+          <button class="btn btn-hu" onclick="markAsHU('${b.id}', this)" data-tooltip="HU">🚫 HU</button>
           <button class="btn btn-mutate" onclick="openMutateModal('${b.id}')" data-tooltip="Muter">🔄</button>
           ${admin ? `<button class="btn btn-delete" onclick="deleteBien('${b.id}', this)" data-tooltip="Supprimer">🗑️</button>` : ''}
           ${!isExistants ? `<button class="btn btn-reforme" onclick="proposeReforme('${b.id}', this)" data-tooltip="Réforme">📝</button>` : ''}
         </td>`;
       } else { 
-        html += `<td class="editable-cell" onclick="startCellEdit(this, '${b.id}', '${c}', '${containerId}')" data-tooltip="Cliquer pour modifier">${b[c] || ''}</td>`; 
+        html += `<td class="editable-cell" onclick="startCellEdit(this, '${b.id}', '${c}', '${containerId}')" data-tooltip="Modifier">${b[c] || ''}</td>`; 
       }
     });
     html += '</tr>';
@@ -2243,7 +2263,7 @@ function chooseColumns(containerId) {
   const div = document.getElementById(containerId + '_colCheck');
   const cols = window.visibleCols[containerId];
   const allCols = [...COLONNES, 'ACTIONS'];
-  div.innerHTML = allCols.map(c => `<label data-tooltip="Afficher/masquer ${c}"><input type="checkbox" ${cols.includes(c) ? 'checked' : ''} onchange="updateCols('${containerId}', '${c}', this.checked)"> ${c}</label>`).join('');
+  div.innerHTML = allCols.map(c => `<label data-tooltip="${c}"><input type="checkbox" ${cols.includes(c) ? 'checked' : ''} onchange="updateCols('${containerId}', '${c}', this.checked)"> ${c}</label>`).join('');
   div.style.display = div.style.display === 'none' ? 'flex' : 'none';
 }
 
@@ -2276,7 +2296,7 @@ function renderSynthese(direction, containerId, onlyChecked) {
   const rows = Object.values(synth);
   const label = onlyChecked ? 'cochés' : 'non cochés';
   container.innerHTML = `
-    <div class="sub-content-title">📊 Synthèse des biens ${label} - ${direction} (${currentGlobalYear}) <span class="count-badge">${rows.length}</span></div>
+    <div class="sub-content-title">📊 Synthèse ${label} - ${direction} (${currentGlobalYear}) <span class="count-badge">${rows.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-synthese-dir="${direction}" data-synthese-checked="${onlyChecked}">📊 Exporter</button>
     </div>
@@ -2315,7 +2335,7 @@ function showSyntheseDetailsModal(code6, onlyChecked) {
   currentSyntheseBiens = biens;
   const dirsInBiens = [...new Set(biens.map(b => b.direction))].sort((a, b) => a.localeCompare(b, 'fr', { sensitivity: 'base' }));
   const dirSelect = document.getElementById('syntheseDetailsDirSelect');
-  dirSelect.innerHTML = '<option value="Tout" selected>Toutes les directions</option>';
+  dirSelect.innerHTML = '<option value="Tout" selected>Toutes</option>';
   dirsInBiens.forEach(d => {
     const count = biens.filter(b => b.direction === d).length;
     const opt = document.createElement('option');
@@ -2323,7 +2343,7 @@ function showSyntheseDetailsModal(code6, onlyChecked) {
     opt.textContent = `${d} (${count})`;
     dirSelect.appendChild(opt);
   });
-  document.getElementById('syntheseDetailsTitle').textContent = `📋 Code: ${code6} - ${biens.length} bien(s) (${currentGlobalYear})`;
+  document.getElementById('syntheseDetailsTitle').textContent = `📋 Code: ${code6} - ${biens.length} (${currentGlobalYear})`;
   refreshSyntheseDetailsTable();
   document.getElementById('btnExportSyntheseAll').onclick = () => exportSyntheseDetails('all');
   document.getElementById('btnExportSyntheseCoches').onclick = () => exportSyntheseDetails('coches');
@@ -2337,20 +2357,20 @@ function refreshSyntheseDetailsTable() {
   let biens = currentSyntheseBiens;
   if (selectedDir !== 'Tout') biens = biens.filter(b => b.direction === selectedDir);
   const countDiv = document.getElementById('syntheseDetailsCount');
-  if (countDiv) countDiv.textContent = `📊 ${biens.length} bien(s) affiché(s)${selectedDir !== 'Tout' ? ' - Direction : ' + selectedDir : ''}`;
+  if (countDiv) countDiv.textContent = `📊 ${biens.length} bien(s)${selectedDir !== 'Tout' ? ' - ' + selectedDir : ''}`;
   let html = `<div class="table-wrapper" style="max-height:500px;"><table class="synthese-details-table"><thead><tr>`;
   COLONNES_SYNTH_DETAILS.forEach(c => { html += `<th>${c}</th>`; });
   html += `</tr></thead><tbody>`;
   if (biens.length === 0) {
-    html += `<tr><td colspan="${COLONNES_SYNTH_DETAILS.length}" style="text-align:center; padding:20px; color:#6b7280;">Aucun bien pour cette direction</td></tr>`;
+    html += `<tr><td colspan="${COLONNES_SYNTH_DETAILS.length}" style="text-align:center; padding:20px; color:#6b7280;">Aucun bien</td></tr>`;
   } else {
     biens.forEach(b => {
       html += `<tr>`;
       COLONNES_SYNTH_DETAILS.forEach(c => {
         if (c === 'ACTIONS') {
           html += `<td style="white-space:nowrap;">
-            <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleCheckFromSynthese('${b.id}', this.checked)" data-tooltip="Cocher/décocher">
-            <button class="btn btn-hu" onclick="markAsHUFromSynthese('${b.id}')" data-tooltip="Marquer HU">🚫 HU</button>
+            <input type="checkbox" ${b.checked ? 'checked' : ''} onchange="toggleCheckFromSynthese('${b.id}', this.checked)" data-tooltip="Cocher">
+            <button class="btn btn-hu" onclick="markAsHUFromSynthese('${b.id}')" data-tooltip="HU">🚫 HU</button>
             <button class="btn btn-mutate" onclick="openMutateModal('${b.id}')" data-tooltip="Muter">🔄</button>
             ${isAdmin() ? `<button class="btn btn-delete" onclick="deleteBienFromSynthese('${b.id}')" data-tooltip="Supprimer">🗑️</button>` : ''}
           </td>`;
@@ -2395,14 +2415,14 @@ function exportSyntheseDetails(mode) {
   let label = 'Tous';
   if (mode === 'coches') { biensToExport = biensToExport.filter(b => b.checked); label = 'Coches'; }
   else if (mode === 'noncoches') { biensToExport = biensToExport.filter(b => !b.checked); label = 'Non_coches'; }
-  if (biensToExport.length === 0) { alert(`⚠️ Aucun bien ${label.toLowerCase()} pour cette direction.`); return; }
+  if (biensToExport.length === 0) { alert(`⚠️ Aucun bien ${label.toLowerCase()}.`); return; }
   const rows = [COLONNES];
   biensToExport.forEach(b => rows.push(COLONNES.map(c => b[c] || '')));
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
   const filename = `Inventaire_Synthese_${currentSyntheseCode}_${dirLabel}_${label}_${currentGlobalYear}_${getDateSuffix()}`;
-  const title = `Synthèse Code ${currentSyntheseCode} - ${label} - ${selectedDir} (${currentGlobalYear})`;
+  const title = `Synthèse ${currentSyntheseCode} - ${label} - ${selectedDir} (${currentGlobalYear})`;
   const ok = createExcelWithInstitutionalHeader(rows, filename, 'Synthese_details', title);
-  if (ok) showSaveNotification(`✅ ${biensToExport.length} bien(s) exporté(s) !`);
+  if (ok) showSaveNotification(`✅ ${biensToExport.length} exporté(s) !`);
 }
 
 function renderConfrontation(direction, containerId) {
@@ -2484,7 +2504,7 @@ function renderGeneralList() {
   const huCount = filterByGlobalYear(DB.biens).filter(b => b.hors_usage).length;
   const mutCount = filterByGlobalYear(DB.biens).filter(b => b.mutated).length;
   content.innerHTML = `
-    <h2 style="color:var(--primary); margin-bottom:15px;">📋 Liste générale des biens - Année ${currentGlobalYear}</h2>
+    <h2 style="color:var(--primary); margin-bottom:15px;">📋 Liste générale - ${currentGlobalYear}</h2>
     <div class="sub-tabs">
       <button class="sub-tab-btn active" onclick="showSubTab('general', 'liste', this)">📋 Liste</button>
       <button class="sub-tab-btn" onclick="showSubTab('general', 'synthese', this)">📊 Synthèse</button>
@@ -2499,12 +2519,12 @@ function renderGeneralList() {
     <div class="sub-content" id="general_mutated"></div>`;
   const cListe = document.getElementById('general_liste');
   cListe.dataset.exportLabel = 'Liste_Generale';
-  cListe.dataset.exportTitle = 'Liste Générale Complète des Biens';
+  cListe.dataset.exportTitle = 'Liste Générale';
   cListe.innerHTML = `
     <div class="sub-content-title">📋 Liste Complète (${currentGlobalYear}) <span class="count-badge">${yearBiens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end; gap:5px; flex-wrap:wrap;">
-      <button class="btn btn-export" data-export-container="general_liste" data-export-type="filtre">📊 Exporter (filtré)</button>
-      <button class="btn btn-export-all" data-export-container="general_liste" data-export-type="complet">📊 Exporter (tout)</button>
+      <button class="btn btn-export" data-export-container="general_liste" data-export-type="filtre">📊 Filtré</button>
+      <button class="btn btn-export-all" data-export-container="general_liste" data-export-type="complet">📊 Tout</button>
     </div>
     ${buildUnifiedSearchFrame('general_search', yearBiens, 'general_liste')}
     <div class="multi-edit-bar" id="general_liste_multi_edit_bar" style="display:none;">
@@ -2656,7 +2676,7 @@ function exportReformes(direction) {
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const dirLabel = cleanFilename(direction);
   const filename = `Inventaire_Reformes_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${direction} (${currentGlobalYear})`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Réformes - ${direction} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ Exporté !`);
 }
 
@@ -2665,9 +2685,9 @@ function renderHUList(direction, containerId) {
   if (!container) return;
   const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.hors_usage);
   container.dataset.exportLabel = `HU_${cleanFilename(direction)}`;
-  container.dataset.exportTitle = `Hors d'Usage - ${direction}`;
+  container.dataset.exportTitle = `HU - ${direction}`;
   container.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste HU - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 HU - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-hu-export="${direction}">📊 Exporter</button>
     </div>
@@ -2728,7 +2748,7 @@ function exportHUList(context) {
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const filename = `Inventaire_HU_${cleanFilename(context)}_${currentGlobalYear}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Hors_d_usage', `Biens Hors d'Usage - ${context} (${currentGlobalYear})`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Hors_d_usage', `HU - ${context} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} HU exporté(s) !`);
 }
 
@@ -2737,7 +2757,7 @@ function renderHUGlobalList() {
   if (!container) return;
   const biens = filterByGlobalYear(DB.biens).filter(b => b.hors_usage);
   container.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste Globale HU (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 HU Global (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-hu-export="Global">📊 Exporter</button>
     </div>
@@ -2757,7 +2777,7 @@ function renderHUGlobalView() {
   const content = document.getElementById('contentArea');
   const biens = filterByGlobalYear(DB.biens).filter(b => b.hors_usage);
   content.innerHTML = `
-    <div class="sub-content-title hu-title">🚫 Liste Globale HU (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title hu-title">🚫 HU Global (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="hu_global_view_content"></div>`;
   const container = document.getElementById('hu_global_view_content');
   container.innerHTML = `
@@ -2804,7 +2824,7 @@ function renderMutatedList(direction, containerId) {
   if (!container) return;
   const biens = filterByGlobalYear(DB.biens).filter(b => b.direction === direction && b.mutated);
   container.dataset.exportLabel = `Mutes_${cleanFilename(direction)}`;
-  container.dataset.exportTitle = `Biens Mutés - ${direction}`;
+  container.dataset.exportTitle = `Mutés - ${direction}`;
   container.innerHTML = `
     <div class="sub-content-title mut-title">🔄 Mutés - ${direction} (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
@@ -2814,7 +2834,7 @@ function renderMutatedList(direction, containerId) {
       <input type="text" id="${containerId}_search" placeholder="🔍 Recherche..." oninput="filterMutatedTable('${containerId}')" style="flex:1;">
       <div class="search-count" id="${containerId}_count">${biens.length} bien(s)</div>
     </div>
-    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos Mutation</th><th>Actions</th></tr></thead><tbody id="${containerId}_body"></tbody></table></div>`;
+    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos</th><th>Actions</th></tr></thead><tbody id="${containerId}_body"></tbody></table></div>`;
   container.querySelectorAll('[data-mut-export]').forEach(btn => {
     btn.addEventListener('click', () => exportMutatedList(btn.dataset.mutExport));
   });
@@ -2852,7 +2872,7 @@ function renderMutatedPage(containerId, biens) {
       </td>
     </tr>`;
   });
-  tbody.innerHTML = html || '<tr><td colspan="13" style="text-align:center; padding:20px; color:#6b7280;">Aucun bien muté</td></tr>';
+  tbody.innerHTML = html || '<tr><td colspan="13" style="text-align:center; padding:20px; color:#6b7280;">Aucun muté</td></tr>';
   const countEl = container.querySelector('.search-count');
   if (countEl) countEl.textContent = filteredBiens.length + ' bien(s)';
 }
@@ -2870,7 +2890,7 @@ function exportMutatedList(context) {
   const rows = [COLONNES];
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const filename = `Inventaire_Mutes_${cleanFilename(context)}_${currentGlobalYear}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Mutes', `Biens Mutés - ${context} (${currentGlobalYear})`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Mutes', `Mutés - ${context} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} muté(s) exporté(s) !`);
 }
 
@@ -2879,7 +2899,7 @@ function renderMutatedGlobalList() {
   if (!container) return;
   const biens = filterByGlobalYear(DB.biens).filter(b => b.mutated);
   container.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Mutés Global (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div style="margin-bottom:10px; display:flex; justify-content:flex-end;">
       <button class="btn btn-export" data-mut-export="Global">📊 Exporter</button>
     </div>
@@ -2887,7 +2907,7 @@ function renderMutatedGlobalList() {
       <input type="text" id="general_mutated_search" placeholder="🔍 Recherche..." oninput="filterMutatedTable('general_mutated')" style="flex:1;">
       <div class="search-count" id="general_mutated_count">${biens.length} bien(s)</div>
     </div>
-    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos Mutation</th><th>Actions</th></tr></thead><tbody id="general_mutated_body"></tbody></table></div>`;
+    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos</th><th>Actions</th></tr></thead><tbody id="general_mutated_body"></tbody></table></div>`;
   container.querySelectorAll('[data-mut-export]').forEach(btn => {
     btn.addEventListener('click', () => exportMutatedList(btn.dataset.mutExport));
   });
@@ -2899,7 +2919,7 @@ function renderMutatedGlobalView() {
   const content = document.getElementById('contentArea');
   const biens = filterByGlobalYear(DB.biens).filter(b => b.mutated);
   content.innerHTML = `
-    <div class="sub-content-title mut-title">🔄 Liste Globale Mutés (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
+    <div class="sub-content-title mut-title">🔄 Mutés Global (${currentGlobalYear}) <span class="count-badge">${biens.length}</span></div>
     <div id="mut_global_view_content"></div>`;
   const container = document.getElementById('mut_global_view_content');
   container.innerHTML = `
@@ -2910,7 +2930,7 @@ function renderMutatedGlobalView() {
       <input type="text" id="mut_global_view_search" placeholder="🔍 Recherche..." oninput="filterMutatedTable('mut_global_view_content')" style="flex:1;">
       <div class="search-count" id="mut_global_view_count">${biens.length} bien(s)</div>
     </div>
-    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos Mutation</th><th>Actions</th></tr></thead><tbody id="mut_global_view_body"></tbody></table></div>`;
+    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos</th><th>Actions</th></tr></thead><tbody id="mut_global_view_body"></tbody></table></div>`;
   container.querySelectorAll('[data-mut-export]').forEach(btn => {
     btn.addEventListener('click', () => exportMutatedList(btn.dataset.mutExport));
   });
@@ -2933,7 +2953,7 @@ function renderDirectionMutatedView(direction) {
       <input type="text" id="dir_mut_view_search" placeholder="🔍 Recherche..." oninput="filterMutatedTable('dir_mut_view_content')" style="flex:1;">
       <div class="search-count" id="dir_mut_view_count">${biens.length} bien(s)</div>
     </div>
-    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos Mutation</th><th>Actions</th></tr></thead><tbody id="dir_mut_view_body"></tbody></table></div>`;
+    <div class="table-wrapper"><table class="patrimoine-table"><thead><tr>${COLONNES.map(c=>`<th>${c}</th>`).join('')}<th>Infos</th><th>Actions</th></tr></thead><tbody id="dir_mut_view_body"></tbody></table></div>`;
   container.querySelectorAll('[data-mut-export]').forEach(btn => {
     btn.addEventListener('click', () => exportMutatedList(btn.dataset.mutExport));
   });
@@ -2946,11 +2966,11 @@ function renderReformesGlobales() {
   const content = document.getElementById('contentArea');
   const userDirs = DB.currentUser?.directions || DIRECTIONS;
   content.innerHTML = `
-    <div class="sub-content-title">📝 Réformes - Vue globale (${currentGlobalYear})</div>
+    <div class="sub-content-title">📝 Réformes - Global (${currentGlobalYear})</div>
     <div style="padding:15px; background:white; border-radius:8px; border:1px solid #e5e7eb;">
       <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📂 Direction :</label>
       <select id="reformesGlobalSelect" onchange="updateReformesGlobales()" style="width:100%; padding:10px; border:2px solid var(--primary); border-radius:6px; font-size:14px; margin-bottom:15px;">
-        <option value="Tout" selected>Toutes les directions</option>
+        <option value="Tout" selected>Toutes</option>
         ${userDirs.map(d => `<option value="${d}">${d}</option>`).join('')}
       </select>
       <div id="reformesGlobalContent"></div>
@@ -2994,7 +3014,7 @@ function exportReformesGlobales(selectedDir) {
   biens.forEach(b => rows.push(COLONNES.map(c => b[c]||'')));
   const dirLabel = selectedDir === 'Tout' ? 'Toutes_Directions' : cleanFilename(selectedDir);
   const filename = `Inventaire_Reformes_${dirLabel}_${currentGlobalYear}_${getDateSuffix()}`;
-  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Biens en Réforme - ${selectedDir} (${currentGlobalYear})`);
+  const ok = createExcelWithInstitutionalHeader(rows, filename, 'Reformes', `Réformes - ${selectedDir} (${currentGlobalYear})`);
   if (ok) showSaveNotification(`✅ ${biens.length} réforme(s) exportée(s) !`);
 }
 
@@ -3046,7 +3066,7 @@ function renderDoublonsParams() {
     </div>
     <div style="padding:15px; background:#fee2e2; border:2px solid var(--danger); border-radius:6px; margin-bottom:15px;">
       <h4 style="color:var(--danger); margin-bottom:10px;">🔐 Sécurité</h4>
-      <p style="font-size:12px;">Double mot de passe : <b>Kargougou</b> + <b>ktibw</b></p>
+      <p style="font-size:12px;">Double MDP : <b>Kargougou</b> + <b>ktibw</b></p>
     </div>
     <button class="btn btn-doublons" style="width:100%; padding:12px; font-size:13px;" onclick="demanderSuppressionTousDoublons()">
       🗑️ Supprimer TOUS les doublons (${totalDoublons})
@@ -3468,9 +3488,9 @@ function openImport(direction) {
   const preview = document.getElementById('importPreview');
   
   fileInput.value = '';
-  sheetSelect.innerHTML = '<option value="">-- Choisir un fichier d\'abord --</option>';
+  sheetSelect.innerHTML = '<option value="">-- Choisir fichier --</option>';
   dirSelect.innerHTML = DIRECTIONS.map(d => `<option ${d===direction?'selected':''}>${d}</option>`).join('');
-  fileStatus.textContent = 'Aucun fichier sélectionné';
+  fileStatus.textContent = 'Aucun fichier';
   fileStatus.style.color = '#6b7280';
   preview.style.display = 'none';
   
@@ -3483,7 +3503,7 @@ function processImport() {
   
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
   if (!currentImportWorkbook) { 
-    alert('❌ Veuillez d\'abord sélectionner un fichier Excel.'); 
+    alert('❌ Sélectionner d\'abord un fichier Excel.'); 
     return; 
   }
   
@@ -3510,7 +3530,7 @@ function processImport() {
     
     const modeLabel = mode === 'append' ? 'AJOUTER' : 'REMPLACER';
     requestPasswordVerification(
-      `${modeLabel} ${rows.length - 1} ligne(s) dans "${dir}" (année ${currentGlobalYear})`,
+      `${modeLabel} ${rows.length - 1} ligne(s) dans "${dir}" (${currentGlobalYear})`,
       () => executerImport(importData)
     );
   } catch(err) {
@@ -3722,7 +3742,7 @@ function updateYearSwitchPreview() {
   }
   
   if (targetYear <= sourceYear) {
-    preview.innerHTML = '<span style="color:#dc2626;">❌ Année cible > année source</span>';
+    preview.innerHTML = '<span style="color:#dc2626;">❌ Année cible > source</span>';
     return;
   }
   
@@ -3767,7 +3787,7 @@ function confirmYearSwitch() {
   );
   
   if (biensACopier.length === 0) {
-    alert(`⚠️ Aucun bien coché pour l'année ${sourceYear}.`);
+    alert(`⚠️ Aucun bien coché pour ${sourceYear}.`);
     return;
   }
   
@@ -3880,7 +3900,7 @@ function updateYearDeletePreview() {
   const parStatut = {
     'Cochés': biensAnnee.filter(b => b.checked && !b.reforme && !b.hors_usage && !b.mutated).length,
     'Non cochés': biensAnnee.filter(b => !b.checked && !b.reforme && !b.hors_usage && !b.mutated).length,
-    'Hors d\'usage': biensAnnee.filter(b => b.hors_usage).length,
+    'HU': biensAnnee.filter(b => b.hors_usage).length,
     'Mutés': biensAnnee.filter(b => b.mutated).length,
     'Réformes': biensAnnee.filter(b => b.reforme).length
   };
@@ -3893,7 +3913,7 @@ function updateYearDeletePreview() {
       <div class="year-stat-card"><h5>📦 Total</h5><div class="value">${biensAnnee.length}</div></div>
       <div class="year-stat-card"><h5>✅ Cochés</h5><div class="value" style="color:#059669;">${parStatut['Cochés']}</div></div>
       <div class="year-stat-card"><h5>❌ Non cochés</h5><div class="value" style="color:#0891b2;">${parStatut['Non cochés']}</div></div>
-      <div class="year-stat-card"><h5>🚫 HU</h5><div class="value" style="color:#78350f;">${parStatut['Hors d\'usage']}</div></div>
+      <div class="year-stat-card"><h5>🚫 HU</h5><div class="value" style="color:#78350f;">${parStatut['HU']}</div></div>
       <div class="year-stat-card"><h5>🔄 Mutés</h5><div class="value" style="color:#0c4a6e;">${parStatut['Mutés']}</div></div>
       <div class="year-stat-card"><h5>📝 Réformes</h5><div class="value" style="color:#5b21b6;">${parStatut['Réformes']}</div></div>
     </div>
