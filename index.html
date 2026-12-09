@@ -172,7 +172,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
 </head>
 <body>
 <div id="xlsxStatus"></div>
-<div class="loading-overlay" id="loadingOverlay"><div style="text-align:center;"><div style="font-size:24px; margin-bottom:10px;">⏳ Chargement...</div><div id="loadingText">Veuillez patienter</div></div></div>
+<div class="loading-overlay" id="loadingOverlay"><div style="text-align:center;"><div style="font-size:24px; margin-bottom:10px;">⏳ Chargement...</div><div id="loadingText">Patientez...</div></div></div>
 
 <div id="loginScreen">
   <div class="login-box">
@@ -203,7 +203,7 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     </div>
   </div>
   <div id="tabsContainer">
-    <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')" data-tooltip="Tableau de bord">📊 Dashboard</button>
+    <button class="tab-btn" data-tab="dashboard" onclick="showTab('dashboard')" data-tooltip="Dashboard">📊 Dashboard</button>
     <button class="tab-btn" data-tab="general" onclick="showTab('general')" data-tooltip="Liste générale">📋 Liste</button>
     <button class="tab-btn" data-tab="reformes" onclick="showTab('reformes')" data-tooltip="Réformes">🔄 Réformes</button>
     <button class="tab-btn" data-tab="params" onclick="showTab('params')" data-tooltip="Paramètres">⚙️ Config</button>
@@ -407,18 +407,14 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
     <div class="modal-body">
       <div class="year-switch-box">
         <h4>⚙️ Configuration</h4>
-        <div class="year-info">
-          💡 Copie les biens <b>COCHÉS</b> de l'année source vers l'année cible (NON COCHÉS).
-        </div>
+        <div class="year-info">💡 Copie les biens <b>COCHÉS</b> de l'année source vers l'année cible (NON COCHÉS).</div>
         <label>📆 Année source (n) :</label>
         <select id="yearSwitchSource" onchange="updateYearSwitchPreview()"></select>
         <label>📆 Année cible (n+1) :</label>
         <input type="number" id="yearSwitchTarget" min="2020" max="2100" onchange="updateYearSwitchPreview()">
         <div id="yearSwitchPreview" style="margin-top:10px; padding:10px; background:#eff6ff; border-radius:4px; font-size:11px;"></div>
       </div>
-      <div class="year-warning">
-        <b>⚠️ IRRÉVERSIBLE</b> - Double authentification requise.
-      </div>
+      <div class="year-warning"><b>⚠️ IRRÉVERSIBLE</b> - Double authentification requise.</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-year-switch" onclick="confirmYearSwitch()" data-tooltip="Basculer">📅 Basculer</button>
@@ -434,17 +430,13 @@ td.editing input, td.editing select { width: 100%; padding: 4px; border: 2px sol
       <button class="modal-close" onclick="closeModal('yearDeleteModal')">×</button>
     </div>
     <div class="modal-body">
-      <div class="year-warning" style="margin-top:0;">
-        <b>⚠️ IRRÉVERSIBLE :</b> Suppression locale ET cloud. Les biens ne reviendront PAS.
-      </div>
+      <div class="year-warning" style="margin-top:0;"><b>⚠️ IRRÉVERSIBLE :</b> Suppression locale ET cloud. Les biens ne reviendront PAS.</div>
       <div style="margin-top:15px;">
         <label style="font-weight:bold; color:var(--primary); display:block; margin-bottom:6px;">📆 Année :</label>
         <select id="yearDeleteSelect" onchange="updateYearDeletePreview()" style="width:100%; padding:10px; border:2px solid var(--danger); border-radius:6px; font-size:14px; font-weight:bold;"></select>
       </div>
       <div id="yearDeletePreview" style="margin-top:15px;"></div>
-      <div class="year-warning" style="margin-top:15px;">
-        🔐 Double authentification : Kargougou + ktibw
-      </div>
+      <div class="year-warning" style="margin-top:15px;">🔐 Double authentification : Kargougou + ktibw</div>
     </div>
     <div class="modal-footer">
       <button class="btn btn-year-delete" onclick="confirmYearDelete()" data-tooltip="Supprimer définitivement">🗑️ Supprimer</button>
@@ -620,6 +612,23 @@ function filterByGlobalYear(biens) {
   return biens.filter(b => getBienYear(b) === currentGlobalYear);
 }
 
+/* ===================================================================
+   NETTOYAGE AUTOMATIQUE : Suppression des biens avec "23/15." dans le code
+   =================================================================== */
+function nettoyerBiensInvalides() {
+  const avant = DB.biens.length;
+  DB.biens = DB.biens.filter(b => {
+    const code = (b['CODE MATIERE'] || '').toString();
+    return !code.includes('23/15.');
+  });
+  const supprimes = avant - DB.biens.length;
+  if (supprimes > 0) {
+    DB.actions.push({ date: new Date().toISOString(), user: 'SYSTEME', action: `Nettoyage auto : ${supprimes} bien(s) avec "23/15." supprimé(s)` });
+    console.log(`🧹 Nettoyage : ${supprimes} bien(s) avec "23/15." supprimé(s)`);
+  }
+  return supprimes;
+}
+
 function supprimerDoublonsAutomatiquement() {
   const codeCounts = {};
   const idsADelete = new Set();
@@ -676,14 +685,20 @@ async function loadFromIDB() {
     if (DB.users.length === 0) {
       DB.users = [{ username: 'admin', password: 'admin', type: 'Administrateur', nom: 'Administrateur', prenom: 'Principal', directions: [...DIRECTIONS] }];
     }
+    // Nettoyage automatique des biens avec "23/15."
+    const nettoyes = nettoyerBiensInvalides();
     const nbDoublons = supprimerDoublonsAutomatiquement();
     await saveDB();
+    if (nettoyes > 0) showSaveNotification(`🧹 ${nettoyes} bien(s) "23/15." supprimé(s)`);
     if (nbDoublons > 0) showSaveNotification(`✅ ${nbDoublons} doublon(s) supprimé(s)`);
     if (migrated) console.log(`✅ Migration : ${DB.biens.length} bien(s)`);
     updateStorageIndicator();
   } catch(e) { console.error(e); }
 }
 
+/* ===================================================================
+   SAUVEGARDE LOCALE + SYNCHRO CLOUD AVEC SUPPRESSION DÉFINITIVE
+   =================================================================== */
 async function saveDB() {
   try {
     const tx = idb.transaction(['biens', 'users', 'refs', 'settings'], 'readwrite');
@@ -708,7 +723,7 @@ function triggerBackgroundSync() {
 }
 
 /* ===================================================================
-   CORRECTION CRITIQUE : SYNCHRONISATION AVEC SUPPRESSION CLOUD
+   CORRECTION CRITIQUE : SYNCHRONISATION AVEC SUPPRESSION DÉFINITIVE
    =================================================================== */
 async function syncToSupabaseBackground() {
   if (!supabase) return;
@@ -725,16 +740,17 @@ async function syncToSupabaseBackground() {
     // 2. Supprimer dans Supabase les biens qui n'existent plus localement
     const idsToDelete = [...remoteIds].filter(id => !localIds.has(id));
     if (idsToDelete.length > 0) {
-      console.log(`🗑️ Suppression cloud : ${idsToDelete.length} bien(s)`);
+      console.log(`🗑️ Suppression cloud définitive : ${idsToDelete.length} bien(s)`);
       // Supprimer par lots de 100
       for (let i = 0; i < idsToDelete.length; i += 100) {
         const batch = idsToDelete.slice(i, i + 100);
         const { error: delErr } = await supabase.from('biens').delete().in('id', batch);
         if (delErr) console.warn('⚠️ Erreur suppression cloud:', delErr.message);
       }
+      console.log(`✅ ${idsToDelete.length} bien(s) supprimé(s) définitivement du cloud`);
     }
     
-    // 3. Upsert des biens locaux
+    // 3. Upsert des biens locaux (création + mise à jour)
     const batchSize = 100;
     for (let i = 0; i < DB.biens.length; i += batchSize) {
       const batch = DB.biens.slice(i, i + batchSize);
@@ -746,7 +762,7 @@ async function syncToSupabaseBackground() {
     for (const ref of refsToSync) await supabase.from('refs').upsert(ref, { onConflict: 'key' });
     if (DB.logo) await supabase.from('settings').upsert({ key: 'logo', value: DB.logo }, { onConflict: 'key' });
     
-    console.log('✅ Synchro Supabase réussie');
+    console.log('✅ Synchro Supabase réussie - Suppressions définitives');
     updateSupabaseStatus(true);
   } catch(e) { 
     console.warn('⚠️ Synchro:', e.message); 
@@ -783,8 +799,11 @@ async function loadFromSupabase() {
     }
     const { data: settings } = await supabase.from('settings').select('*');
     if (settings && settings.length > 0) settings.forEach(s => { if (s.key === 'logo') DB.logo = s.value; });
+    // Nettoyage après chargement cloud
+    const nettoyes = nettoyerBiensInvalides();
     const nbDoublons = supprimerDoublonsAutomatiquement();
     await saveDB();
+    if (nettoyes > 0) showSaveNotification(`🧹 ${nettoyes} bien(s) "23/15." supprimé(s)`);
     if (nbDoublons > 0) showSaveNotification(`✅ ${nbDoublons} doublon(s) supprimé(s)`);
     hideLoading();
     return true;
@@ -863,12 +882,12 @@ function autoFillSupabase() {
 async function syncToSupabase() {
   if (!supabase) { alert('Supabase non configuré.'); return; }
   showLoading('Synchronisation...');
-  try { await syncToSupabaseBackground(); hideLoading(); alert('✅ Synchronisé ! Les suppressions sont définitives.'); } 
+  try { await syncToSupabaseBackground(); hideLoading(); alert('✅ Synchronisé ! Suppressions définitives.'); } 
   catch(e) { hideLoading(); alert('❌ ' + e.message); }
 }
 
 function saveSystemJSON() {
-  const systemData = { version: '36.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
+  const systemData = { version: '38.0', dateExport: new Date().toISOString(), utilisateur: DB.currentUser ? DB.currentUser.username : 'inconnu', database: DB };
   const data = JSON.stringify(systemData, null, 2);
   const blob = new Blob([data], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
@@ -1128,7 +1147,7 @@ async function executerSuppressionDoublonsDirection(direction, doublons) {
   DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression ${doublons.length} doublon(s) ${direction}` });
   await saveDB();
-  alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
+  alert(`✅ ${doublons.length} doublon(s) supprimé(s) DÉFINITIVEMENT.`);
   refreshCurrentView();
   buildTabs();
 }
@@ -1155,7 +1174,7 @@ async function executerSuppressionTousDoublons(doublons) {
   DB.biens = DB.biens.filter(b => !idsADelete.has(b.id));
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression globale ${doublons.length} doublon(s)` });
   await saveDB();
-  alert(`✅ ${doublons.length} doublon(s) supprimé(s).`);
+  alert(`✅ ${doublons.length} doublon(s) supprimé(s) DÉFINITIVEMENT.`);
   refreshCurrentView();
   buildTabs();
 }
@@ -1170,7 +1189,7 @@ async function executerSuppressionTousBiens(direction) {
   DB.biens = DB.biens.filter(b => !(b.direction === direction && getBienYear(b) === currentGlobalYear));
   DB.actions.push({ date: new Date().toISOString(), user: DB.currentUser?.username || 'inconnu', action: `Suppression tous biens ${direction} (${currentGlobalYear})` });
   await saveDB();
-  alert(`✅ Tous supprimés.`);
+  alert(`✅ Tous supprimés DÉFINITIVEMENT.`);
   refreshCurrentView();
   buildTabs();
 }
@@ -1209,10 +1228,10 @@ async function restoreFromHU(bienId) {
 
 async function deleteHU(bienId) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  if (!confirm('Supprimer définitivement ?')) return;
+  if (!confirm('Supprimer DÉFINITIVEMENT ?')) return;
   DB.biens = DB.biens.filter(b => b.id !== bienId);
   await saveDB();
-  showSaveNotification('✅ Supprimé !');
+  showSaveNotification('✅ Supprimé DÉFINITIVEMENT !');
   refreshCurrentView();
   buildTabs();
 }
@@ -1327,7 +1346,7 @@ async function deleteGlobalSearchResults(containerId) {
     alert('⚠️ Aucun bien ne correspond.');
     return;
   }
-  if (!confirm(`🗑️ Supprimer ${biensToDelete.length} bien(s) pour "${searchText}" (${currentGlobalYear}) ?\n\nAction IRRÉVERSIBLE et SYNCHRONISÉE.`)) return;
+  if (!confirm(`🗑️ Supprimer DÉFINITIVEMENT ${biensToDelete.length} bien(s) pour "${searchText}" (${currentGlobalYear}) ?\n\nAction IRRÉVERSIBLE et SYNCHRONISÉE.`)) return;
   const idsToDelete = new Set(biensToDelete.map(b => b.id));
   DB.biens = DB.biens.filter(b => !idsToDelete.has(b.id));
   DB.actions.push({
@@ -1336,7 +1355,7 @@ async function deleteGlobalSearchResults(containerId) {
     action: `Suppression recherche : "${searchText}" - ${biensToDelete.length} bien(s) (${currentGlobalYear})`
   });
   await saveDB();
-  showSaveNotification(`✅ ${biensToDelete.length} bien(s) supprimé(s) !`);
+  showSaveNotification(`✅ ${biensToDelete.length} bien(s) supprimé(s) DÉFINITIVEMENT !`);
   globalInput.value = '';
   refreshCurrentView();
   buildTabs();
@@ -2400,7 +2419,7 @@ async function markAsHUFromSynthese(bienId) {
 
 async function deleteBienFromSynthese(bienId) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  if (!confirm('Supprimer ?')) return;
+  if (!confirm('Supprimer DÉFINITIVEMENT ?')) return;
   DB.biens = DB.biens.filter(x => x.id !== bienId);
   await saveDB();
   if (currentSyntheseCode) showSyntheseDetailsModal(currentSyntheseCode, null);
@@ -3416,10 +3435,11 @@ function forceSaveDuplicate() { saveNewBien(true); }
 
 async function deleteBien(id, btnElement) {
   if (!isAdmin()) { alert('⛔ Admin.'); return; }
-  if (!confirm('Supprimer définitivement ?')) return;
+  if (!confirm('Supprimer DÉFINITIVEMENT ?')) return;
   if (btnElement) { const row = btnElement.closest('tr'); if (row) { row.classList.add('row-deleting'); await new Promise(r => setTimeout(r, 600)); } }
   DB.biens = DB.biens.filter(x => x.id !== id);
   await saveDB();
+  showSaveNotification('✅ Supprimé DÉFINITIVEMENT !');
   refreshCurrentView();
   buildTabs();
 }
